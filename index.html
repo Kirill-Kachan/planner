@@ -679,6 +679,9 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chn.root .chn-x{font-size:14.5px;line-height:1.2}
 .chv,.chv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .chn-d{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--t2);opacity:.85;margin-bottom:4px;font-variant-numeric:tabular-nums}
+.chv-sec.chv-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc)}
+.chn.src{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
+.chv-bar{gap:7px}.chv-add,.chv-sec{font-size:12.5px;padding:0}
 </style>
 </head>
 <body>
@@ -2430,20 +2433,33 @@ function chRender(){
   let h=`<svg class="chv-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}"><defs><marker id="chA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--t3)"/></marker></defs>`;
   const ids=new Set((t.ch||[]).map(s=>s.id));
   (t.ch||[]).forEach(s=>{
-    const pid=ids.has(s.p)?s.p:0,a=L.pos[pid],b=L.pos[s.id];if(!a||!b)return;
-    h+=chEdge(a,b);
+    const b=L.pos[s.id];if(!b)return;
+    const src=[ids.has(s.p)?s.p:0,...(s.q||[]).filter(i=>ids.has(i)||i===0)];
+    src.forEach(pid=>{const a=L.pos[pid];if(a)h+=chEdge(a,b);});
   });
   h+='</svg>';
   const rp=L.pos[0];
-  h+=`<div class="chn root${_cv.sel===0?' sel':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?chDt(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?chDt(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  const selS=(t.ch||[]).find(z=>z.id===_cv.sel),lkSrc=new Set(selS?[selS.p||0,...(selS.q||[])]:[]);
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
-    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${chDt(s.d)}</div><div class="chn-x">${escH(s.x)}</div></div>`;
+    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}${_cv.lk&&lkSrc.has(s.id)?' src':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${chDt(s.d)}</div><div class="chn-x">${escH(s.x)}</div></div>`;
   });
   const w=$('chvW');w.style.width=L.W+'px';w.style.height=L.H+'px';w.innerHTML=h;
   chApply();chBar();
 }
 function chPar(id){const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);return s?(s.p||0):0;}
+function chLk(){_cv.lk=!_cv.lk;chRender();}
+function chLinkTap(x){
+  const t=chTask(),s=(t.ch||[]).find(q=>q.id===_cv.sel);if(!s||x===s.id)return;
+  if(chDesc(t,s.id).has(x))return;
+  s.q=s.q||[];
+  if(x===s.p){s.p=s.q.shift()||0;}
+  else if(s.q.includes(x)){s.q=s.q.filter(i=>i!==x);}
+  else if(!s.p&&!s.q.length){s.p=x;}
+  else s.q.push(x);
+  saveState();chRender();
+}
 function chFin(id){
   const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);if(!s)return;
   s.f=s.f?0:1;saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
@@ -2452,7 +2468,7 @@ function chBar(){
   const sel=_cv.sel;
   const st=sel?(chTask().ch||[]).find(x=>x.id===sel):null;
   $('chvBar').innerHTML=sel
-    ?`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="chStep(0,chPar(${sel}))">Рядом</button><button class="chv-sec${st&&st.f?' chv-ok':''}" onclick="chFin(${sel})">${st&&st.f?'Открыть':'Готово'}</button><button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`
+    ?`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="chStep(0,chPar(${sel}))">Рядом</button><button class="chv-sec${_cv.lk?' chv-on':''}" onclick="chLk()">Связь</button><button class="chv-sec${st&&st.f?' chv-ok':''}" onclick="chFin(${sel})">${st&&st.f?'Открыть':'Готово'}</button><button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`
     :`<button class="chv-add" onclick="chStep(0,0)">Шаг</button><button class="chv-sec" onclick="chEditTask()">Изменить</button>`;
   return;
   $('chvBar').innerHTML=`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="${sel?`chStep(${sel},0)`:'chEditTask()'}">Изменить</button>${sel?`<button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`:''}`;
@@ -2487,9 +2503,19 @@ function chCarryEnd(x,y,apply){
   if(n){if(s){s.p=+n.dataset.n;s.ox=0;s.oy=0;_cv.sel=c.id;saveState();toast('Шаг привязан');}}
   else if(s&&Math.hypot(x-c.sx,y-c.sy)>12){
     const vr=$('chvVp').getBoundingClientRect(),L=_cv.L;
-    const nx=(x-vr.left-_cv.x)/_cv.k-c.gx-L.sh.x,ny=(y-vr.top-_cv.y)/_cv.k-c.gy-L.sh.y;
-    const pc=L.cum[s.p&&L.cum[s.p]?s.p:0]||{x:0,y:0},pa=L.auto[s.id];
-    s.ox=Math.round(nx-pa.x-pc.x);s.oy=Math.round(ny-pa.y-pc.y);_cv.sel=c.id;saveState();
+    const tx=(x-vr.left-_cv.x)/_cv.k-c.gx,ty=(y-vr.top-_cv.y)/_cv.k-c.gy;
+    // логика стрелки: ближайший шаг; если он рядом на том же уровне — параллельно (тот же родитель), иначе стрелка идёт от него
+    let best=null,bd=1e9;
+    Object.keys(L.pos).forEach(k=>{const id=+k;if(c.skip.has(id))return;const q=L.pos[k],d=Math.hypot(q.x-tx,q.y-ty);if(d<bd){bd=d;best=id;}});
+    if(best!=null){
+      const q=L.pos[best];
+      if(Math.abs(q.y-ty)<CH_H*.6&&best!==0){const bs=t.ch.find(z=>z.id===best);s.p=bs?(bs.p||0):0;}
+      else s.p=best;
+      s.q=[];
+    }
+    s.ox=0;s.oy=0;
+    const L2=chLayout(t),r1=L.pos[0],r2=L2.pos[0],pz=L2.pos[s.id];
+    s.ox=Math.round(r2.x+(tx-r1.x)-pz.x);s.oy=Math.round(r2.y+(ty-r1.y)-pz.y);_cv.sel=c.id;saveState();
   }
   chRender();
 }
@@ -2544,7 +2570,8 @@ function chBind(){
     if(_cvCarry){chCarryEnd(e.clientX,e.clientY,e.type==='pointerup');_cvPtr.delete(e.pointerId);_cvDown=null;return;}
     _cvPtr.delete(e.pointerId);
     if(_cvDown&&!_cvDown.moved&&_cvPtr.size===0){
-      _cv.sel=_cvDown.t?+_cvDown.t.dataset.n:_cv.sel;chRender();if(_cvDown.t)chInfo(_cv.sel);
+      if(_cv.lk&&_cvDown.t&&_cv.sel){chLinkTap(+_cvDown.t.dataset.n);}
+      else{_cv.sel=_cvDown.t?+_cvDown.t.dataset.n:_cv.sel;chRender();if(_cvDown.t)chInfo(_cv.sel);}
     }
     if(_cvPtr.size===0)_cvDown=null;
   };
@@ -2588,7 +2615,7 @@ function chDel(id){
   const rm=new Set([id]);let grow=true;
   while(grow){grow=false;t.ch.forEach(s=>{if(!rm.has(s.id)&&rm.has(s.p)){rm.add(s.id);grow=true;}});}
   const par=(t.ch.find(s=>s.id===id)||{}).p||0;
-  t.ch=t.ch.filter(s=>!rm.has(s.id));
+  t.ch=t.ch.filter(s=>!rm.has(s.id));t.ch.forEach(s=>{if(s.q)s.q=s.q.filter(i=>!rm.has(i));});
   _cv.sel=par;saveState();chRender();toast(rm.size>1?'Ветка удалена':'Шаг удалён');
 }
 
