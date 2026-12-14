@@ -630,6 +630,25 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .hd-wx{font-size:15px;font-weight:600;color:var(--t2);margin-top:4px;cursor:pointer}
 .hd-wx i{font-style:normal;opacity:.6;margin:0 2px}
 .hd-ic{font-size:17px}
+.chv{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s}
+.chv.on{opacity:1;pointer-events:all}
+.chv-top{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
+.chv-b{width:36px;height:36px;border-radius:50%;background:var(--bg3);color:var(--tx);font-size:22px;line-height:1}
+.chv-t{flex:1;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chv-vp{flex:1;position:relative;overflow:hidden;touch-action:none;background-image:radial-gradient(var(--bd2) 1px,transparent 1px);background-size:22px 22px}
+.chv-w{position:absolute;left:0;top:0;transform-origin:0 0}
+.chv-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.chn{position:absolute;width:170px;height:78px;box-sizing:border-box;padding:8px 10px;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden}
+.chn.root{border-left:5px solid var(--acc)}
+.chn.sel{border-color:var(--rg1);box-shadow:0 0 0 2px color-mix(in srgb,var(--rg1) 35%,transparent)}
+.chn-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:800;color:var(--rg1);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+.chn-x{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chv-zm{display:flex;gap:6px}
+.chv-zm button{width:34px;height:34px;border-radius:10px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);font-size:20px;font-weight:700}
+.chv-bar{display:flex;gap:10px;padding:12px 14px 18px}
+.chv-add{flex:1.4;height:48px;border-radius:14px;background:var(--acc);color:#fff;font-size:15px;font-weight:800}
+.chv-sec{flex:1;height:48px;border-radius:14px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);font-size:14px;font-weight:700}
+.chv-del{color:var(--red)}
 </style>
 </head>
 <body>
@@ -1323,9 +1342,9 @@ function waitsHtml(){
   const list=(A.waits||[]).filter(w=>!w.done);
   const done=(A.waits||[]).filter(w=>w.done);
   const f=isFolded('t_wait',0);
-  let h=`<div class="gl fold" onclick="toggleFold('t_wait',0)"><span style="color:var(--pur)">⏳ Жду ответа</span><span class="gl-n">${list.length}</span>
+  let h=!list.length?'':`<div class="gl fold" onclick="toggleFold('t_wait',0)"><span style="color:var(--pur)">⏳ Жду ответа</span><span class="gl-n">${list.length}</span>
     <span class="gl-chev${f?'':' open'}" style="margin-left:auto">∨</span></div>`;
-  if(f)return h;
+  if(f&&list.length)return h;
   list.forEach(w=>{
     const d=waitDays(w);
     const col=d>=14?'var(--red)':d>=7?'var(--yel)':'var(--t3)';
@@ -1555,26 +1574,7 @@ function pgTasks(){
   const qsTot=selTasks.length+selDone;
   const qsbar=`<div class="qsbar rg-row">${ringHtml(qsTot?selDone/qsTot:0,'var(--rg1)',selTasks.length,'Осталось')}${ringHtml(Math.min(1,allOverdue/10),'var(--rg2)',allOverdue,'Просрочено',"setNav('report')")}${ringHtml(qsTot?selDone/qsTot:0,'var(--rg3)',selDone,'Готово',"setNav('report')")}</div>`;
 
-  // Cat filter
-  const activeCat=A.cats.find(c=>c.id===A.filterCat);
-  const parentId=activeCat?.parent||A.filterCat;
-  let cfHtml=`<div class="cf-wrap"><div class="cf-inner">`;
-  cfHtml+=`<div class="cfc${A.filterCat==='all'?' on':''}" data-fc="all">Все</div>`;
-  mainCats().forEach(c=>{
-    const on=A.filterCat===c.id;
-    cfHtml+=`<div class="cfc${on?' on':''}" data-fc="${c.id}" style="${on?'border-color:'+c.c+';color:'+c.c+';background:'+c.bg:''}"><span class="cdot" style="background:${c.c}"></span>${c.l}</div>`;
-  });
-  cfHtml+=`</div>`;
-  // Subcats row
-  const subs=activeCat&&!activeCat.parent?subCats(A.filterCat):activeCat?.parent?subCats(activeCat.parent):[];
-  if(subs.length&&A.filterCat!=='all'){
-    const par=A.cats.find(c=>c.id===parentId);
-    cfHtml+=`<div class="cf-inner" style="padding-top:6px">`;
-    cfHtml+=`<div class="cfc${A.filterCat===parentId?' on':''}" data-fc="${parentId}" style="${A.filterCat===parentId?'border-color:'+(par?.c||'var(--acc)')+';color:'+(par?.c||'var(--acc)')+';background:rgba(26,143,255,.13)':''}">Все ${par?.l||''}</div>`;
-    subs.forEach(s=>{ cfHtml+=`<div class="cfc${A.filterCat===s.id?' on':''}" data-fc="${s.id}" style="${A.filterCat===s.id?'border-color:'+s.c+';color:'+s.c+';background:'+s.bg:''}"><span class="cbar-sub" style="background:${s.c}"></span>${s.l}</div>`; });
-    cfHtml+=`</div>`;
-  }
-  cfHtml+=`</div>`;
+  A.filterCat='all';const cfHtml='';
 
   // Filter & group tasks — exclude ideas и auto из основного списка
   let all=A.tasks.filter(t=>{
@@ -1656,14 +1656,13 @@ function card(t,grp){
   const catObj=A.cats.find(c=>c.id===t.cat);
   const parentCat=catObj&&catObj.parent?A.cats.find(c=>c.id===catObj.parent):null;
   let tags=`<div class="tc-tags">`;
-  if(parentCat) tags+=`<span class="tag" style="background:${parentCat.bg};color:${parentCat.c}">${parentCat.l}</span>`;
-  tags+=`<span class="tag" style="background:${cat.bg};color:${cat.c}">${cat.l}</span>`;
   tags+=`<span class="tag ${stat.cls}">${stat.l}</span>`;
   if(t.dl&&!isDone) tags+=`<span class="tag" style="color:${ovd?'var(--red)':'var(--t2)'};font-weight:${ovd?'800':'600'}">${ovd?'⚠️ Просрочено! ':fmtD(t.dl)}</span>`;
   if(hasRem) tags+=`<span class="tag t-rem">🔔 ${fmtDT(hasRem)}</span>`;
+  if(t.ch&&t.ch.length) tags+=`<span class="tag" style="color:var(--rg1)">⛓ ${t.ch.length}</span>`;
   tags+=`</div>`;
   const note=t.note?`<div class="tc-note">${escH(t.note.slice(0,90))}${t.note.length>90?'…':''}</div>`:'';
-  return `<div class="tc ${pCls}" data-del="task:${t.id}" data-grp="${grp||'x'}" onclick="openEdit(${t.id})">
+  return `<div class="tc ${pCls}" data-del="task:${t.id}" data-grp="${grp||'x'}" onclick="openChain(${t.id})">
     <div class="tc-chk${isDone?' on':''}" onclick="toggleDone(event,${t.id})"></div>
     <div class="tc-body"><div class="tc-title${isDone?' done':''}">${escH(t.title)}</div>${tags}${note}</div>
   </div>`;
@@ -2334,6 +2333,147 @@ function openNew(){
   A.edit={cat:A.filterCat!=='all'?A.filterCat:'tasks',p:'yellow',s:'todo',dl:A.selDate!==today()?A.selDate:'',note:''};
   showTaskSheet(false);
 }
+
+// ═══════════════════════════════════════════════════════════
+// ЦЕПОЧКИ: доска шагов задачи (дерево с датами, масштаб, перемещение)
+// t.ch = [{id, x:текст, d:дата, p:id родителя (0 = сама задача)}]
+// ═══════════════════════════════════════════════════════════
+const CH_W=170,CH_H=78,CH_GX=22,CH_GY=56;
+let _cv=null,_cvPtr=new Map(),_cvDown=null;
+function chTask(){return _cv?A.tasks.find(t=>t.id===_cv.id):null;}
+function openChain(id){
+  const t=A.tasks.find(x=>x.id===id);if(!t)return;
+  _cv={id,sel:0,x:0,y:0,k:1};
+  let v=$('chv');if(!v){v=document.createElement('div');v.id='chv';document.body.appendChild(v);}
+  v.className='chv on';
+  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()">‹</button><div class="chv-t" id="chvT"></div><div class="chv-zm"><button onclick="chZoom(.77)">−</button><button onclick="chZoom(1.3)">+</button><button onclick="chFit()">⤢</button></div></div>
+    <div class="chv-vp" id="chvVp"><div class="chv-w" id="chvW"></div></div>
+    <div class="chv-bar" id="chvBar"></div>`;
+  chRender();chFit();chBind();
+}
+function closeChain(){
+  const v=$('chv');if(v){v.className='chv';setTimeout(()=>{if(!_cv)v.innerHTML='';},300);}
+  _cv=null;_cvPtr.clear();render();
+}
+function chLayout(t){
+  const kids={};
+  const ids=new Set((t.ch||[]).map(s=>s.id));
+  (t.ch||[]).forEach(s=>{const p=ids.has(s.p)?s.p:0;(kids[p]=kids[p]||[]).push(s);});
+  Object.values(kids).forEach(a=>a.sort((a,b)=>(a.d||'').localeCompare(b.d||'')||a.id-b.id));
+  const wc={};
+  const wd=id=>{if(wc[id]!=null)return wc[id];const k=kids[id]||[];return wc[id]=k.length?Math.max(CH_W,k.reduce((n,c)=>n+wd(c.id),0)+CH_GX*(k.length-1)):CH_W;};
+  const pos={};let maxD=0;
+  const place=(id,x0,d)=>{
+    const k=kids[id]||[],tw=wd(id);maxD=Math.max(maxD,d);
+    pos[id]={x:x0+tw/2-CH_W/2,y:d*(CH_H+CH_GY)};
+    if(!k.length)return;
+    const used=k.reduce((n,c)=>n+wd(c.id),0)+CH_GX*(k.length-1);
+    let cx=x0+(tw-used)/2;
+    k.forEach(c=>{place(c.id,cx,d+1);cx+=wd(c.id)+CH_GX;});
+  };
+  place(0,0,0);
+  return{pos,kids,W:wd(0),H:(maxD+1)*(CH_H+CH_GY)-CH_GY};
+}
+function chRender(){
+  const t=chTask();if(!t)return;
+  const L=chLayout(t);_cv.L=L;
+  $('chvT').textContent=t.title;
+  const pr=PRIOS.find(x=>x.id===t.p)||PRIOS[1];
+  let h=`<svg class="chv-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}"><defs><marker id="chA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--t3)"/></marker></defs>`;
+  const ids=new Set((t.ch||[]).map(s=>s.id));
+  (t.ch||[]).forEach(s=>{
+    const pid=ids.has(s.p)?s.p:0,a=L.pos[pid],b=L.pos[s.id];if(!a||!b)return;
+    const x1=a.x+CH_W/2,y1=a.y+CH_H,x2=b.x+CH_W/2,y2=b.y,m=(y1+y2)/2;
+    h+=`<path d="M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2-2}" fill="none" stroke="var(--t3)" stroke-width="1.6" marker-end="url(#chA)"/>`;
+  });
+  h+='</svg>';
+  const rp=L.pos[0];
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?fmtD(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  (t.ch||[]).forEach(s=>{
+    const q=L.pos[s.id];if(!q)return;
+    h+=`<div class="chn${_cv.sel===s.id?' sel':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px"><div class="chn-d">${s.d?fmtD(s.d):''}</div><div class="chn-x">${escH(s.x)}</div></div>`;
+  });
+  const w=$('chvW');w.style.width=L.W+'px';w.style.height=L.H+'px';w.innerHTML=h;
+  chApply();chBar();
+}
+function chBar(){
+  const sel=_cv.sel;
+  $('chvBar').innerHTML=`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="${sel?`chStep(${sel},0)`:'chEditTask()'}">Изменить</button>${sel?`<button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`:''}`;
+}
+function chApply(){const w=$('chvW');if(w)w.style.transform=`translate(${_cv.x}px,${_cv.y}px) scale(${_cv.k})`;}
+function chFit(){
+  const vp=$('chvVp');if(!vp||!_cv.L)return;
+  const vw=vp.clientWidth,vh=vp.clientHeight,L=_cv.L;
+  const k=Math.min(1,(vw-32)/L.W,(vh-32)/L.H);
+  _cv.k=Math.max(.25,k);_cv.x=(vw-L.W*_cv.k)/2;_cv.y=16;chApply();
+}
+function chZoom(f,cx,cy){
+  const vp=$('chvVp'),r=vp.getBoundingClientRect();
+  if(cx==null){cx=r.width/2;cy=r.height/2;}
+  const k=Math.max(.2,Math.min(2.5,_cv.k*f)),r2=k/_cv.k;
+  _cv.x=cx-(cx-_cv.x)*r2;_cv.y=cy-(cy-_cv.y)*r2;_cv.k=k;chApply();
+}
+function chBind(){
+  const vp=$('chvVp');
+  vp.onpointerdown=e=>{
+    vp.setPointerCapture(e.pointerId);_cvPtr.set(e.pointerId,{x:e.clientX,y:e.clientY});
+    _cvDown={t:e.target.closest('.chn'),x:e.clientX,y:e.clientY,moved:false};
+    if(_cvPtr.size>1)_cvDown.moved=true;
+  };
+  vp.onpointermove=e=>{
+    const o=_cvPtr.get(e.pointerId);if(!o)return;
+    const n={x:e.clientX,y:e.clientY};
+    if(_cvPtr.size===1){
+      _cv.x+=n.x-o.x;_cv.y+=n.y-o.y;
+      if(_cvDown&&Math.hypot(n.x-_cvDown.x,n.y-_cvDown.y)>6)_cvDown.moved=true;
+      chApply();
+    }else if(_cvPtr.size===2){
+      const other=[..._cvPtr.entries()].find(([id])=>id!==e.pointerId)[1];
+      const d0=Math.hypot(o.x-other.x,o.y-other.y),d1=Math.hypot(n.x-other.x,n.y-other.y);
+      const r=vp.getBoundingClientRect();
+      if(d0>0)chZoom(d1/d0,(n.x+other.x)/2-r.left,(n.y+other.y)/2-r.top);
+      _cv.x+=(n.x-o.x)/2;_cv.y+=(n.y-o.y)/2;chApply();
+    }
+    _cvPtr.set(e.pointerId,n);
+  };
+  const up=e=>{
+    _cvPtr.delete(e.pointerId);
+    if(_cvDown&&!_cvDown.moved&&_cvPtr.size===0){
+      _cv.sel=_cvDown.t?+_cvDown.t.dataset.n:_cv.sel;chRender();
+    }
+    if(_cvPtr.size===0)_cvDown=null;
+  };
+  vp.onpointerup=up;vp.onpointercancel=up;
+  vp.onwheel=e=>{e.preventDefault();const r=vp.getBoundingClientRect();chZoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);};
+}
+function chEditTask(){const id=_cv.id;closeChain();openEdit(id);}
+// add: chStep(0,parentId) — новый шаг после parentId; chStep(id,0) — правка шага
+function chStep(id,parent){
+  const t=chTask();if(!t)return;
+  const s=id?(t.ch||[]).find(x=>x.id===id):null;
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Новый шаг'}</span><div class="sht-x" onclick="closeSheet()">✕</div></div>
+    <div class="ss"><div class="sl">Что произошло</div><textarea class="si" id="chX" rows="2">${s?escH(s.x):''}</textarea></div>
+    <div class="ss"><div class="sl">Дата</div><input type="date" class="si" id="chD" value="${s?s.d||today():today()}"></div>
+    <button class="btn-s" onclick="chSave(${id},${parent})">Сохранить</button>`);
+}
+function chSave(id,parent){
+  const t=chTask();if(!t)return;
+  const x=($('chX')?.value||'').trim(),d=$('chD')?.value||today();
+  if(!x){toast('Введи, что произошло');return;}
+  t.ch=t.ch||[];
+  if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;}}
+  else{const nid=t.ch.reduce((m,q)=>Math.max(m,q.id),0)+1;t.ch.push({id:nid,x,d,p:parent||0});_cv.sel=nid;}
+  saveState();closeSheet();chRender();if(!id)chFit();
+}
+function chDel(id){
+  const t=chTask();if(!t)return;
+  const rm=new Set([id]);let grow=true;
+  while(grow){grow=false;t.ch.forEach(s=>{if(!rm.has(s.id)&&rm.has(s.p)){rm.add(s.id);grow=true;}});}
+  const par=(t.ch.find(s=>s.id===id)||{}).p||0;
+  t.ch=t.ch.filter(s=>!rm.has(s.id));
+  _cv.sel=par;saveState();chRender();toast(rm.size>1?'Ветка удалена':'Шаг удалён');
+}
+
 function openEdit(id){
   A.edit={...A.tasks.find(t=>t.id===id)};
   if(!A.edit.title){toast('Задача не найдена');return;}
@@ -2389,7 +2529,6 @@ function showTaskSheet(isEdit){
     </div>
     <div class="ss"><div class="sl">Приоритет</div>${pHtml}</div>
     <div class="ss"><div class="sl">Статус</div>${sHtml}</div>
-    <div class="ss"><div class="sl">Категория</div>${cHtml}</div>
     <div class="ss"><div class="sl">Дедлайн</div>
       ${qdHtml}
       <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
@@ -3168,7 +3307,7 @@ function doneTreeHtml(done){
           h+=`<div class="gl" style="padding-left:14px"><span style="color:var(--t3)">${fmtD(d)||'Без даты'}</span><span class="gl-n">${ts.length}</span></div>`;
           ts.forEach(t=>{
             const cat=getCat(t.cat);
-            h+=`<div class="done-card" data-del="task:${t.id}" data-grp="done" onclick="openEdit(${t.id})">
+            h+=`<div class="done-card" data-del="task:${t.id}" data-grp="done" onclick="openChain(${t.id})">
               <div class="done-chk">✓</div>
               <div class="done-body"><div class="done-title">${escH(t.title)}</div>
               <div class="done-meta"><span class="tag" style="background:${cat.bg};color:${cat.c}">${cat.l}</span></div></div>
