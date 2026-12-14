@@ -3552,7 +3552,22 @@ function lpMove(x,y,ev){
   if(!_lp.drag&&(Math.abs(y-_lp.startY)>6||Math.abs(x-_lp.sx)>6)){_lp.drag=true;t.classList.add('lp-drag');}
   if(!_lp.drag)return;
   if(ev&&ev.cancelable)ev.preventDefault();
-  if((kind==='task'||kind==='wait')&&!_lp.merge&&Math.abs(x-_lp.sx)>40){_lp.merge=true;t.classList.add('lp-float');}
+  if((kind==='task'||kind==='wait')&&!_lp.merge){
+    if(Math.abs(x-_lp.sx)>22){_lp.merge=true;t.classList.add('lp-float');}
+    else{ // задержка над другой задачей = перенос в цепочку
+      clearTimeout(_lp.dwT);
+      _lp.dwT=setTimeout(()=>{
+        if(!_lp.drag||_lp.merge||_lp.sel!==t)return;
+        let hit=[...document.elementsFromPoint(x,y)].map(e=>e.closest&&e.closest('.tc[data-del^="task:"]')).find(c=>c&&c!==t);
+        if(!hit){const isT=c=>c&&c.matches&&c.matches('.tc[data-del^="task:"]');
+          const cs=[t.previousElementSibling,t.nextElementSibling].filter(isT);
+          hit=cs.sort((a,b)=>Math.abs(a.getBoundingClientRect().top+a.offsetHeight/2-y)-Math.abs(b.getBoundingClientRect().top+b.offsetHeight/2-y))[0];}
+        if(hit){_lp.merge=true;t.classList.add('lp-float');hit.classList.add('lp-tgt');
+          t.style.transform='translate('+(x-_lp.sx)+'px,'+((y-_lp.startY)-(t.offsetTop-_lp.origTop))+'px)';
+          try{if(navigator.vibrate)navigator.vibrate(15);}catch(_){}}
+      },500);
+    }
+  }
   if(_lp.merge){
     t.style.transform='translate('+(x-_lp.sx)+'px,'+((y-_lp.startY)-(t.offsetTop-_lp.origTop))+'px)';
     const hit=[...document.elementsFromPoint(x,y)].map(e=>e.closest&&e.closest('.tc[data-del^="task:"]')).find(c=>c&&c!==t);
@@ -3581,6 +3596,7 @@ function lpEnd(){
     return;
   }
   const t=_lp.sel;
+  clearTimeout(_lp.dwT);
   if(t&&_lp.merge){
     const tg=document.querySelector('.tc.lp-tgt');
     document.querySelectorAll('.tc.lp-tgt').forEach(c=>c.classList.remove('lp-tgt'));
@@ -3592,7 +3608,7 @@ function lpEnd(){
       const tid=tg.dataset.del.split(':')[1],nid=lpMerge(k,id,tid);
       if(nid){render();openChain(+tid);_cv.sel=nid;chRender();toast('Перенесено в цепочку');return;}
     }
-    return;
+    render();return;
   }
   if(t&&_lp.drag){
     t.classList.remove('lp-drag');t.style.transform='';
