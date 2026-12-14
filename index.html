@@ -1489,6 +1489,8 @@ function chSyncAll(){
   if(!A.tasks)return;
   if(!A.waits)A.waits=[];
   let ch=false;
+  // чистка старых заметок шагов формата «Этап: X\n дата · X»
+  A.tasks.forEach(t=>(t.ch||[]).forEach(x=>{if(x.n&&/^Этап: /.test(x.n)){x.n=x.n.split('\n')[0].replace(/^Этап: /,'');ch=true;}}));
   A.tasks.forEach(t=>{
     const steps=t.ch||[];if(!steps.length)return;
     const hasKid=new Set(steps.map(s=>s.p));
@@ -2720,7 +2722,6 @@ function showTaskSheet(isEdit){
       <textarea class="si" id="fT" rows="2" placeholder="Что нужно сделать?">${e.title||''}</textarea>
     </div>
     <div class="ss"><div class="sl">Приоритет</div>${pHtml}</div>
-    <div class="ss"><div class="sl">Статус</div>${sHtml}</div>
     <div class="ss"><div class="sl">Дедлайн</div>
       ${qdHtml}
       <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
