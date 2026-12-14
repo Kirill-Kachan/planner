@@ -677,6 +677,8 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chv-add,.chv-sec{font-size:13.5px}
 .chv-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px;line-height:1.2}
 .chn.root .chn-x{font-size:14.5px;line-height:1.2}
+.chv,.chv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chn-d{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--t2);opacity:.85;margin-bottom:4px;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -2400,26 +2402,43 @@ function chLayout(t){
     k.forEach(c=>{place(c.id,cx,d+1);cx+=wd(c.id)+CH_GX;});
   };
   place(0,0,0);
-  return{pos,kids,W:wd(0),H:(maxD+1)*(CH_H+CH_GY)-CH_GY};
+  const auto={};Object.keys(pos).forEach(k=>{auto[k]={x:pos[k].x,y:pos[k].y};});
+  const cum={0:{x:0,y:0}};
+  const walk=id=>(kids[id]||[]).forEach(c=>{cum[c.id]={x:cum[id].x+(c.ox||0),y:cum[id].y+(c.oy||0)};walk(c.id);});
+  walk(0);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  Object.keys(pos).forEach(k=>{const q=cum[k]||{x:0,y:0};pos[k]={x:auto[k].x+q.x,y:auto[k].y+q.y};x0=Math.min(x0,pos[k].x);y0=Math.min(y0,pos[k].y);x1=Math.max(x1,pos[k].x+CH_W);y1=Math.max(y1,pos[k].y+CH_H);});
+  Object.keys(pos).forEach(k=>{pos[k].x-=x0;pos[k].y-=y0;});
+  return{pos,auto,cum,kids,sh:{x:-x0,y:-y0},W:x1-x0,H:y1-y0};
 }
+function chEdge(a,b){
+  const W=CH_W,H=CH_H;let x1,y1,x2,y2,d;
+  if(b.y>=a.y+H-8){x1=a.x+W/2;y1=a.y+H;x2=b.x+W/2;y2=b.y-2;const m=(y1+y2)/2;d=`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;}
+  else if(b.y+H<=a.y+8){x1=a.x+W/2;y1=a.y;x2=b.x+W/2;y2=b.y+H+2;const m=(y1+y2)/2;d=`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;}
+  else if(b.x>=a.x){x1=a.x+W;y1=a.y+H/2;x2=b.x-2;y2=b.y+H/2;const m=(x1+x2)/2;d=`M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
+  else{x1=a.x;y1=a.y+H/2;x2=b.x+W+2;y2=b.y+H/2;const m=(x1+x2)/2;d=`M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
+  return `<path d="${d}" fill="none" stroke="var(--t3)" stroke-width="1.6" marker-end="url(#chA)"/>`;
+}
+function chDt(d){if(!d)return'';const m=String(d).match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`${m[3]}.${m[2]}.${m[1].slice(2)}`:'';}
 function chRender(){
   const t=chTask();if(!t)return;
-  const L=chLayout(t);_cv.L=L;
+  const L=chLayout(t);
+  if(_cv.L&&_cv.L.sh){_cv.x-=(L.sh.x-_cv.L.sh.x)*_cv.k;_cv.y-=(L.sh.y-_cv.L.sh.y)*_cv.k;}
+  _cv.L=L;
   $('chvT').textContent=t.title;
   const pr=PRIOS.find(x=>x.id===t.p)||PRIOS[1];
   let h=`<svg class="chv-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}"><defs><marker id="chA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--t3)"/></marker></defs>`;
   const ids=new Set((t.ch||[]).map(s=>s.id));
   (t.ch||[]).forEach(s=>{
     const pid=ids.has(s.p)?s.p:0,a=L.pos[pid],b=L.pos[s.id];if(!a||!b)return;
-    const x1=a.x+CH_W/2,y1=a.y+CH_H,x2=b.x+CH_W/2,y2=b.y,m=(y1+y2)/2;
-    h+=`<path d="M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2-2}" fill="none" stroke="var(--t3)" stroke-width="1.6" marker-end="url(#chA)"/>`;
+    h+=chEdge(a,b);
   });
   h+='</svg>';
   const rp=L.pos[0];
-  h+=`<div class="chn root${_cv.sel===0?' sel':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?fmtD(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?chDt(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
-    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${s.d?fmtD(s.d):''}</div><div class="chn-x">${escH(s.x)}</div></div>`;
+    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${chDt(s.d)}</div><div class="chn-x">${escH(s.x)}</div></div>`;
   });
   const w=$('chvW');w.style.width=L.W+'px';w.style.height=L.H+'px';w.innerHTML=h;
   chApply();chBar();
@@ -2464,7 +2483,14 @@ function chCarryEnd(x,y,apply){
   if(!apply)return;
   const t=chTask();if(!t)return;
   const n=chUnder(x,y,c.skip);
-  if(n){const s=t.ch.find(q=>q.id===c.id);if(s){s.p=+n.dataset.n;_cv.sel=c.id;saveState();toast('Шаг перенесён');}}
+  const s=t.ch.find(q=>q.id===c.id);
+  if(n){if(s){s.p=+n.dataset.n;s.ox=0;s.oy=0;_cv.sel=c.id;saveState();toast('Шаг привязан');}}
+  else if(s&&Math.hypot(x-c.sx,y-c.sy)>12){
+    const vr=$('chvVp').getBoundingClientRect(),L=_cv.L;
+    const nx=(x-vr.left-_cv.x)/_cv.k-c.gx-L.sh.x,ny=(y-vr.top-_cv.y)/_cv.k-c.gy-L.sh.y;
+    const pc=L.cum[s.p&&L.cum[s.p]?s.p:0]||{x:0,y:0},pa=L.auto[s.id];
+    s.ox=Math.round(nx-pa.x-pc.x);s.oy=Math.round(ny-pa.y-pc.y);_cv.sel=c.id;saveState();
+  }
   chRender();
 }
 function chBind(){
@@ -2484,7 +2510,9 @@ function chBind(){
         g.style.cssText=`position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;transform:none;z-index:300;pointer-events:none;`;
         g.style.fontSize=(_cv.k*100)+'%';
         document.body.appendChild(g);node.classList.add('carry');
-        _cvCarry={id,ghost:g,skip:chDesc(t,id),dx:r.left-e.clientX,dy:r.top-e.clientY};
+        const vr=vp.getBoundingClientRect(),pp=_cv.L.pos[id];
+        _cvCarry={id,ghost:g,skip:chDesc(t,id),dx:r.left-e.clientX,dy:r.top-e.clientY,
+          gx:(e.clientX-vr.left-_cv.x)/_cv.k-pp.x,gy:(e.clientY-vr.top-_cv.y)/_cv.k-pp.y,sx:e.clientX,sy:e.clientY};
         try{if(navigator.vibrate)navigator.vibrate(15);}catch(_){}
       },450);
     }
@@ -2529,7 +2557,7 @@ function chInfo(id){
   if(id&&!s)return;
   const x=s?s.x:t.title,d=s?s.d:(t.dl||t.dd||''),n=s?s.n:t.note;
   openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Задача'}</span><div class="sht-x" onclick="closeSheet()">✕</div></div>
-    <div class="ss">${d?`<div class="sl" style="margin-bottom:6px">${fmtD(d)}</div>`:''}
+    <div class="ss">${d?`<div class="sl" style="margin-bottom:6px;text-transform:none">${chDt(d)||fmtD(d)}</div>`:''}
     <div style="font-size:17px;font-weight:700;line-height:1.35;white-space:pre-wrap;word-break:break-word;margin-bottom:12px">${escH(x)}</div>
     ${n?`<div class="sl">Заметки</div><div style="font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin-bottom:14px;color:var(--t2)">${escH(n)}</div>`:''}</div>
     <button class="btn-s" onclick="${s?`chStep(${id},0)`:'chEditTask()'}">Изменить</button>`);
