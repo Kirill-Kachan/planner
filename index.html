@@ -638,11 +638,11 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chv-vp{flex:1;position:relative;overflow:hidden;touch-action:none;background-image:radial-gradient(var(--bd2) 1px,transparent 1px);background-size:22px 22px}
 .chv-w{position:absolute;left:0;top:0;transform-origin:0 0}
 .chv-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.chn{position:absolute;width:170px;height:78px;box-sizing:border-box;padding:8px 10px;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden}
+.chn{position:absolute;width:170px;height:96px;box-sizing:border-box;padding:8px 10px;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden}
 .chn.root{border-left:5px solid var(--acc)}
 .chn.sel{border-color:var(--rg1);box-shadow:0 0 0 2px color-mix(in srgb,var(--rg1) 35%,transparent)}
 .chn-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:800;color:var(--rg1);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
-.chn-x{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chn-x{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .chv-zm{display:flex;gap:6px}
 .chv-zm button{width:34px;height:34px;border-radius:10px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);font-size:20px;font-weight:700}
 .chv-bar{display:flex;gap:10px;padding:12px 14px 18px}
@@ -2351,7 +2351,7 @@ function openNew(){
 // ЦЕПОЧКИ: доска шагов задачи (дерево с датами, масштаб, перемещение)
 // t.ch = [{id, x:текст, d:дата, p:id родителя (0 = сама задача)}]
 // ═══════════════════════════════════════════════════════════
-const CH_W=170,CH_H=78,CH_GX=22,CH_GY=56;
+const CH_W=170,CH_H=96,CH_GX=22,CH_GY=56;
 let _cv=null,_cvPtr=new Map(),_cvDown=null;
 function chTask(){return _cv?A.tasks.find(t=>t.id===_cv.id):null;}
 function openChain(id){
@@ -2491,12 +2491,23 @@ function chBind(){
     if(_cvCarry){chCarryEnd(e.clientX,e.clientY,e.type==='pointerup');_cvPtr.delete(e.pointerId);_cvDown=null;return;}
     _cvPtr.delete(e.pointerId);
     if(_cvDown&&!_cvDown.moved&&_cvPtr.size===0){
-      _cv.sel=_cvDown.t?+_cvDown.t.dataset.n:_cv.sel;chRender();
+      _cv.sel=_cvDown.t?+_cvDown.t.dataset.n:_cv.sel;chRender();if(_cvDown.t)chInfo(_cv.sel);
     }
     if(_cvPtr.size===0)_cvDown=null;
   };
   vp.onpointerup=up;vp.onpointercancel=up;
   vp.onwheel=e=>{e.preventDefault();const r=vp.getBoundingClientRect();chZoom(e.deltaY<0?1.12:.89,e.clientX-r.left,e.clientY-r.top);};
+}
+function chInfo(id){
+  const t=chTask();if(!t)return;
+  const s=id?(t.ch||[]).find(x=>x.id===id):null;
+  if(id&&!s)return;
+  const x=s?s.x:t.title,d=s?s.d:(t.dl||t.dd||''),n=s?s.n:t.note;
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Задача'}</span><div class="sht-x" onclick="closeSheet()">✕</div></div>
+    <div class="ss">${d?`<div class="sl" style="margin-bottom:6px">${fmtD(d)}</div>`:''}
+    <div style="font-size:17px;font-weight:700;line-height:1.35;white-space:pre-wrap;word-break:break-word;margin-bottom:12px">${escH(x)}</div>
+    ${n?`<div class="sl">Заметки</div><div style="font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin-bottom:14px;color:var(--t2)">${escH(n)}</div>`:''}</div>
+    <button class="btn-s" onclick="${s?`chStep(${id},0)`:'chEditTask()'}">Изменить</button>`);
 }
 function chEditTask(){const id=_cv.id;closeChain();openEdit(id);}
 // add: chStep(0,parentId) — новый шаг после parentId; chStep(id,0) — правка шага
@@ -2505,6 +2516,7 @@ function chStep(id,parent){
   const s=id?(t.ch||[]).find(x=>x.id===id):null;
   openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Новый шаг'}</span><div class="sht-x" onclick="closeSheet()">✕</div></div>
     <div class="ss"><div class="sl">Что произошло</div><textarea class="si" id="chX" rows="2">${s?escH(s.x):''}</textarea></div>
+    <div class="ss"><div class="sl">Заметки</div><textarea class="si" id="chN" rows="3">${s?escH(s.n||''):''}</textarea></div>
     <div class="ss"><div class="sl">Дата</div><input type="date" class="si" id="chD" value="${s?s.d||today():today()}"></div>
     <button class="btn-s" onclick="chSave(${id},${parent})">Сохранить</button>`);
 }
@@ -2513,8 +2525,9 @@ function chSave(id,parent){
   const x=($('chX')?.value||'').trim(),d=$('chD')?.value||today();
   if(!x){toast('Введи, что произошло');return;}
   t.ch=t.ch||[];
-  if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;}}
-  else{const nid=t.ch.reduce((m,q)=>Math.max(m,q.id),0)+1;t.ch.push({id:nid,x,d,p:parent||0});_cv.sel=nid;}
+  const nt=($('chN')?.value||'').trim();
+  if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;s.n=nt;}}
+  else{const nid=t.ch.reduce((m,q)=>Math.max(m,q.id),0)+1;t.ch.push({id:nid,x,d,p:parent||0,n:nt});_cv.sel=nid;}
   saveState();closeSheet();chRender();if(!id)chFit();
 }
 function chDel(id){
@@ -3430,23 +3443,24 @@ function lpMerge(kind,id,targetId){
   const T=A.tasks.find(x=>String(x.id)===String(targetId));
   if(!T||(kind==='task'&&String(id)===String(targetId)))return false;
   T.ch=T.ch||[];
-  let text,date,kids=[];
+  let text,date,note='',wid=0,kids=[];
   if(kind==='task'){
     const S=A.tasks.find(x=>String(x.id)===String(id));if(!S)return false;
-    text=S.title;date=S.doneAt||S.dl||S.dd||today();kids=S.ch||[];
+    text=S.title;note=S.note||'';date=S.doneAt||S.dl||S.dd||today();kids=S.ch||[];
     A.tasks=A.tasks.filter(x=>x!==S);delete A.reminders[S.id];
   }else{
     const W=(A.waits||[]).find(x=>String(x.id)===String(id));if(!W)return false;
-    text=[W.who,W.what].filter(Boolean).join(': ')+(W.stage?' — '+W.stage:'');date=W.since||today();
-    A.waits=A.waits.filter(x=>x!==W);
+    if(T.ch.some(q=>q.w===W.id)){toast('Уже в этой цепочке');return false;}
+    text=[W.who,W.what].filter(Boolean).join(': ');wid=W.id;date=W.since||today();
+    note=[W.stage?'Этап: '+W.stage:'',...(W.log||[]).map(l=>fmtD(l.d)+' · '+l.s)].filter(Boolean).join('\n');
   }
   let nid=T.ch.reduce((m,q)=>Math.max(m,q.id),0);
   const last=T.ch.slice().sort((a,b)=>b.id-a.id)[0];
   const first=++nid;
-  T.ch.push({id:first,x:text,d:date,p:last?last.id:0});
+  T.ch.push({id:first,x:text,d:date,p:last?last.id:0,n:note,w:wid||undefined});
   const map={0:first};
   kids.forEach(k=>{map[k.id]=++nid;});
-  kids.forEach(k=>{T.ch.push({id:map[k.id],x:k.x,d:k.d,p:map[k.p||0]});});
+  kids.forEach(k=>{T.ch.push({id:map[k.id],x:k.x,d:k.d,p:map[k.p||0],n:k.n||''});});
   saveState();
   return first;
 }
