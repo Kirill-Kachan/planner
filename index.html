@@ -662,6 +662,21 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chv-add,.chv-sec{flex:1 1 0;min-width:0;height:50px;border-radius:15px;font-size:14px;font-weight:700}
 .chv-add{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc)}
 .chv-del{color:var(--red)}
+.chv-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px}
+.chv-t{text-align:center;font-size:19px;font-weight:800;letter-spacing:-.02em}
+.chv-zm{position:absolute;right:14px;bottom:100px;z-index:5;display:flex;flex-direction:column;gap:8px}
+.chn{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 12px}
+.chn-d{font-size:10.5px;letter-spacing:.07em;margin-bottom:5px}
+.chn-x{font-size:14px;font-weight:600;line-height:1.28;letter-spacing:-.01em;-webkit-line-clamp:3}
+.chn.root{border-left-width:1.5px;border-top:4px solid var(--acc);background:var(--bg3)}
+.chn.root .chn-x{font-size:16px;font-weight:800;letter-spacing:-.02em}
+.chn.fin{border-color:#4aa57a;background:color-mix(in srgb,#4aa57a 12%,var(--bg2))}
+.chn.fin .chn-x{opacity:.7}
+.chn-ck{position:absolute;top:5px;right:7px;font-style:normal;font-size:12px;font-weight:900;color:#4aa57a}
+.chv-sec.chv-ok{color:#4aa57a}
+.chv-add,.chv-sec{font-size:13.5px}
+.chv-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px;line-height:1.2}
+.chn.root .chn-x{font-size:14.5px;line-height:1.2}
 </style>
 </head>
 <body>
@@ -2359,7 +2374,7 @@ function openChain(id){
   _cv={id,sel:0,x:0,y:0,k:1};
   let v=$('chv');if(!v){v=document.createElement('div');v.id='chv';document.body.appendChild(v);}
   v.className='chv on';
-  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()">‹</button><div class="chv-t" id="chvT"></div><div class="chv-zm"><button onclick="chZoom(.77)">−</button><button onclick="chZoom(1.3)">+</button><button onclick="chFit()">⤢</button></div></div>
+  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()">‹</button><div class="chv-t" id="chvT"></div><div class="chv-sp"></div></div><div class="chv-zm"><button onclick="chZoom(1.3)">+</button><button onclick="chZoom(.77)">−</button><button onclick="chFit()">⤢</button></div>
     <div class="chv-vp" id="chvVp"><div class="chv-w" id="chvW"></div></div>
     <div class="chv-bar" id="chvBar"></div>`;
   chRender();chFit();chBind();
@@ -2404,13 +2419,23 @@ function chRender(){
   h+=`<div class="chn root${_cv.sel===0?' sel':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?fmtD(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
-    h+=`<div class="chn${_cv.sel===s.id?' sel':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px"><div class="chn-d">${s.d?fmtD(s.d):''}</div><div class="chn-x">${escH(s.x)}</div></div>`;
+    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${s.d?fmtD(s.d):''}</div><div class="chn-x">${escH(s.x)}</div></div>`;
   });
   const w=$('chvW');w.style.width=L.W+'px';w.style.height=L.H+'px';w.innerHTML=h;
   chApply();chBar();
 }
+function chPar(id){const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);return s?(s.p||0):0;}
+function chFin(id){
+  const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);if(!s)return;
+  s.f=s.f?0:1;saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
+}
 function chBar(){
   const sel=_cv.sel;
+  const st=sel?(chTask().ch||[]).find(x=>x.id===sel):null;
+  $('chvBar').innerHTML=sel
+    ?`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="chStep(0,chPar(${sel}))">Рядом</button><button class="chv-sec${st&&st.f?' chv-ok':''}" onclick="chFin(${sel})">${st&&st.f?'Открыть':'Готово'}</button><button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`
+    :`<button class="chv-add" onclick="chStep(0,0)">Шаг</button><button class="chv-sec" onclick="chEditTask()">Изменить</button>`;
+  return;
   $('chvBar').innerHTML=`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="${sel?`chStep(${sel},0)`:'chEditTask()'}">Изменить</button>${sel?`<button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`:''}`;
 }
 function chApply(){const w=$('chvW');if(w)w.style.transform=`translate(${_cv.x}px,${_cv.y}px) scale(${_cv.k})`;}
