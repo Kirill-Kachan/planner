@@ -1470,15 +1470,20 @@ function glassSettingsHtml(){
 // Синхронизация: незавершённые концы веток доски → «Жду ответа» (завершённые остаются только на доске)
 // Двусторонняя связь записи «Жду ответа» и шага доски (только для пунктов, перенесённых пальцем на доску)
 function wtToSteps(w){
-  if(!w||w.auto)return;
+  if(!w)return;
   A.tasks.forEach(t=>(t.ch||[]).forEach(s=>{
     if(String(s.w)!==String(w.id))return;
-    s.x=[w.who,w.what].filter(Boolean).join(': ');s.d=w.since||s.d;s.n=w.stage||'';s.f=w.done?1:0;
+    s.x=w.auto?(w.what||s.x):[w.who,w.what].filter(Boolean).join(': ');s.d=w.since||s.d;s.n=w.stage||'';s.f=w.done?1:0;
   }));
 }
 function stepToWt(s){
   const w=s&&s.w?(A.waits||[]).find(x=>String(x.id)===String(s.w)):null;
-  if(!w||w.auto)return;
+  if(!w)return;
+  if(w.auto){
+    w.what=s.x;w.since=s.d||w.since;w.stage=s.n||'';
+    if(s.f){A.waits=A.waits.filter(x=>x!==w);s.w=0;}
+    return;
+  }
   const i=(s.x||'').indexOf(': ');
   if(i>0){w.who=s.x.slice(0,i);w.what=s.x.slice(i+2);}else w.what=s.x;
   w.since=s.d||w.since;
@@ -1738,7 +1743,7 @@ function card(t,grp){
   const catObj=A.cats.find(c=>c.id===t.cat);
   const parentCat=catObj&&catObj.parent?A.cats.find(c=>c.id===catObj.parent):null;
   let tags=`<div class="tc-tags">`;
-  tags+=`<span class="tag ${stat.cls}">${stat.l}</span>`;
+
   if(t.dl&&!isDone) tags+=`<span class="tag" style="color:${ovd?'var(--red)':'var(--t2)'};font-weight:${ovd?'800':'600'}">${ovd?'⚠️ Просрочено! ':fmtD(t.dl)}</span>`;
   if(hasRem) tags+=`<span class="tag t-rem">🔔 ${fmtDT(hasRem)}</span>`;
   if(t.ch&&t.ch.length) tags+=`<span class="tag" style="color:var(--rg1)">⛓ ${t.ch.length}</span>`;
@@ -2488,7 +2493,7 @@ function chRender(){
   });
   h+='</svg>';
   const rp=L.pos[0];
-  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl&&t.s!=='done'?chDt(t.dl):getStat(t.s).l}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl?chDt(t.dl):''}</div><div class="chn-x">${escH(t.title)}</div></div>`;
   const selS=(t.ch||[]).find(z=>z.id===_cv.sel),lkSrc=new Set(selS?[selS.p||0,...(selS.q||[])]:[]);
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
