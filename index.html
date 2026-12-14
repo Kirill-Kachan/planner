@@ -1417,7 +1417,7 @@ function saveWait(id){
   if(!A.waits)A.waits=[];
   if(id){
     const w=A.waits.find(x=>String(x.id)===String(id));
-    if(w){if(stage&&stage!==w.stage){(w.log=w.log||[]).push({d:today(),s:stage});}Object.assign(w,{who,what,stage,since});}
+    if(w){if(stage&&stage!==w.stage){(w.log=w.log||[]).push({d:today(),s:stage});}Object.assign(w,{who,what,stage,since});wtToSteps(w);}
   } else {
     const w={id:Date.now(),who,what,stage,since,done:false,log:[]};
     if(stage)w.log.push({d:today(),s:stage});
@@ -1425,8 +1425,8 @@ function saveWait(id){
   }
   saveState();closeSheet();render();toast(id?'Сохранено':'Добавлено');
 }
-function doneWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=true;w.doneAt=today();A.tasks.forEach(t=>(t.ch||[]).forEach(s=>{if(String(s.w)===String(id))s.f=1;}));saveState();closeSheet();render();toast('Отмечено: ответ получен');}
-function reopenWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=false;delete w.doneAt;saveState();closeSheet();render();}
+function doneWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=true;w.doneAt=today();wtToSteps(w);saveState();closeSheet();render();toast('Отмечено: ответ получен');}
+function reopenWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=false;delete w.doneAt;wtToSteps(w);saveState();closeSheet();render();}
 // ══════════ ПРОЗРАЧНОСТЬ ИНТЕРФЕЙСА ══════════
 function applyGlass(){
   if(!document.getElementById('wall')){const w=document.createElement('div');w.id='wall';document.body.insertBefore(w,document.body.firstChild);}
@@ -1468,6 +1468,23 @@ function glassSettingsHtml(){
 }
 
 // Синхронизация: незавершённые концы веток доски → «Жду ответа» (завершённые остаются только на доске)
+// Двусторонняя связь записи «Жду ответа» и шага доски (только для пунктов, перенесённых пальцем на доску)
+function wtToSteps(w){
+  if(!w||w.auto)return;
+  A.tasks.forEach(t=>(t.ch||[]).forEach(s=>{
+    if(String(s.w)!==String(w.id))return;
+    s.x=[w.who,w.what].filter(Boolean).join(': ');s.d=w.since||s.d;s.n=w.stage||'';s.f=w.done?1:0;
+  }));
+}
+function stepToWt(s){
+  const w=s&&s.w?(A.waits||[]).find(x=>String(x.id)===String(s.w)):null;
+  if(!w||w.auto)return;
+  const i=(s.x||'').indexOf(': ');
+  if(i>0){w.who=s.x.slice(0,i);w.what=s.x.slice(i+2);}else w.what=s.x;
+  w.since=s.d||w.since;
+  if((s.n||'')!==(w.stage||'')){w.stage=s.n||'';if(w.stage)(w.log=w.log||[]).push({d:today(),s:w.stage});}
+  if(!!s.f!==!!w.done){w.done=!!s.f;if(s.f)w.doneAt=today();else delete w.doneAt;}
+}
 function chSyncAll(){
   if(!A.tasks)return;
   if(!A.waits)A.waits=[];
@@ -2492,7 +2509,7 @@ function chLinkTap(x){
 }
 function chFin(id){
   const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);if(!s)return;
-  s.f=s.f?0:1;saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
+  s.f=s.f?0:1;stepToWt(s);saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
 }
 function chBar(){
   const sel=_cv.sel;
@@ -2636,7 +2653,7 @@ function chSave(id,parent){
   if(!x){toast('Введи, что произошло');return;}
   t.ch=t.ch||[];
   const nt=($('chN')?.value||'').trim();
-  if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;s.n=nt;}}
+  if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;s.n=nt;stepToWt(s);}}
   else{const nid=t.ch.reduce((m,q)=>Math.max(m,q.id),0)+1;t.ch.push({id:nid,x,d,p:parent||0,n:nt});_cv.sel=nid;}
   saveState();closeSheet();chRender();if(!id)chFit();
 }
@@ -3562,7 +3579,7 @@ function lpMerge(kind,id,targetId){
     const W=(A.waits||[]).find(x=>String(x.id)===String(id));if(!W)return false;
     if(T.ch.some(q=>q.w===W.id)){toast('Уже в этой цепочке');return false;}
     text=[W.who,W.what].filter(Boolean).join(': ');wid=W.id;date=W.since||today();
-    note=[W.stage?'Этап: '+W.stage:'',...(W.log||[]).map(l=>fmtD(l.d)+' · '+l.s)].filter(Boolean).join('\n');
+    note=W.stage||'';
   }
   let nid=T.ch.reduce((m,q)=>Math.max(m,q.id),0);
   const last=T.ch.slice().sort((a,b)=>b.id-a.id)[0];
