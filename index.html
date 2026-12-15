@@ -693,6 +693,12 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .exwh-l::-webkit-scrollbar{display:none}
 .exwh-i{height:40px;line-height:40px;scroll-snap-align:center;text-align:center;font-size:16px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
 .exwh-i.on{color:var(--tx);font-size:19px;font-weight:800}
+.exb-addEx{background:transparent;color:var(--acc);border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);height:46px}
+.wkm{padding:8px 12px 26px}
+.wkm-i{padding:16px 10px;text-align:center;font-size:16px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer}
+.wkm-i:active{background:var(--bg3)}
+.wkm-d{color:var(--red)}
+.wkm-c{border-bottom:none;color:var(--t2);margin-top:6px}
 </style>
 </head>
 <body>
@@ -3161,7 +3167,7 @@ function openWorkoutForm(type,wid,draft,copyId){
   openSheet(`
     <div class="sht-hdr">
       <span class="sht-ttl">${wid?'Редактировать тренировку':'Новая тренировка'}</span>
-      <button class="exb-ic" style="width:auto;padding:0 10px;margin-right:8px" onclick="minimizeWorkout()" title="Свернуть, продолжить позже">▾ Свернуть</button>
+      <button class="exb-ic" style="width:40px;height:40px;margin-right:8px;font-size:20px;letter-spacing:1px" onclick="wkMenu('${wid||''}')">⋯</button>
       <div class="sht-x" onclick="closeSheet()">✕</div>
     </div>
     <div class="ss" style="display:flex;gap:8px">
@@ -3175,11 +3181,8 @@ function openWorkoutForm(type,wid,draft,copyId){
       <div id="exList">${exHtml}</div>
       <input type="hidden" id="wId" value="${wid||''}">
       <button class="exb-addEx" onclick="addEx()">＋ Добавить упражнение</button>
-      <button class="exb-find" onclick="openExPicker()">🔍 Найти в истории упражнений</button>
     </div>
     <button class="btn-s" onclick="saveWorkout()">${wid?'Сохранить изменения':'Сохранить тренировку'}</button>
-    ${wid?`<button class="btn-sec" onclick="openCopyWorkout('${wid}')">⧉ Копировать в новую тренировку</button>
-    <button class="btn-d" onclick="delWorkout('${wid}')">🗑 Удалить тренировку</button>`:''}
   `);
   updateWkPill();
  }catch(e){
@@ -3308,6 +3311,16 @@ function saveWorkout(){
   saveState();closeSheet();render();toast(f.wid?'Тренировка обновлена':'Тренировка сохранена');
 }
 // ── Свернуть/развернуть действующую тренировку ──
+function wkMenu(wid){
+  exWhClose();
+  const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd';bd.onclick=exWhClose;document.body.appendChild(bd);
+  const w=document.createElement('div');w.id='exWh';w.className='exwh wkm';
+  w.innerHTML=`<div class="wkm-i" onclick="exWhClose();minimizeWorkout()">Свернуть, продолжить позже</div>
+    ${wid?`<div class="wkm-i" onclick="exWhClose();openCopyWorkout('${wid}')">Копировать в новую тренировку</div>
+    <div class="wkm-i wkm-d" onclick="exWhClose();delWorkout('${wid}')">Удалить тренировку</div>`:''}
+    <div class="wkm-i wkm-c" onclick="exWhClose()">Отмена</div>`;
+  document.body.appendChild(w);
+}
 function minimizeWorkout(){
   try{A._wDraft=collectForm();localStorage.setItem('pln6_draft',JSON.stringify(A._wDraft));}catch(e){}
   closeSheet();updateWkPill();
