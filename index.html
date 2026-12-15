@@ -695,9 +695,11 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .exwh-i.on{color:var(--tx);font-size:19px;font-weight:800}
 .exb-addEx{background:transparent;color:var(--acc);border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);height:46px}
 .wkm-i:active{background:var(--bg3)}
-.wkfab{position:fixed;right:18px;bottom:26px;z-index:215;width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:800;line-height:1;color:var(--tx);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);padding:0 0 6px}
-.wkpop{position:fixed;right:14px;bottom:92px;z-index:270;width:270px;padding:4px 6px;border-radius:18px;background:color-mix(in srgb,var(--bg2) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--bd2);box-shadow:0 14px 40px rgba(0,0,0,.55)}
-.wkpop .wkm-i{padding:14px 12px;text-align:left;font-size:15px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer}
+.wkfab{position:fixed;bottom:calc(var(--nav-h) + 20px);right:16px;z-index:215;width:54px;height:54px;border-radius:18px;background:rgba(26,143,255,.22);-webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(26,143,255,.50);box-shadow:0 6px 24px rgba(26,143,255,.30),inset 0 1px 0 rgba(255,255,255,.15);color:rgba(255,255,255,.95);font-size:26px;font-weight:300;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .13s,opacity .13s;line-height:1;padding:0 0 7px;font-family:'Inter',sans-serif}
+.wkfab:active{transform:scale(.91);opacity:.75}
+.wkpop{position:fixed;right:16px;bottom:calc(var(--nav-h) + 20px + 54px + 12px);z-index:270;min-width:290px;padding:4px 6px;border-radius:18px;background:color-mix(in srgb,var(--bg2) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--bd2);box-shadow:0 14px 40px rgba(0,0,0,.55);transform-origin:bottom right;animation:wkpop .16s ease-out}
+@keyframes wkpop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:scale(1)}}
+.wkpop .wkm-i{white-space:nowrap;padding:14px 12px;text-align:left;font-size:15px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer}
 .wkpop .wkm-i:active{background:var(--bg3)}
 .wkm-d{color:var(--red)}
 .wkpop .wkm-c{display:none}
@@ -3322,7 +3324,7 @@ function wkFab(wid){
 function wkFabOff(){const o=$('wkFab');if(o)o.remove();}
 function wkMenu(wid){
   exWhClose();
-  const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd';bd.onclick=exWhClose;document.body.appendChild(bd);
+  const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd pb';bd.onclick=exWhClose;document.body.appendChild(bd);
   const w=document.createElement('div');w.id='exWh';w.className='wkpop';
   w.innerHTML=`<div class="wkm-i" onclick="exWhClose();minimizeWorkout()">Свернуть, продолжить позже</div>
     ${wid?`<div class="wkm-i" onclick="exWhClose();openCopyWorkout('${wid}')">Копировать в новую тренировку</div>
