@@ -550,8 +550,10 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 .exb-addEx{width:100%;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:14px;font-weight:800;margin-top:2px;border:none;cursor:pointer;font-family:inherit}
 .exb-find{width:100%;height:38px;border-radius:12px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;margin-top:8px;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit}
 .exb-fill{width:100%;height:36px;border-radius:10px;background:var(--bbg);color:var(--acc);font-size:12px;font-weight:700;margin-bottom:10px;border:none;cursor:pointer;font-family:inherit}
-#wkPill{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(var(--nav-h,80px) + env(safe-area-inset-bottom) + 18px);z-index:90;background:var(--acc);color:#fff;border-radius:22px;padding:10px 16px;font-size:13px;font-weight:700;gap:12px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.35);cursor:pointer;max-width:92vw}
-#wkPill .wkp-x{opacity:.85;padding:0 2px;font-size:14px}
+#wkPill{position:fixed;left:16px;bottom:calc(var(--nav-h) + 20px);height:54px;z-index:90;background:rgba(26,143,255,.22);-webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(26,143,255,.50);box-shadow:0 6px 24px rgba(26,143,255,.30),inset 0 1px 0 rgba(255,255,255,.15);color:rgba(255,255,255,.95);border-radius:18px;padding:0 6px 0 18px;font-size:14px;font-weight:700;gap:6px;align-items:center;cursor:pointer;max-width:calc(100vw - 54px - 48px)}
+#wkPill:active{opacity:.75}
+#wkPill .wkp-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#wkPill .wkp-x{width:40px;height:40px;display:flex;align-items:center;justify-content:center;opacity:.8;font-size:15px;flex-shrink:0}
 
 .gl.fold{cursor:pointer;display:flex;align-items:center;gap:8px}
 .gl.fold .gl-n{margin-left:0}
@@ -3164,7 +3166,7 @@ function openWorkoutForm(type,wid,draft,copyId){
   openSheet(`
     <div class="sht-hdr">
       <span class="sht-ttl">${wid?'Редактировать тренировку':'Новая тренировка'}</span>
-      <div class="sht-x" onclick="closeSheet()">✕</div>
+      <div class="sht-x" onclick="closeWorkoutForm()">✕</div>
     </div>
     <div class="ss" style="display:flex;gap:8px">
       <div style="flex:1"><div class="sl">Дата</div><input type="date" class="si" id="wDate" value="${model.date}"></div>
@@ -3292,11 +3294,10 @@ function addEx(){
   list.insertAdjacentHTML('beforeend',exBlockHtml({n:'',ladder:0,sets:[{r:'',w:''}]},null,null));
   const inp=list.lastElementChild.querySelector('.exn');if(inp)inp.focus();
 }
-function saveWorkout(){
-  const f=collectForm();
-  const exs=f.blocks.map(blockToEx).filter(Boolean);
-  if(!exs.length){toast('Добавь упражнение и заполни повторения');return;}
-  const name=f.name.trim();
+function wkCommit(f){
+  const exs=(f.blocks||[]).map(blockToEx).filter(Boolean);
+  if(!exs.length)return false;
+  const name=(f.name||'').trim();
   if(f.wid){
     const i=A.workouts.findIndex(w=>w.id===f.wid);
     if(i!==-1){A.workouts[i]={...A.workouts[i],date:f.date,type:f.type,exs};if(name)A.workouts[i].name=name;else delete A.workouts[i].name;}
@@ -3304,14 +3305,23 @@ function saveWorkout(){
     const w={id:'w'+Date.now(),date:f.date,type:f.type,exs};if(name)w.name=name;
     A.workouts.push(w);
   }
-  clearWkDraft();
-  saveState();closeSheet();render();toast(f.wid?'Тренировка обновлена':'Тренировка сохранена');
+  saveState();return true;
 }
-// ── Свернуть/развернуть действующую тренировку ──
+function saveWorkout(){
+  const f=collectForm();
+  if(!wkCommit(f)){toast('Добавь упражнение и заполни повторения');return;}
+  clearWkDraft();closeSheet();render();toast(f.wid?'Тренировка обновлена':'Тренировка сохранена');
+}
+// ✕ в форме: закрыть, сохранив внесённое (если есть заполненные подходы)
+function closeWorkoutForm(){
+  const f=collectForm(),ok=wkCommit(f);
+  clearWkDraft();closeSheet();
+  if(ok){render();toast('Тренировка сохранена');}
+}
 function minimizeWorkout(){
   try{A._wDraft=collectForm();localStorage.setItem('pln6_draft',JSON.stringify(A._wDraft));}catch(e){}
   closeSheet();updateWkPill();
-  toast('Тренировка свёрнута — вернуться: плашка внизу');
+  toast('Тренировка свёрнута');
 }
 function resumeWorkout(){
   if(!A._wDraft)return;
@@ -3323,8 +3333,9 @@ function clearWkDraft(){
 }
 function discardWkDraft(e){
   if(e)e.stopPropagation();
-  if(!confirm('Удалить свёрнутую тренировку (несохранённые данные пропадут)?'))return;
+  const ok=A._wDraft&&wkCommit(A._wDraft);
   clearWkDraft();
+  if(ok){render();toast('Тренировка сохранена');}
 }
 function updateWkPill(){
   if(A._wDraft===undefined){try{A._wDraft=JSON.parse(localStorage.getItem('pln6_draft')||'null');}catch(e){A._wDraft=null;}}
@@ -3336,8 +3347,8 @@ function updateWkPill(){
     p.onclick=resumeWorkout;
     document.body.appendChild(p);
   }
-  const n=(A._wDraft.blocks||[]).filter(b=>(b.n||'').trim()).length;
-  p.innerHTML='<span>🏋 Тренировка в процессе · '+n+' упр. · развернуть ▴</span><span class="wkp-x" onclick="discardWkDraft(event)">✕</span>';
+  const n=(A._wDraft.blocks||[]).map(blockToEx).filter(Boolean).length;
+  p.innerHTML='<span class="wkp-t">Тренировка'+(n?' · '+n+' упр.':'')+'</span><span class="wkp-x" onclick="discardWkDraft(event)">✕</span>';
   p.style.display='flex';
 }
 // ── Поиск по истории упражнений ──
