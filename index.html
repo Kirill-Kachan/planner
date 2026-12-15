@@ -682,11 +682,17 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chv-sec.chv-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc)}
 .chn.src{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
 .chv-bar{gap:7px}.chv-add,.chv-sec{font-size:12.5px;padding:0}
-.exdd{position:fixed;z-index:260;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg2);border:1px solid var(--bd2);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);padding:4px}
-.exdd-i{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
-.exdd-i:active{background:var(--bg3)}
-.exdd-i em{font-style:normal;font-size:11px;font-weight:600;color:var(--t3);flex-shrink:0}
-.exdd-new{color:var(--acc);border-top:1px solid var(--bd);border-radius:0 0 10px 10px}
+.exwh-bd{position:fixed;inset:0;z-index:265;background:rgba(0,0,0,.45)}
+.exwh{position:fixed;left:0;right:0;bottom:0;z-index:270;padding:14px 16px 28px;background:color-mix(in srgb,var(--bg2) 88%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border-top:1px solid var(--bd2);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5)}
+.exwh-h{display:flex;gap:10px;align-items:center}
+.exwh-h .si{flex:1}
+.exwh-x{width:40px;height:40px;border-radius:50%;border:none;background:var(--bg3);color:var(--t2);font-size:15px}
+.exwh-w{position:relative;height:200px;margin:10px 0 12px;-webkit-mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(transparent,#000 30%,#000 70%,transparent)}
+.exwh-band{position:absolute;left:0;right:0;top:80px;height:40px;border-radius:12px;background:rgba(255,255,255,.09);pointer-events:none}
+.exwh-l{height:200px;overflow-y:auto;scroll-snap-type:y mandatory;padding:80px 0;box-sizing:border-box;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.exwh-l::-webkit-scrollbar{display:none}
+.exwh-i{height:40px;line-height:40px;scroll-snap-align:center;text-align:center;font-size:16px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
+.exwh-i.on{color:var(--tx);font-size:19px;font-weight:800}
 </style>
 </head>
 <body>
@@ -3018,34 +3024,49 @@ function exMigrate(){
   const em={};Object.keys(A.exMuscle||{}).forEach(n=>{const c=canon[exKey(n)]||n;if(!em[c])em[c]=A.exMuscle[n];});A.exMuscle=em;
   saveState();localStorage.setItem('pln6_exnorm1','1');
 }
-function exDdHide(){const d=$('exDd');if(d)d.style.display='none';}
-function exDdOpen(inp,showAll){
-  let dd=$('exDd');
-  if(!dd){dd=document.createElement('div');dd.id='exDd';dd.className='exdd';document.body.appendChild(dd);
-    dd.addEventListener('mousedown',e=>e.preventDefault());
-    dd.addEventListener('click',e=>{
-      const it=e.target.closest('.exdd-i');if(!it||!dd._inp)return;
-      const inp=dd._inp;let n=it.dataset.n;
-      if(it.dataset.new){n=exCanon(inp.value);if(!allExNames()[n]&&n){(A.exBase=A.exBase||[]).push(n);saveState();}}
-      inp.value=n;const el=inp.closest('.exb');exDdHide();inp.blur();
-      if(el)onExName(+el.dataset.i);
-    });
-  }
-  dd._inp=inp;
-  const q=showAll?'':exKey(inp.value),all=allExNames(),names=Object.keys(all).filter(n=>!q||exKey(n).includes(q));
-  const exists=Object.keys(all).some(n=>exKey(n)===exKey(inp.value));
-  let h=names.map(n=>`<div class="exdd-i" data-n="${escH(n)}"><span>${escH(n)}</span><em>${escH(muscleOf(n))}</em></div>`).join('');
-  if(exKey(inp.value)&&!exists)h+=`<div class="exdd-i exdd-new" data-new="1"><span>＋ Добавить «${escH(inp.value.trim())}»</span></div>`;
-  if(!h){dd.style.display='none';return;}
-  dd.innerHTML=h;
-  const r=inp.getBoundingClientRect(),vh=(window.visualViewport?window.visualViewport.height:innerHeight);
-  const below=vh-r.bottom-12,above=r.top-12;
-  dd.style.display='block';dd.style.left=r.left+'px';dd.style.width=r.width+'px';
-  if(below>=170||below>=above){dd.style.top=(r.bottom+4)+'px';dd.style.bottom='auto';dd.style.maxHeight=Math.max(120,Math.min(300,below))+'px';}
-  else{dd.style.bottom=(innerHeight-r.top+4)+'px';dd.style.top='auto';dd.style.maxHeight=Math.max(120,Math.min(300,above))+'px';}
+// ── Выбор упражнения «барабаном» (как в iPhone) ──
+const EXW_H=40;
+function exDdHide(){exWhClose();}
+function exWhClose(){['exWh','exWhBd'].forEach(id=>{const e=$(id);if(e)e.remove();});if(window.visualViewport)window.visualViewport.removeEventListener('resize',exWhPos);}
+function exWhPos(){const w=$('exWh');if(!w)return;const v=window.visualViewport;w.style.bottom=v?Math.max(0,innerHeight-v.height-v.offsetTop)+'px':'0';}
+function exWhOpen(inp){
+  exWhClose();
+  const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd';bd.onclick=exWhClose;document.body.appendChild(bd);
+  const w=document.createElement('div');w.id='exWh';w.className='exwh';
+  w.innerHTML=`<div class="exwh-h"><input class="si" id="exWhQ" placeholder="🔍 Поиск или новое упражнение" autocomplete="off" oninput="exWhFill()"><button class="exwh-x" onclick="exWhClose()">✕</button></div>
+    <div class="exwh-w"><div class="exwh-band"></div><div class="exwh-l" id="exWhL" onscroll="exWhScr()"></div></div>
+    <button class="btn-s" onclick="exWhOk()">Выбрать</button>`;
+  document.body.appendChild(w);w._inp=inp;
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',exWhPos);
+  exWhFill(inp.value);exWhPos();
 }
-document.addEventListener('pointerdown',e=>{const d=$('exDd');if(d&&d.style.display!=='none'&&!e.target.closest('#exDd')&&!e.target.closest('.exn'))exDdHide();},true);
-document.addEventListener('scroll',e=>{const d=$('exDd');if(d&&d.style.display!=='none'&&!(e.target.closest&&e.target.closest('#exDd')))exDdHide();},true);
+function exWhFill(sel){
+  const w=$('exWh');if(!w)return;
+  const q=$('exWhQ').value,k=exKey(q),all=allExNames();
+  let names=Object.keys(all).filter(n=>!k||exKey(n).includes(k));
+  const exists=Object.keys(all).some(n=>exKey(n)===k);
+  let h=names.map(n=>`<div class="exwh-i" data-n="${escH(n)}">${escH(n)}</div>`).join('');
+  if(k&&!exists)h+=`<div class="exwh-i" data-new="1" data-n="${escH(q.replace(/\s+/g,' ').trim())}">＋ Добавить «${escH(q.trim())}»</div>`;
+  const L=$('exWhL');L.innerHTML=h||'<div class="exwh-i">Нет упражнений</div>';
+  L.onclick=e=>{const it=e.target.closest('.exwh-i');if(!it)return;const i=[...L.children].indexOf(it);L.scrollTo({top:i*EXW_H,behavior:'smooth'});};
+  let idx=0;
+  if(typeof sel==='string'&&sel){const i=names.findIndex(n=>exKey(n)===exKey(sel));if(i>=0)idx=i;}
+  L.scrollTop=idx*EXW_H;exWhScr();
+}
+function exWhScr(){
+  const L=$('exWhL');if(!L)return;
+  const idx=Math.max(0,Math.min(L.children.length-1,Math.round(L.scrollTop/EXW_H)));
+  [...L.children].forEach((c,i)=>c.classList.toggle('on',i===idx));
+}
+function exWhOk(){
+  const w=$('exWh'),L=$('exWhL');if(!w||!L)return;
+  const idx=Math.max(0,Math.min(L.children.length-1,Math.round(L.scrollTop/EXW_H)));
+  const it=L.children[idx];if(!it||!it.dataset.n)return;
+  const inp=w._inp;let n=it.dataset.n;
+  if(it.dataset.new){n=exCanon(n);if(n&&!allExNames()[n]){(A.exBase=A.exBase||[]).push(n);saveState();}}
+  inp.value=n;const el=inp.closest('.exb');exWhClose();
+  if(el)onExName(+el.dataset.i);
+}
 function setRowHtml(k,s,ph){
   return `<div class="exr"><span class="exr-n">${k+1}</span>
     <input class="si sr" type="number" inputmode="numeric" placeholder="${ph?escH(ph.r):'повт.'}" value="${s&&s.r!==''&&s.r!=null?escH(s.r):''}">
@@ -3063,7 +3084,7 @@ function exBlockHtml(b,pe,peDate){
   return `<div class="exb" id="exBlock${i}" data-i="${i}" data-ph='${escH(JSON.stringify(phs))}'>
     <div class="exb-h">
       <button class="exb-fold" onclick="foldEx(${i})" title="Свернуть/развернуть" id="exFold${i}">▾</button>
-      <input class="si exn" placeholder="Упражнение" autocomplete="off" value="${escH(b.n||'')}" onfocus="exDdOpen(this,1)" oninput="onExInput(${i});exDdOpen(this)" onchange="onExName(${i})">
+      <input class="si exn" placeholder="Упражнение" autocomplete="off" readonly inputmode="none" value="${escH(b.n||'')}" onclick="exWhOpen(this)" onchange="onExName(${i})">
       <button class="exb-ic" onclick="moveExUp(${i})" title="Вверх">↑</button>
       <button class="exb-ic" onclick="moveExDown(${i})" title="Вниз">↓</button>
       <button class="exb-ic dng" onclick="removeEx(${i})" title="Удалить упражнение">✕</button>
