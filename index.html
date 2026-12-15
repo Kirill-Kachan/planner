@@ -550,10 +550,9 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 .exb-addEx{width:100%;height:44px;border-radius:12px;background:var(--acc);color:#fff;font-size:14px;font-weight:800;margin-top:2px;border:none;cursor:pointer;font-family:inherit}
 .exb-find{width:100%;height:38px;border-radius:12px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;margin-top:8px;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit}
 .exb-fill{width:100%;height:36px;border-radius:10px;background:var(--bbg);color:var(--acc);font-size:12px;font-weight:700;margin-bottom:10px;border:none;cursor:pointer;font-family:inherit}
-#wkPill{position:fixed;left:16px;bottom:calc(var(--nav-h) + 20px);height:54px;z-index:90;background:rgba(26,143,255,.22);-webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(26,143,255,.50);box-shadow:0 6px 24px rgba(26,143,255,.30),inset 0 1px 0 rgba(255,255,255,.15);color:rgba(255,255,255,.95);border-radius:18px;padding:0 6px 0 18px;font-size:14px;font-weight:700;gap:6px;align-items:center;cursor:pointer;max-width:calc(100vw - 54px - 48px)}
-#wkPill:active{opacity:.75}
-#wkPill .wkp-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#wkPill .wkp-x{width:40px;height:40px;display:flex;align-items:center;justify-content:center;opacity:.8;font-size:15px;flex-shrink:0}
+#wkPill{position:fixed;right:16px;bottom:calc(var(--nav-h) + 20px + 54px + 12px);width:54px;height:54px;z-index:90;background:rgba(26,143,255,.22);-webkit-backdrop-filter:blur(20px) saturate(200%);backdrop-filter:blur(20px) saturate(200%);border:1px solid rgba(26,143,255,.50);box-shadow:0 6px 24px rgba(26,143,255,.30),inset 0 1px 0 rgba(255,255,255,.15);color:rgba(255,255,255,.95);border-radius:18px;align-items:center;justify-content:center;cursor:pointer}
+#wkPill:active{transform:scale(.91);opacity:.75}
+#wkPill .wkp-n{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:var(--acc);color:#fff;font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
 
 .gl.fold{cursor:pointer;display:flex;align-items:center;gap:8px}
 .gl.fold .gl-n{margin-left:0}
@@ -1547,7 +1546,7 @@ function chSyncAll(){
   if(ch)saveState();
 }
 function render(){
-  chSyncAll();exMigrate();
+  chSyncAll();exMigrate();setTimeout(updateWkPill,0);
   const app=$('app');
   // FAB visible on tasks, workouts, auto, notes
   const showFab=['tasks','workouts','auto','memos','pay'].includes(A.nav);
@@ -3172,7 +3171,7 @@ function openWorkoutForm(type,wid,draft,copyId){
       <div style="flex:1"><div class="sl">Дата</div><input type="date" class="si" id="wDate" value="${model.date}"></div>
       <div style="flex:1"><div class="sl">Тип</div><select class="si" id="wType">${tsel}</select></div>
     </div>
-    <div class="ss"><div class="sl">Название (необязательно)</div><input class="si" id="wName" placeholder="Например: Грудь + плечи" value="${escH(model.name)}"></div>
+    <input type="hidden" id="wName" value="${escH(model.name)}">
     <div class="ss">
       <div class="sl">Упражнения${prevLabel}</div>
       ${(!filled&&prev)?`<button class="exb-fill" onclick="fillFromPrev()">↺ Подставить значения прошлой тренировки</button>`:''}
@@ -3340,7 +3339,7 @@ function discardWkDraft(e){
 function updateWkPill(){
   if(A._wDraft===undefined){try{A._wDraft=JSON.parse(localStorage.getItem('pln6_draft')||'null');}catch(e){A._wDraft=null;}}
   let p=$('wkPill');
-  const show=!!A._wDraft&&!($('ovl')&&$('ovl').classList.contains('on'));
+  const show=!!A._wDraft&&A.nav==='workouts'&&!($('ovl')&&$('ovl').classList.contains('on'));
   if(!show){if(p)p.style.display='none';return;}
   if(!p){
     p=document.createElement('div');p.id='wkPill';
@@ -3348,7 +3347,7 @@ function updateWkPill(){
     document.body.appendChild(p);
   }
   const n=(A._wDraft.blocks||[]).map(blockToEx).filter(Boolean).length;
-  p.innerHTML='<span class="wkp-t">Тренировка'+(n?' · '+n+' упр.':'')+'</span><span class="wkp-x" onclick="discardWkDraft(event)">✕</span>';
+  p.innerHTML=svgIcon('workout',24)+(n?'<i class="wkp-n">'+n+'</i>':'');
   p.style.display='flex';
 }
 // ── Поиск по истории упражнений ──
