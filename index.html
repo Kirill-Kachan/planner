@@ -1484,12 +1484,13 @@ function wtToSteps(w){
   if(!w)return;
   A.tasks.forEach(t=>(t.ch||[]).forEach(s=>{
     if(String(s.w)!==String(w.id))return;
-    s.x=w.auto?(w.what||s.x):[w.who,w.what].filter(Boolean).join(': ');s.d=w.since||s.d;s.n=w.stage||'';s.f=w.done?1:0;
+    s.x=w.auto?(w.what||s.x):[w.who,w.what].filter(Boolean).join(': ');s.d=w.since||s.d;s.n=w.stage||'';s.f=w.done?1:0;s.u=w.u=Date.now();
   }));
 }
 function stepToWt(s){
   const w=s&&s.w?(A.waits||[]).find(x=>String(x.id)===String(s.w)):null;
   if(!w)return;
+  s.u=w.u=Date.now();
   if(w.auto){
     w.what=s.x;w.since=s.d||w.since;w.stage=s.n||'';
     if(s.f){A.waits=A.waits.filter(x=>x!==w);s.w=0;}
@@ -1505,6 +1506,15 @@ function chSyncAll(){
   if(!A.tasks)return;
   if(!A.waits)A.waits=[];
   let ch=false;
+  // сверка связанных пар: побеждает более свежая правка; без меток (старые данные) — доска
+  A.tasks.forEach(t=>(t.ch||[]).forEach(x=>{
+    const w=x.w?A.waits.find(q=>String(q.id)===String(x.w)):null;if(!w)return;
+    const mine=w.auto?[w.what,w.since,w.stage||'',!!w.done]:[[w.who,w.what].filter(Boolean).join(': '),w.since,w.stage||'',!!w.done];
+    const same=mine[0]===x.x&&mine[1]===(x.d||w.since)&&mine[2]===(x.n||'')&&mine[3]===!!x.f;
+    if(same)return;
+    if((w.u||0)>(x.u||0))wtToSteps(w);else stepToWt(x);
+    ch=true;
+  }));
   // чистка старых заметок шагов формата «Этап: X\n дата · X»
   A.tasks.forEach(t=>(t.ch||[]).forEach(x=>{if(x.n&&/^Этап: /.test(x.n)){x.n=x.n.split('\n')[0].replace(/^Этап: /,'');ch=true;}}));
   A.tasks.forEach(t=>{
