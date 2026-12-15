@@ -694,11 +694,14 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .exwh-i{height:40px;line-height:40px;scroll-snap-align:center;text-align:center;font-size:16px;font-weight:600;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 14px}
 .exwh-i.on{color:var(--tx);font-size:19px;font-weight:800}
 .exb-addEx{background:transparent;color:var(--acc);border:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);height:46px}
-.wkm{padding:8px 12px 26px}
-.wkm-i{padding:16px 10px;text-align:center;font-size:16px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer}
 .wkm-i:active{background:var(--bg3)}
+.wkfab{position:fixed;right:18px;bottom:26px;z-index:215;width:52px;height:52px;border-radius:50%;font-size:24px;font-weight:800;line-height:1;color:var(--tx);background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);box-shadow:0 8px 24px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.15);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);padding:0 0 6px}
+.wkpop{position:fixed;right:14px;bottom:92px;z-index:270;width:270px;padding:4px 6px;border-radius:18px;background:color-mix(in srgb,var(--bg2) 90%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border:1px solid var(--bd2);box-shadow:0 14px 40px rgba(0,0,0,.55)}
+.wkpop .wkm-i{padding:14px 12px;text-align:left;font-size:15px;font-weight:600;border-bottom:1px solid var(--bd);cursor:pointer}
+.wkpop .wkm-i:active{background:var(--bg3)}
 .wkm-d{color:var(--red)}
-.wkm-c{border-bottom:none;color:var(--t2);margin-top:6px}
+.wkpop .wkm-c{display:none}
+.exwh-bd.pb{background:transparent}
 </style>
 </head>
 <body>
@@ -3167,7 +3170,6 @@ function openWorkoutForm(type,wid,draft,copyId){
   openSheet(`
     <div class="sht-hdr">
       <span class="sht-ttl">${wid?'Редактировать тренировку':'Новая тренировка'}</span>
-      <button class="exb-ic" style="width:40px;height:40px;margin-right:8px;font-size:20px;letter-spacing:1px" onclick="wkMenu('${wid||''}')">⋯</button>
       <div class="sht-x" onclick="closeSheet()">✕</div>
     </div>
     <div class="ss" style="display:flex;gap:8px">
@@ -3184,6 +3186,7 @@ function openWorkoutForm(type,wid,draft,copyId){
     </div>
     <button class="btn-s" onclick="saveWorkout()">${wid?'Сохранить изменения':'Сохранить тренировку'}</button>
   `);
+  wkFab(wid);
   updateWkPill();
  }catch(e){
    console.error('openWorkoutForm error:', e);
@@ -3311,10 +3314,16 @@ function saveWorkout(){
   saveState();closeSheet();render();toast(f.wid?'Тренировка обновлена':'Тренировка сохранена');
 }
 // ── Свернуть/развернуть действующую тренировку ──
+function wkFab(wid){
+  const o=$('wkFab');if(o)o.remove();
+  const b=document.createElement('button');b.id='wkFab';b.className='wkfab';b.textContent='⋯';
+  b.onclick=()=>wkMenu(wid||'');document.body.appendChild(b);
+}
+function wkFabOff(){const o=$('wkFab');if(o)o.remove();}
 function wkMenu(wid){
   exWhClose();
   const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd';bd.onclick=exWhClose;document.body.appendChild(bd);
-  const w=document.createElement('div');w.id='exWh';w.className='exwh wkm';
+  const w=document.createElement('div');w.id='exWh';w.className='wkpop';
   w.innerHTML=`<div class="wkm-i" onclick="exWhClose();minimizeWorkout()">Свернуть, продолжить позже</div>
     ${wid?`<div class="wkm-i" onclick="exWhClose();openCopyWorkout('${wid}')">Копировать в новую тренировку</div>
     <div class="wkm-i wkm-d" onclick="exWhClose();delWorkout('${wid}')">Удалить тренировку</div>`:''}
@@ -4134,7 +4143,7 @@ function openSheet(html){
   setTimeout(()=>{$('sht').scrollTop=0;},50);
 }
 function closeSheet(){
-  exDdHide();
+  exDdHide();wkFabOff();
   $('ovl').classList.remove('on');
   setTimeout(()=>{if(!$('ovl').classList.contains('on'))$('sht').innerHTML='';updateWkPill();},280);
 }
