@@ -682,6 +682,11 @@ body.glass-on .rc,body.glass-on .tc,body.glass-on .wk-card,body.glass-on .done-c
 .chv-sec.chv-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--acc)}
 .chn.src{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
 .chv-bar{gap:7px}.chv-add,.chv-sec{font-size:12.5px;padding:0}
+.exdd{position:fixed;z-index:260;display:none;overflow-y:auto;-webkit-overflow-scrolling:touch;background:var(--bg2);border:1px solid var(--bd2);border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.5);padding:4px}
+.exdd-i{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 12px;border-radius:10px;font-size:15px;font-weight:600;cursor:pointer}
+.exdd-i:active{background:var(--bg3)}
+.exdd-i em{font-style:normal;font-size:11px;font-weight:600;color:var(--t3);flex-shrink:0}
+.exdd-new{color:var(--acc);border-top:1px solid var(--bd);border-radius:0 0 10px 10px}
 </style>
 </head>
 <body>
@@ -872,7 +877,7 @@ function loadState(){
     A.autoService=d.autoService&&d.autoService.length?d.autoService:seedAutoService();
     A.workoutTypes=d.workoutTypes&&d.workoutTypes.length?d.workoutTypes:[...WORKOUT_TYPES];
     A.memos=d.memos||[];
-    A.payments=d.payments||[];A.waits=d.waits||[];A.exMuscle=d.exMuscle||{};A.ui=d.ui||{glass:0,blur:28};
+    A.payments=d.payments||[];A.waits=d.waits||[];A.exMuscle=d.exMuscle||{};A.exBase=d.exBase||[];A.ui=d.ui||{glass:0,blur:28};
     migrateLadderExercises(); // авто-исправление старого формата лесенки
     migrateLadderNames();importOct26();fixOct26b();
   }catch(e){
@@ -888,7 +893,7 @@ function saveState(){
     cats:A.cats,notion:A.notion,theme:A.theme,
     autoTasks:A.autoTasks||[],autoService:A.autoService||[],
     workoutTypes:A.workoutTypes||[],memos:A.memos||[],
-    payments:A.payments||[],waits:A.waits||[],exMuscle:A.exMuscle||{},ui:A.ui||{glass:0,blur:28},
+    payments:A.payments||[],waits:A.waits||[],exMuscle:A.exMuscle||{},exBase:A.exBase||[],ui:A.ui||{glass:0,blur:28},
   }));
 }
 function applyTheme(t){
@@ -1376,7 +1381,7 @@ function waitsHtml(){
   const done=(A.waits||[]).filter(w=>w.done);
   const f=isFolded('t_wait',0);
   let h=!list.length?'':`<div class="gl fold" onclick="toggleFold('t_wait',0)"><span style="color:var(--pur)">⏳ Жду ответа</span><span class="gl-n">${list.length}</span>
-    <span class="gl-chev${f?'':' open'}" style="margin-left:auto">∨</span></div>`;
+    </div>`;
   if(f&&list.length)return h;
   list.forEach(w=>{
     const d=waitDays(w);
@@ -1389,7 +1394,7 @@ function waitsHtml(){
   });
   if(done.length){
     const fd=isFolded('t_waitdone',1);
-    h+=`<div class="gl fold" onclick="toggleFold('t_waitdone',1)"><span style="color:var(--t3)">Ответ получен</span><span class="gl-n">${done.length}</span><span class="gl-chev${fd?'':' open'}">∨</span></div>`;
+    h+=`<div class="gl fold" onclick="toggleFold('t_waitdone',1)"><span style="color:var(--t3)">Ответ получен</span><span class="gl-n">${done.length}</span></div>`;
     if(!fd)done.slice().sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||'')).forEach(w=>{
       h+=`<div class="wt" style="opacity:.6" data-del="wait:${w.id}" data-grp="waitdone" onclick="openWait('${w.id}')"><div class="wt-top"><span class="wt-who">✓ ${escH(w.who||'—')}</span><span class="wt-days">${fmtD(w.doneAt)}</span></div><div class="wt-what">${escH(w.what||'')}</div></div>`;
     });
@@ -1521,7 +1526,7 @@ function chSyncAll(){
   if(ch)saveState();
 }
 function render(){
-  chSyncAll();
+  chSyncAll();exMigrate();
   const app=$('app');
   // FAB visible on tasks, workouts, auto, notes
   const showFab=['tasks','workouts','auto','memos','pay'].includes(A.nav);
@@ -1675,6 +1680,8 @@ function pgTasks(){
   });
   if(!isToday) all=all.filter(t=>(t.dl===A.selDate)||(t.dd===A.selDate&&!t.dl));
 
+  const inProc=isToday?all.filter(t=>(t.ch||[]).length):[];
+  if(inProc.length)all=all.filter(t=>!(t.ch||[]).length);
   const overdue=all.filter(t=>isOver(t));
   const todayTs=all.filter(t=>!isOver(t)&&t.dl===today());
   const tmrwTs=all.filter(t=>!isOver(t)&&t.dl===tomorrow());
@@ -1693,13 +1700,14 @@ function pgTasks(){
     cnt+=sec('ovd','⚠️ Просрочено',overdue,'var(--red)');
     cnt+=sec('tod','📅 Сегодня',todayTs,'var(--yel)');
     cnt+=sec('tmr','⏭ Завтра',tmrwTs,'var(--blu)');
+    cnt+=sec('prc','🔄 В процессе',inProc,'var(--pur)');
     cnt+=sec('lat','📌 Запланировано',later);
     cnt+=sec('nod','📋 Без дедлайна',noDl);
   } else {
     const d=new Date(A.selDate+'T00:00:00');
     if(all.length){cnt+=glHdr('📅 '+d.getDate()+' '+RUM[d.getMonth()],all.length);all.forEach(t=>{cnt+=card(t,'day');});}
   }
-  if(!all.length) cnt+=`<div class="empty"><div class="empty-ic">✨</div><div class="empty-t">${isToday?'На сегодня всё готово!':'Задач нет'}</div><div class="empty-s">Нажми ＋ чтобы добавить.</div></div>`;
+  if(!all.length&&!inProc.length) cnt+=`<div class="empty"><div class="empty-ic">✨</div><div class="empty-t">${isToday?'На сегодня всё готово!':'Задач нет'}</div><div class="empty-s">Нажми ＋ чтобы добавить.</div></div>`;
   cnt+=`</div>`;
 
   const dayLabel=isToday?'Сегодня':RUDF[new Date(A.selDate+'T00:00:00').getDay()];
@@ -1977,7 +1985,7 @@ function buildCard(w, defaultOpen){
         <span class="wk-type">${escH(w.name||typeName)}</span>
         <span class="wk-cnt">${groupExs(w.exs).length} упр.</span>
         ${dyn}
-        <span class="wk-chevron${isOpen?' open':''}">∨</span>
+        
       </div>
       ${body}
     </div>`;
@@ -2273,7 +2281,7 @@ function pgReport(){
 
   // ── Выполненные: свёртывание по нажатию на заголовок, год → месяц → неделя → день
   const doneOpen=A._doneOpen||false;
-  html+=`<div class="gl fold" onclick="A._doneOpen=!A._doneOpen;render()" style="padding-top:14px"><span style="color:var(--t3)">✅ Выполнено</span><span class="gl-n">${done.length}</span><span class="gl-chev${doneOpen?' open':''}">∨</span></div>`;
+  html+=`<div class="gl fold" onclick="A._doneOpen=!A._doneOpen;render()" style="padding-top:14px"><span style="color:var(--t3)">✅ Выполнено</span><span class="gl-n">${done.length}</span></div>`;
   if(doneOpen){html+=doneTreeHtml(done);}
 
 
@@ -2986,11 +2994,58 @@ function lastExByName(n,exceptWid){
   for(const w of ws){const e=groupExs(w.exs).find(x=>x.n===n);if(e)return{ex:e,date:w.date};}
   return null;
 }
+function exKey(n){return (n||'').toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();}
 function allExNames(){
-  const seen={};
-  [...A.workouts].sort((a,b)=>b.date.localeCompare(a.date)).forEach(w=>w.exs.forEach(e=>{if(e.n&&!seen[e.n])seen[e.n]=w.date;}));
-  return seen; // {name: lastDate}, порядок — от недавних к давним
+  const seen={},keys={};
+  [...A.workouts].sort((a,b)=>b.date.localeCompare(a.date)).forEach(w=>w.exs.forEach(e=>{
+    const k=exKey(e.n);if(!k||keys[k])return;keys[k]=1;seen[e.n]=w.date;
+  }));
+  (A.exBase||[]).forEach(n=>{const k=exKey(n);if(k&&!keys[k]){keys[k]=1;seen[n]='';}});
+  return seen; // единая база: {name: lastDate}, недавние → давние → добавленные вручную
 }
+function exCanon(n){
+  const t=(n||'').replace(/\s+/g,' ').trim();if(!t)return t;
+  const k=exKey(t);
+  for(const nm of Object.keys(allExNames()))if(exKey(nm)===k)return nm;
+  return t;
+}
+// Разовое слияние одинаковых по смыслу названий (регистр/пробелы/ё) в историю
+function exMigrate(){
+  if(!A.workouts||!A.workouts.length||localStorage.getItem('pln6_exnorm1'))return;
+  const canon={};
+  [...A.workouts].sort((a,b)=>b.date.localeCompare(a.date)).forEach(w=>w.exs.forEach(e=>{const k=exKey(e.n);if(k&&!canon[k])canon[k]=e.n.replace(/\s+/g,' ').trim();}));
+  A.workouts.forEach(w=>w.exs.forEach(e=>{const c=canon[exKey(e.n)];if(c)e.n=c;}));
+  const em={};Object.keys(A.exMuscle||{}).forEach(n=>{const c=canon[exKey(n)]||n;if(!em[c])em[c]=A.exMuscle[n];});A.exMuscle=em;
+  saveState();localStorage.setItem('pln6_exnorm1','1');
+}
+function exDdHide(){const d=$('exDd');if(d)d.style.display='none';}
+function exDdOpen(inp,showAll){
+  let dd=$('exDd');
+  if(!dd){dd=document.createElement('div');dd.id='exDd';dd.className='exdd';document.body.appendChild(dd);
+    dd.addEventListener('mousedown',e=>e.preventDefault());
+    dd.addEventListener('click',e=>{
+      const it=e.target.closest('.exdd-i');if(!it||!dd._inp)return;
+      const inp=dd._inp;let n=it.dataset.n;
+      if(it.dataset.new){n=exCanon(inp.value);if(!allExNames()[n]&&n){(A.exBase=A.exBase||[]).push(n);saveState();}}
+      inp.value=n;const el=inp.closest('.exb');exDdHide();inp.blur();
+      if(el)onExName(+el.dataset.i);
+    });
+  }
+  dd._inp=inp;
+  const q=showAll?'':exKey(inp.value),all=allExNames(),names=Object.keys(all).filter(n=>!q||exKey(n).includes(q));
+  const exists=Object.keys(all).some(n=>exKey(n)===exKey(inp.value));
+  let h=names.map(n=>`<div class="exdd-i" data-n="${escH(n)}"><span>${escH(n)}</span><em>${escH(muscleOf(n))}</em></div>`).join('');
+  if(exKey(inp.value)&&!exists)h+=`<div class="exdd-i exdd-new" data-new="1"><span>＋ Добавить «${escH(inp.value.trim())}»</span></div>`;
+  if(!h){dd.style.display='none';return;}
+  dd.innerHTML=h;
+  const r=inp.getBoundingClientRect(),vh=(window.visualViewport?window.visualViewport.height:innerHeight);
+  const below=vh-r.bottom-12,above=r.top-12;
+  dd.style.display='block';dd.style.left=r.left+'px';dd.style.width=r.width+'px';
+  if(below>=170||below>=above){dd.style.top=(r.bottom+4)+'px';dd.style.bottom='auto';dd.style.maxHeight=Math.max(120,Math.min(300,below))+'px';}
+  else{dd.style.bottom=(innerHeight-r.top+4)+'px';dd.style.top='auto';dd.style.maxHeight=Math.max(120,Math.min(300,above))+'px';}
+}
+document.addEventListener('pointerdown',e=>{const d=$('exDd');if(d&&d.style.display!=='none'&&!e.target.closest('#exDd')&&!e.target.closest('.exn'))exDdHide();},true);
+document.addEventListener('scroll',e=>{const d=$('exDd');if(d&&d.style.display!=='none'&&!(e.target.closest&&e.target.closest('#exDd')))exDdHide();},true);
 function setRowHtml(k,s,ph){
   return `<div class="exr"><span class="exr-n">${k+1}</span>
     <input class="si sr" type="number" inputmode="numeric" placeholder="${ph?escH(ph.r):'повт.'}" value="${s&&s.r!==''&&s.r!=null?escH(s.r):''}">
@@ -3008,7 +3063,7 @@ function exBlockHtml(b,pe,peDate){
   return `<div class="exb" id="exBlock${i}" data-i="${i}" data-ph='${escH(JSON.stringify(phs))}'>
     <div class="exb-h">
       <button class="exb-fold" onclick="foldEx(${i})" title="Свернуть/развернуть" id="exFold${i}">▾</button>
-      <input class="si exn" placeholder="Упражнение" list="exNames" value="${escH(b.n||'')}" oninput="onExInput(${i})" onchange="onExName(${i})">
+      <input class="si exn" placeholder="Упражнение" autocomplete="off" value="${escH(b.n||'')}" onfocus="exDdOpen(this,1)" oninput="onExInput(${i});exDdOpen(this)" onchange="onExName(${i})">
       <button class="exb-ic" onclick="moveExUp(${i})" title="Вверх">↑</button>
       <button class="exb-ic" onclick="moveExDown(${i})" title="Вниз">↓</button>
       <button class="exb-ic dng" onclick="removeEx(${i})" title="Удалить упражнение">✕</button>
@@ -3039,7 +3094,7 @@ function collectForm(){
     const ladCb=el.querySelector('.exl');
     const lad=(ladCb&&ladCb.checked)?(parseInt(el.querySelector('.exp').value)||7):0;
     const sets=[...el.querySelectorAll('.exr')].map(r=>({r:r.querySelector('.sr').value,w:r.querySelector('.sw').value}));
-    blocks.push({n:el.querySelector('.exn').value,ladder:lad,sets});
+    blocks.push({n:exCanon(el.querySelector('.exn').value),ladder:lad,sets});
   });
   return{type:$('wType')?.value||'chest',wid:$('wId')?.value||'',date:$('wDate')?.value||today(),name:$('wName')?.value||'',blocks};
 }
@@ -3069,7 +3124,6 @@ function openWorkoutForm(type,wid,draft,copyId){
     const pe=prevG.find(e=>e.n===b.n&&!!e.ladder===!!b.ladder)||null;
     exHtml+=exBlockHtml(b,pe,prev&&pe?prev.date:null);
   });
-  const names=Object.keys(allExNames()).map(n=>`<option value="${escH(n)}">`).join('');
   const types=(A.workoutTypes&&A.workoutTypes.length?A.workoutTypes:WORKOUT_TYPES);
   const tsel=types.map(t=>`<option value="${t.id}"${t.id===type?' selected':''}>${escH(t.l)}</option>`).join('');
   const prevLabel=prev?` (пред. ${fmtD(prev.date)})`:' (первая тренировка этого типа)';
@@ -3079,7 +3133,6 @@ function openWorkoutForm(type,wid,draft,copyId){
       <button class="exb-ic" style="width:auto;padding:0 10px;margin-right:8px" onclick="minimizeWorkout()" title="Свернуть, продолжить позже">▾ Свернуть</button>
       <div class="sht-x" onclick="closeSheet()">✕</div>
     </div>
-    <datalist id="exNames">${names}</datalist>
     <div class="ss" style="display:flex;gap:8px">
       <div style="flex:1"><div class="sl">Дата</div><input type="date" class="si" id="wDate" value="${model.date}"></div>
       <div style="flex:1"><div class="sl">Тип</div><select class="si" id="wType">${tsel}</select></div>
@@ -3158,7 +3211,9 @@ function onExInput(i){
 // выбор названия: подтягиваем последнее выполнение этого упражнения
 function onExName(i){
   const el=$('exBlock'+i);if(!el)return;
-  const n=el.querySelector('.exn').value.trim();if(!n)return;
+  const inp=el.querySelector('.exn');
+  const n=exCanon(inp.value);if(!n)return;
+  inp.value=n;
   onExInput(i);
   const wid=$('wId')?.value||'';
   const last=lastExByName(n,wid);if(!last)return;
@@ -3472,7 +3527,7 @@ function isFolded(k,def){if(!A._fold)A._fold={};return (k in A._fold)?A._fold[k]
 function toggleFold(k,def){isFolded(k,def);A._fold[k]=!isFolded(k,def);render();}
 function foldHdr(label,count,color,key,def){
   const f=isFolded(key,def);
-  return `<div class="gl fold" onclick="toggleFold('${key}',${def?1:0})"><span style="color:${color||'var(--t3)'}">${label}</span><span class="gl-n">${count}</span><span class="gl-chev${f?'':' open'}">∨</span></div>`;
+  return `<div class="gl fold" onclick="toggleFold('${key}',${def?1:0})"><span style="color:${color||'var(--t3)'}">${label}</span><span class="gl-n">${count}</span></div>`;
 }
 // ══════════ ВЫПОЛНЕННЫЕ: год → месяц → неделя → день ══════════
 function doneTreeHtml(done){
@@ -4035,6 +4090,7 @@ function openSheet(html){
   setTimeout(()=>{$('sht').scrollTop=0;},50);
 }
 function closeSheet(){
+  exDdHide();
   $('ovl').classList.remove('on');
   setTimeout(()=>{if(!$('ovl').classList.contains('on'))$('sht').innerHTML='';updateWkPill();},280);
 }
@@ -4071,7 +4127,7 @@ function exportBackup(){
     cats:A.cats, notion:A.notion, theme:A.theme,
     autoTasks:A.autoTasks||[], autoService:A.autoService||[],
     workoutTypes:A.workoutTypes||[], memos:A.memos||[],
-    payments:A.payments||[], waits:A.waits||[], exMuscle:A.exMuscle||{}, ui:A.ui||{glass:0,blur:28},
+    payments:A.payments||[], waits:A.waits||[], exMuscle:A.exMuscle||{}, exBase:A.exBase||[], ui:A.ui||{glass:0,blur:28},
     exportDate: new Date().toISOString(),
     version:'pln6'
   };
@@ -4107,7 +4163,7 @@ function importBackup(){
       A.autoService=data.autoService||A.autoService;
       A.workoutTypes=data.workoutTypes||A.workoutTypes;
       A.memos=data.memos||A.memos;
-      A.payments=data.payments||A.payments||[];A.waits=data.waits||A.waits||[];A.exMuscle=data.exMuscle||A.exMuscle||{};A.ui=data.ui||A.ui||{glass:0,blur:28};
+      A.payments=data.payments||A.payments||[];A.waits=data.waits||A.waits||[];A.exMuscle=data.exMuscle||A.exMuscle||{};A.exBase=data.exBase||A.exBase||[];A.ui=data.ui||A.ui||{glass:0,blur:28};
       migrateLadderNames();
       saveState();applyTheme(A.theme);render();
       toast('✅ Данные восстановлены');
