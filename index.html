@@ -2494,7 +2494,7 @@ function pgSettings(){
   </div>`;
 
   // Резервная копия
-  html+=`<div style="margin-bottom:6px">
+  html+=`<div id="bkBlock" style="margin-bottom:6px">
     <div style="font-size:10px;font-weight:800;color:var(--red);text-transform:uppercase;letter-spacing:.09em;margin-bottom:8px">⚠️ Резервная копия — делай перед удалением ярлыка!</div>
     <div style="display:flex;gap:8px">
       <button onclick="exportBackup()" style="flex:1;height:48px;border-radius:12px;background:rgba(38,212,103,.15);color:var(--grn);font-size:13px;font-weight:800;border:1.5px solid rgba(38,212,103,.3);cursor:pointer;font-family:inherit">⬇️ Скачать копию</button>
@@ -4272,8 +4272,25 @@ function exportBackup(){
   a.download='planner-backup-'+d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+'.json';
   a.click();
   URL.revokeObjectURL(url);
+  try{localStorage.setItem('pln6_bk',Date.now());}catch(e){}
   toast('✅ Резервная копия сохранена');
 }
+// Напоминание о копии: раз в 7 дней после последней; закрыл — снова через сутки.
+// pln6_bk — время последней копии, pln6_bks — не показывать раньше этого времени.
+function bkRemind(){
+  try{
+    const now=Date.now(),last=+localStorage.getItem('pln6_bk')||0;
+    if(now-last<7*864e5||now<(+localStorage.getItem('pln6_bks')||0))return;
+    if($('ovl').classList.contains('on')||$('chv')?.classList.contains('on')||A.nav==='settings')return;
+    localStorage.setItem('pln6_bks',now+864e5);
+    const d=new Date(last);
+    openSheet(`<div class="sht-hdr"><span class="sht-ttl">Пора сохранить копию</span><div class="sht-x" onclick="closeSheet()">✕</div></div>
+      ${last?`<div class="ss" style="color:var(--t2);font-size:13px">Последняя: ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}</div>`:''}
+      <button class="btn-s" onclick="bkGo()">Перейти к копии</button>
+      <button class="btn-sec" onclick="closeSheet()" style="margin-bottom:16px">Позже</button>`);
+  }catch(e){}
+}
+function bkGo(){closeSheet();setNav('settings');setTimeout(()=>$('bkBlock')?.scrollIntoView({block:'center',behavior:'smooth'}),60);}
 
 function importBackup(){
   const inp=document.createElement('input');
@@ -4360,7 +4377,10 @@ function bind(){
 // ═══════════════════════════════════════════════════════════
 // INIT
 // ═══════════════════════════════════════════════════════════
+// Первый запуск (данных ещё нет) — отсчёт недели с сегодняшнего дня
+try{if(!localStorage.getItem('pln6'))localStorage.setItem('pln6_bk',Date.now());}catch(e){}
 loadState();restoreRems();render();
+setTimeout(bkRemind,1200);
 
 // Обновление даты при возврате в приложение (iOS убивает setInterval в фоне)
 function checkDateUpdate(){
@@ -4377,7 +4397,7 @@ function checkDateUpdate(){
 setInterval(checkDateUpdate, 60000);
 // При возврате из фона / переключении вкладок
 document.addEventListener('visibilitychange',()=>{
-  if(document.visibilityState==='visible') checkDateUpdate();
+  if(document.visibilityState==='visible'){checkDateUpdate();setTimeout(bkRemind,1200);}
 });
 // При фокусе окна (PWA)
 window.addEventListener('focus', checkDateUpdate);

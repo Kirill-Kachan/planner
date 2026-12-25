@@ -50,7 +50,7 @@ docs/        PRD, ARCHITECTURE, RULES, DESIGN, TASKS, MEMORY
 Запись `waits[]`: `id`, `who`, `what`, `stage`, `since`, `done`, `log`, `auto` (создана доской), `u`.
 Платёж `payments[]`: `title`, `amount`, `date`, `rep` (none/day/week/month/year/custom), `rn` + `ru` (число и единица своего периода), `end` (повторять до, включительно), `note`, отметки оплаты.
 
-Отдельные ключи localStorage (в копию не входят): `pln6_draft` (черновик тренировки), `pln6_memodraft` (черновик заметки), `pln6_wx` (погода и место), `pln6_broken` (нечитаемое сохранение, если такое случилось), флаги разовых миграций `pln6_oct26`, `pln6_oct26c`, `pln6_exnorm1`.
+Отдельные ключи localStorage (в копию не входят): `pln6_draft` (черновик тренировки), `pln6_memodraft` (черновик заметки), `pln6_wx` (погода и место), `pln6_broken` (нечитаемое сохранение, если такое случилось), `pln6_bk` и `pln6_bks` (последняя копия и отсрочка напоминания, `bkRemind`), флаги разовых миграций `pln6_oct26`, `pln6_oct26c`, `pln6_exnorm1`.
 
 Форматы упражнения:
 - `{n,s,r,w}` — обычное
