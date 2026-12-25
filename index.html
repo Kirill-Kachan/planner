@@ -1288,7 +1288,7 @@ function payOcc(from,to){
     if(!p.rep||p.rep==='none'){if(p.date>=from&&p.date<=to)out.push({p,date:p.date});return;}
     for(let k=0;k<1200;k++){
       const d=payDate(p,k);
-      if(d>to)break;
+      if(d>to||(p.end&&d>p.end))break;
       if(d>=from)out.push({p,date:d});
     }
   });
@@ -1390,11 +1390,12 @@ function openPay(id,date){
       <div style="flex:1"><div class="sl">Дата</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
     <div class="ss"><div class="sl">Повтор</div><select class="si" id="payR" onchange="payRepUi()">${[['none','Один раз'],['day','Каждый день'],['week','Каждую неделю'],['month','Каждый месяц'],['year','Каждый год'],['custom','Свой период…']].map(o=>`<option value="${o[0]}"${(p&&p.rep||'none')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
     <div class="ss" id="payCust" style="display:${p&&p.rep==='custom'?'flex':'none'};gap:8px;align-items:center"><span style="color:var(--t2);font-size:14px">Каждые</span><input class="si" id="payRN" type="number" inputmode="numeric" min="1" step="1" style="flex:1" value="${p&&p.rep==='custom'?(p.rn||1):2}"><select class="si" id="payRU" style="flex:1">${[['day','дн.'],['week','нед.'],['month','мес.'],['year','г.']].map(o=>`<option value="${o[0]}"${(p&&p.ru||'month')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">Повторять до (необязательно)</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
     <div class="ss"><div class="sl">Заметка</div><input class="si" id="payN" placeholder="Кому, номер счёта…" value="${p?escH(p.note||''):''}"></div>
     <button class="btn-s" onclick="savePay('${p?p.id:''}')">${p?'Сохранить':'Добавить платёж'}</button>
     ${p?`<button class="btn-d" onclick="lpDelete('pay','${p.id}');closeSheet()">🗑 Удалить платёж</button>`:''}`);
 }
-function payRepUi(){const c=$('payCust');if(c)c.style.display=$('payR').value==='custom'?'flex':'none';}
+function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';}
 function savePay(id){
   const title=($('payT')?.value||'').trim();
   const amount=Math.round((parseFloat(String($('payA')?.value||'').replace(',','.'))||0)*100)/100;
@@ -1402,7 +1403,7 @@ function savePay(id){
   if(!title){toast('Введи название платежа');return;}
   if(!A.payments)A.payments=[];
   const rep=$('payR')?.value||'none';
-  const o={title,amount,date,rep,rn:rep==='custom'?Math.max(1,parseInt($('payRN')?.value)||1):undefined,ru:rep==='custom'?($('payRU')?.value||'month'):undefined,note:($('payN')?.value||'').trim()};
+  const o={title,amount,date,rep,rn:rep==='custom'?Math.max(1,parseInt($('payRN')?.value)||1):undefined,ru:rep==='custom'?($('payRU')?.value||'month'):undefined,end:rep!=='none'?($('payE')?.value||undefined):undefined,note:($('payN')?.value||'').trim()};
   if(id){const p=A.payments.find(x=>String(x.id)===String(id));if(p)Object.assign(p,o);}
   else A.payments.push({id:Date.now(),paid:{},...o});
   saveState();closeSheet();render();toast(id?'Сохранено':'Платёж добавлен');
