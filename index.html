@@ -584,6 +584,7 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 .pcal-d{min-height:44px;border-radius:9px;background:var(--bg3);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;border:1.5px solid transparent}
 .pcal-d b{font-size:13px;font-weight:700}
 .pcal-d i{font-style:normal;font-size:9px;color:var(--t2);font-weight:700}
+.pcal-d.sel{outline:2px solid var(--acc);outline-offset:-2px}
 .pcal-d.tod{border-color:var(--acc)}
 .pcal-d.has{background:var(--ybg)}.pcal-d.has i{color:var(--yel)}
 .pcal-d.late{background:var(--rbg)}.pcal-d.late i{color:var(--red)}
@@ -1294,28 +1295,37 @@ function payRange(){
   return{from:f,to:ref.slice(0,8)+pad(last),label:RUMF[d.getMonth()]+' '+d.getFullYear()};
 }
 function payShift(dir){
-  const st=A._pay;const d=new Date(st.ref+'T00:00:00');
+  const st=A._pay;st.sel=null;const d=new Date(st.ref+'T00:00:00');
   if(st.mode==='day')d.setDate(d.getDate()+dir);
   else if(st.mode==='week')d.setDate(d.getDate()+7*dir);
   else{d.setDate(1);d.setMonth(d.getMonth()+dir);}
   st.ref=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());render();
 }
 function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;render();}
-function payPickDay(ds){A._pay.mode='day';A._pay.ref=ds;render();}
-function payToday(){A._pay={mode:A._pay?A._pay.mode:'month',ref:today()};render();}
+function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;render();}
+// Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
+let _paySw=null;
+function paySw(e){
+  const t=e.changedTouches[0];
+  if(e.type==='touchstart'){_paySw={x:t.clientX,y:t.clientY};return;}
+  if(!_paySw)return;
+  const dx=t.clientX-_paySw.x,dy=t.clientY-_paySw.y;_paySw=null;
+  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)payShift(dx<0?1:-1);
+}
+function payToday(){A._pay={mode:'month',ref:today()};render();}
 function pgPay(){
   if(!A.payments)A.payments=[];
   if(!A._pay)A._pay={mode:'month',ref:today()};
-  const st=A._pay,r=payRange(),occ=payOcc(r.from,r.to);
+  A._pay.mode='month';
+  const st=A._pay,r=payRange(),occ0=payOcc(r.from,r.to),occ=st.sel?occ0.filter(o=>o.date===st.sel):occ0;
   const tod=today();
   const paid=o=>!!(o.p.paid&&o.p.paid[o.date]);
   const sum=a=>a.reduce((s,o)=>s+(+o.p.amount||0),0);
-  const due=occ.filter(o=>!paid(o)),done=occ.filter(paid);
+  const due=occ0.filter(o=>!paid(o)),done=occ0.filter(paid);
   const late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
   let h=`<div class="ph"><div class="ph-row" style="margin-bottom:4px"><div class="ph-h1">💶 Платежи</div>
     <button onclick="payToday()" style="height:34px;padding:0 12px;border-radius:10px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit">Сегодня</button></div></div><div class="pg">`;
-  h+=`<div class="seg">${[['day','День'],['week','Неделя'],['month','Месяц']].map(m=>`<div class="seg-b${st.mode===m[0]?' on':''}" onclick="payMode('${m[0]}')">${m[1]}</div>`).join('')}</div>`;
-  h+=`<div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payShift(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payShift(1)">›</button></div>`;
+  h+=`<div ontouchstart="paySw(event)" ontouchend="paySw(event)"><div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payShift(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payShift(1)">›</button></div>`;
   h+=`<div class="rc"><div class="rs-row">
     <div class="rs"><div class="rs-n" style="color:var(--yel);font-size:18px">${fmtMoney(sum(due))}</div><div class="rs-l">К оплате</div></div>
     <div class="rs"><div class="rs-n" style="color:var(--grn);font-size:18px">${fmtMoney(sum(done))}</div><div class="rs-l">Оплачено</div></div>
@@ -1325,19 +1335,20 @@ function pgPay(){
     const first=new Date(r.from+'T00:00:00');
     const lead=(first.getDay()+6)%7;
     const dim=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
-    const byDay={};occ.forEach(o=>{(byDay[o.date]=byDay[o.date]||[]).push(o);});
+    const byDay={};occ0.forEach(o=>{(byDay[o.date]=byDay[o.date]||[]).push(o);});
     h+=`<div class="pcal"><div class="pcal-w">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pcal-g">`;
     for(let i=0;i<lead;i++)h+=`<div></div>`;
     for(let d=1;d<=dim;d++){
       const ds=r.from.slice(0,8)+pad(d),list=byDay[ds]||[];
       const unpaid=list.filter(o=>!paid(o));
-      const cls=(ds===tod?' tod':'')+(list.length?(unpaid.length?(ds<tod?' late':' has'):' ok'):'');
+      const cls=(ds===tod?' tod':'')+(ds===st.sel?' sel':'')+(list.length?(unpaid.length?(ds<tod?' late':' has'):' ok'):'');
       h+=`<div class="pcal-d${cls}" onclick="payPickDay('${ds}')"><b>${d}</b>${list.length?`<i>${fmtNum(sum(list))}</i>`:''}</div>`;
     }
     h+=`</div></div>`;
   }
+  h+=`</div>`;
   if(!occ.length){
-    h+=`<div class="empty"><div class="empty-ic">💶</div><div class="empty-t">Платежей нет</div><div class="empty-s">Нажми ＋, чтобы добавить платёж</div></div>`;
+    h+=`<div class="empty"><div class="empty-ic">💶</div><div class="empty-t">Платежей нет</div></div>`;
   } else {
     let lastD='';
     occ.forEach(o=>{
