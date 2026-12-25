@@ -171,11 +171,11 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 /* ── PAGE HEADER ────────────────────────────── */
 .ph{padding:42px 16px 0}
 /* Page transition */
-@keyframes pslL{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
-@keyframes pslR{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+@keyframes pslL{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
+@keyframes pslR{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 .noanim .pg,.noanim .ph,.noanim .ws-wrap{animation:none}
-.pslide.pl{animation:pslL .26s cubic-bezier(.25,.8,.3,1)}
-.pslide.pr{animation:pslR .26s cubic-bezier(.25,.8,.3,1)}
+.pslide.pl{animation:pslL .32s cubic-bezier(.16,.84,.3,1)}
+.pslide.pr{animation:pslR .32s cubic-bezier(.16,.84,.3,1)}
 @keyframes pgIn{from{opacity:0;transform:translateY(22px) scale(.982)}to{opacity:1;transform:translateY(0) scale(1)}}
 .pg,.ph,.ws-wrap,.qsbar,.cf-wrap{animation:pgIn .65s cubic-bezier(.4,0,.2,1)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -1320,13 +1320,25 @@ function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;r
 function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;A._noAnim=1;render();A._noAnim=0;}
 // Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
 let _paySw=null;
+function paySlEl(){return document.querySelector('.pslide');}
 document.addEventListener('touchstart',e=>{
   if(A.nav!=='pay'||$('ovl').classList.contains('on')||e.touches.length!==1||e.target.closest('[data-del],input,select,textarea')){_paySw=null;return;}
-  _paySw={x:e.touches[0].clientX,y:e.touches[0].clientY};
+  _paySw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),h:null,dx:0};
 },{passive:true});
+document.addEventListener('touchmove',e=>{
+  const w=_paySw;if(!w)return;const t=e.touches[0],dx=t.clientX-w.x,dy=t.clientY-w.y;
+  if(w.h===null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;w.h=Math.abs(dx)>Math.abs(dy)*1.2;if(!w.h){_paySw=null;return;}}
+  if(e.cancelable)e.preventDefault();
+  w.dx=dx;const el=paySlEl();if(el){el.style.animation='none';el.style.transition='none';el.style.transform='translateX('+dx*0.9+'px)';el.style.opacity=String(Math.max(.35,1-Math.abs(dx)/420));}
+},{passive:false});
 document.addEventListener('touchend',e=>{
-  if(!_paySw)return;const t=e.changedTouches[0],dx=t.clientX-_paySw.x,dy=t.clientY-_paySw.y;_paySw=null;
-  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)payShift(dx<0?1:-1);
+  const w=_paySw;_paySw=null;if(!w||!w.h)return;
+  const dx=w.dx,v=Math.abs(dx)/Math.max(1,Date.now()-w.t),el=paySlEl();
+  if(Math.abs(dx)>70||(v>.5&&Math.abs(dx)>25)){
+    const dir=dx<0?1:-1;
+    if(el){el.style.transition='transform .16s ease-in,opacity .16s ease-in';el.style.transform='translateX('+(-dir*window.innerWidth*0.5)+'px)';el.style.opacity='0';}
+    setTimeout(()=>payShift(dir),150);
+  } else if(el){el.style.transition='transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s';el.style.transform='none';el.style.opacity='1';}
 },{passive:true});
 function payToday(){A._pay={mode:'month',ref:today()};render();}
 function pgPay(){
