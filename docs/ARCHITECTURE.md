@@ -26,16 +26,31 @@ docs/        PRD, ARCHITECTURE, RULES, DESIGN, TASKS, MEMORY
 
 ## Ключевые функции в index.html
 - Состояние: объект `A`; `loadState` / `saveState` / миграции.
-- Рендер: `render`, `renderNav`, `pgTasks`, `pgWorkouts`, `pgAuto`, `pgMemos`, `pgReport`, `pgSettings`.
+- Рендер: `render`, `renderNav`, `pgTasks`, `pgWorkouts`, `pgAuto`, `pgMemos`, `pgPay`, `pgReport`, `pgSettings`. В начале каждого `render()` — `chSyncAll()` и `exMigrate()`.
 - Тренировки: `openWorkoutForm`, `saveWorkout`, `groupExs`, `totalReps`, `fmtEx`, `fmtExPrev`, `exVol`, `wVol`.
 - Резерв: `exportBackup`, `importBackup`, `resetWorkouts`.
 - Даты: `today()`, `addDays(n, база?)`, `getWeekDates()`, `getMondayOf()` — только локальное время.
 - Форма тренировки: блок = упражнение + список подходов `{r,w}`; `exToBlock` / `blockToEx` переводят в форматы хранения (одна запись на упражнение, даже при разных повторах и весе).
 - Долгое нажатие: атрибуты `data-del="тип:id"` + `data-grp`; удаление и перетаскивание (`LP_MOVE`).
+- Перенос в цепочку: `lpMerge`; свайпы и выделение — `lpSwipeBegin`, `lpSelect`, `lpClear`.
+- Доска цепочек (`#chv`): `chLayout`, `chRender`, `chBind`, `chBar`, `chEdge`, `chCarryEnd`, `chLinkTap` («Связь»), `chFin` («Готово»).
+- «Жду ответа» ⇄ доска: `chSyncAll`, `wtToSteps`, `stepToWt`; спор решает метка времени `u`.
+- База упражнений: `allExNames`, `exKey`, `exCanon`, `exMigrate`; «барабан» — `exWhOpen/Fill/Scr/Ok/Close`.
+- Свёрнутая тренировка: `updateWkPill` (`#wkPill`), `wkCommit`, `closeWorkoutForm`; черновик в `pln6_draft`.
+- Платежи: `payDate`, `payOcc`, `payRepTxt`, `payRepUi`, `payPanel`, лента `#ptrack` — `payGo`, `payTr`; `fmtMoney`.
+- Метрики: `wkStats`, `ringHtml`, `metricRow`.
 - Мышцы: `muscleOf(название)` по ключевым словам + ручная привязка `A.exMuscle`.
 
 ## Данные (`A`)
-`tasks`, `workouts`, `reminders`, `cats`, `notion`, `theme`, `autoTasks`, `autoService`, `workoutTypes`, `memos`, `payments` (платежи с повтором и отметками оплаты), `waits` («Жду ответа», этапы), `exMuscle` (ручное назначение мышцы упражнению), `ui` (прозрачность/размытие).
+`tasks`, `workouts`, `reminders`, `cats`, `notion`, `theme`, `autoTasks`, `autoService`, `workoutTypes`, `memos`, `payments` (платежи с повтором и отметками оплаты), `waits` («Жду ответа», этапы), `exMuscle` (ручное назначение мышцы упражнению), `exBase` (упражнения, добавленные вручную), `ui` (прозрачность/размытие).
+
+Все эти поля входят и в `saveState`, и в резервную копию (`exportBackup` / `importBackup`). Новое поле добавлять во все места сразу: `loadState`, `saveState`, `exportBackup`, `importBackup`.
+
+Шаг цепочки `task.ch[]`: `id`, `x` текст, `d` дата, `p` родитель (0 — задача), `q[]` дополнительные стрелки, `n` заметка, `f` завершён, `w` id записи «Жду ответа», `nw` не создавать запись заново, `ox/oy` смещение, `u` время правки.
+Запись `waits[]`: `id`, `who`, `what`, `stage`, `since`, `done`, `log`, `auto` (создана доской), `u`.
+Платёж `payments[]`: `title`, `amount`, `date`, `rep` (none/day/week/month/year/custom), `rn` + `ru` (число и единица своего периода), `end` (повторять до, включительно), `note`, отметки оплаты.
+
+Отдельные ключи localStorage (в копию не входят): `pln6_draft` (черновик тренировки), `pln6_memodraft` (черновик заметки), `pln6_wx` (погода и место), флаги разовых миграций `pln6_oct26`, `pln6_oct26c`, `pln6_exnorm1`.
 
 Форматы упражнения:
 - `{n,s,r,w}` — обычное
