@@ -171,9 +171,9 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 /* ── PAGE HEADER ────────────────────────────── */
 .ph{padding:42px 16px 0}
 /* Page transition */
-#ptrack{display:flex;width:300%;align-items:flex-start;transform:translateX(-33.3333%);will-change:transform}
+#ptrack{display:flex;gap:24px;width:calc(300% + 48px);align-items:flex-start;transform:translateX(calc(-33.3333% - 8px));will-change:transform}
 .pcar{overflow:hidden}
-.ppan{width:33.3333%;flex:none;min-width:0}
+.ppan{width:calc((100% - 48px)/3);flex:none;min-width:0;will-change:filter,opacity}
 @keyframes pslL{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 @keyframes pslR{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 .noanim .pg,.noanim .ph,.noanim .ws-wrap{animation:none}
@@ -1323,12 +1323,24 @@ function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;r
 function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;A._noAnim=1;render();A._noAnim=0;}
 // Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
 let _paySw=null,_payBusy=false;
-function payTr(el,x,ms){if(!el)return;el.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,.8,.3,1)':'none';el.style.transform='translateX(calc(-33.3333% + '+x+'px))';}
+function payTr(el,x,ms,fin){
+  if(!el)return;const W=el.parentNode.clientWidth+24;
+  el.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,.8,.3,1)':'none';
+  el.style.transform='translateX(calc(-33.3333% - 8px + '+x+'px))';
+  const P=el.children,t=ms?ms+'ms':'0s';
+  const pr=Math.min(1,Math.abs(fin!=null?fin:x)/W);
+  for(let k=0;k<P.length;k++){
+    const inc=(x<0&&k===2)||(x>0&&k===0);
+    const b=inc?(1-pr)*5:0,o=inc?.55+.45*pr:1;
+    P[k].style.transition=ms?'filter '+t+' ease-out,opacity '+t+' ease-out':'none';
+    P[k].style.filter=b>.05?'blur('+b.toFixed(2)+'px)':'none';P[k].style.opacity=String(o);
+  }
+}
 function payGo(dir){
   const el=$('ptrack');if(_payBusy)return;
   if(!el){payShift(dir);return;}
-  _payBusy=true;const w=el.parentNode.clientWidth;
-  payTr(el,-dir*w,300);
+  _payBusy=true;const w=el.parentNode.clientWidth+24;
+  payTr(el,-dir*w,300,-dir*w);
   setTimeout(()=>{A._noAnim=1;payShift(dir);A._noAnim=0;_payBusy=false;},310);
 }
 document.addEventListener('touchstart',e=>{
