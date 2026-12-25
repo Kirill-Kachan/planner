@@ -873,27 +873,37 @@ function migrateLadderExercises(){
 
 function loadState(){
   try{
-    // Читаем все возможные ключи — берём тот где больше задач
-    let best={};
-    let bestTasks=0;
-    ['pln6','pln5','pln4','pln3','pln2','pln1'].forEach(k=>{
-      try{
-        const raw=localStorage.getItem(k);
-        if(!raw) return;
-        const d=JSON.parse(raw);
-        const cnt=(d.tasks||[]).length;
-        if(cnt>bestTasks){bestTasks=cnt;best=d;}
-      }catch(e){}
-    });
+    // Основной ключ pln6 главный, даже если задач в нём нет.
+    // Старые ключи (pln1–5) — только когда pln6 ещё не было: берём тот, где больше задач.
+    let best=null;
+    const raw6=localStorage.getItem('pln6');
+    if(raw6){
+      try{const d6=JSON.parse(raw6);if(d6&&typeof d6==='object')best=d6;}catch(e){}
+      // Не читается — откладываем исходник, чтобы его не затёрло
+      if(!best)try{localStorage.setItem('pln6_broken',raw6);}catch(e){}
+    }
+    if(!best){
+      let bestTasks=0;best={};
+      ['pln5','pln4','pln3','pln2','pln1'].forEach(k=>{
+        try{
+          const raw=localStorage.getItem(k);
+          if(!raw) return;
+          const d=JSON.parse(raw);
+          const cnt=(d.tasks||[]).length;
+          if(cnt>bestTasks){bestTasks=cnt;best=d;}
+        }catch(e){}
+      });
+    }
     const d=best;
-    A.tasks=d.tasks&&d.tasks.length?d.tasks:seedTasks();
-    A.workouts=d.workouts&&d.workouts.length?d.workouts:seedWorkouts();
+    // Примеры — только при первом запуске; пустой список пользователя остаётся пустым
+    A.tasks=Array.isArray(d.tasks)?d.tasks:seedTasks();
+    A.workouts=Array.isArray(d.workouts)?d.workouts:seedWorkouts();
     A.reminders=d.reminders||{};
     A.cats=d.cats&&d.cats.length?d.cats:[...DEFAULT_CATS];
     A.notion=d.notion||{key:'',dbId:''};
     A.theme=d.theme||'dark';
-    A.autoTasks=d.autoTasks&&d.autoTasks.length?d.autoTasks:seedAutoTasks();
-    A.autoService=d.autoService&&d.autoService.length?d.autoService:seedAutoService();
+    A.autoTasks=Array.isArray(d.autoTasks)?d.autoTasks:seedAutoTasks();
+    A.autoService=Array.isArray(d.autoService)?d.autoService:seedAutoService();
     A.workoutTypes=d.workoutTypes&&d.workoutTypes.length?d.workoutTypes:[...WORKOUT_TYPES];
     A.memos=d.memos||[];
     A.payments=d.payments||[];A.waits=d.waits||[];A.exMuscle=d.exMuscle||{};A.exBase=d.exBase||[];A.ui=d.ui||{glass:0,blur:28};
@@ -1286,7 +1296,7 @@ function payDate(p,k){
 }
 function payRepTxt(p){
   if(!p.rep||p.rep==='none')return '';
-  if(p.rep!=='custom')return ({week:'еженедельно',month:'ежемесячно',year:'ежегодно'})[p.rep]||'';
+  if(p.rep!=='custom')return ({day:'ежедневно',week:'еженедельно',month:'ежемесячно',year:'ежегодно'})[p.rep]||'';
   const n=Math.max(1,parseInt(p.rn)||1),u=p.ru||'month';
   return 'каждые '+n+' '+({day:'дн.',week:'нед.',month:'мес.',year:'г.'})[u];
 }
@@ -3764,7 +3774,13 @@ function lpMerge(kind,id,targetId){
   T.ch.push({id:first,x:text,d:date,p:last?last.id:0,n:note,w:wid||undefined});
   const map={0:first};
   kids.forEach(k=>{map[k.id]=++nid;});
-  kids.forEach(k=>{T.ch.push({id:map[k.id],x:k.x,d:k.d,p:map[k.p||0],n:k.n||''});});
+  // шаг переносится целиком («Готово», «Жду ответа», смещение), меняются только номера в связях
+  kids.forEach(k=>{
+    const c={...k,id:map[k.id],p:map[k.p||0]||first,n:k.n||''};
+    if(k.q)c.q=k.q.map(i=>map[i]).filter(Boolean);
+    if(c.w&&T.ch.some(q=>String(q.w)===String(c.w))){c.w=0;c.nw=1;}
+    T.ch.push(c);
+  });
   saveState();
   return first;
 }
