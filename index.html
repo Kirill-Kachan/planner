@@ -171,6 +171,9 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 /* ── PAGE HEADER ────────────────────────────── */
 .ph{padding:42px 16px 0}
 /* Page transition */
+#ptrack{display:flex;width:300%;align-items:flex-start;transform:translateX(-33.3333%);will-change:transform}
+.pcar{overflow:hidden}
+.ppan{width:33.3333%;flex:none;min-width:0}
 @keyframes pslL{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:none}}
 @keyframes pslR{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:none}}
 .noanim .pg,.noanim .ph,.noanim .ws-wrap{animation:none}
@@ -1319,31 +1322,33 @@ function payShift(dir){
 function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;render();}
 function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;A._noAnim=1;render();A._noAnim=0;}
 // Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
-let _paySw=null;
-function paySlEl(){return document.querySelector('.pslide');}
+let _paySw=null,_payBusy=false;
+function payTr(el,x,ms){if(!el)return;el.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,.8,.3,1)':'none';el.style.transform='translateX(calc(-33.3333% + '+x+'px))';}
+function payGo(dir){
+  const el=$('ptrack');if(_payBusy)return;
+  if(!el){payShift(dir);return;}
+  _payBusy=true;const w=el.parentNode.clientWidth;
+  payTr(el,-dir*w,300);
+  setTimeout(()=>{A._noAnim=1;payShift(dir);A._noAnim=0;_payBusy=false;},310);
+}
 document.addEventListener('touchstart',e=>{
-  if(A.nav!=='pay'||$('ovl').classList.contains('on')||e.touches.length!==1||e.target.closest('[data-del],input,select,textarea')){_paySw=null;return;}
+  if(_payBusy||A.nav!=='pay'||$('ovl').classList.contains('on')||e.touches.length!==1||e.target.closest('[data-del],input,select,textarea')){_paySw=null;return;}
   _paySw={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),h:null,dx:0};
 },{passive:true});
 document.addEventListener('touchmove',e=>{
   const w=_paySw;if(!w)return;const t=e.touches[0],dx=t.clientX-w.x,dy=t.clientY-w.y;
   if(w.h===null){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;w.h=Math.abs(dx)>Math.abs(dy)*1.2;if(!w.h){_paySw=null;return;}}
   if(e.cancelable)e.preventDefault();
-  w.dx=dx;const el=paySlEl();if(el){el.style.animation='none';el.style.transition='none';el.style.transform='translateX('+dx*0.9+'px)';el.style.opacity=String(Math.max(.35,1-Math.abs(dx)/420));}
+  w.dx=dx;payTr($('ptrack'),dx,0);
 },{passive:false});
 document.addEventListener('touchend',e=>{
   const w=_paySw;_paySw=null;if(!w||!w.h)return;
-  const dx=w.dx,v=Math.abs(dx)/Math.max(1,Date.now()-w.t),el=paySlEl();
-  if(Math.abs(dx)>70||(v>.5&&Math.abs(dx)>25)){
-    const dir=dx<0?1:-1;
-    if(el){el.style.transition='transform .16s ease-in,opacity .16s ease-in';el.style.transform='translateX('+(-dir*window.innerWidth*0.5)+'px)';el.style.opacity='0';}
-    setTimeout(()=>payShift(dir),150);
-  } else if(el){el.style.transition='transform .22s cubic-bezier(.2,.9,.3,1),opacity .22s';el.style.transform='none';el.style.opacity='1';}
+  const dx=w.dx,el=$('ptrack'),v=Math.abs(dx)/Math.max(1,Date.now()-w.t);
+  if(Math.abs(dx)>70||(v>.5&&Math.abs(dx)>25))payGo(dx<0?1:-1);
+  else payTr(el,0,240);
 },{passive:true});
 function payToday(){A._pay={mode:'month',ref:today()};render();}
-function pgPay(){
-  if(!A.payments)A.payments=[];
-  if(!A._pay)A._pay={mode:'month',ref:today()};
+function payPanel(){
   A._pay.mode='month';
   const st=A._pay,r=payRange(),occ0=payOcc(r.from,r.to),occ=st.sel?occ0.filter(o=>o.date===st.sel):occ0;
   const tod=today();
@@ -1351,9 +1356,8 @@ function pgPay(){
   const sum=a=>a.reduce((s,o)=>s+Math.round((+o.p.amount||0)*100),0)/100;
   const due=occ0.filter(o=>!paid(o)),done=occ0.filter(paid);
   const late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
-  let h=`<div class="ph"><div class="ph-row" style="margin-bottom:4px"><div class="ph-h1">💶 Платежи</div>
-    <button onclick="payToday()" style="height:34px;padding:0 12px;border-radius:10px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit">Сегодня</button></div></div><div class="pg">`;
-  h+=`<div class="pslide${A._payDir?(A._payDir>0?' pl':' pr'):''}"><div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payShift(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payShift(1)">›</button></div>`;
+  let h='';
+  h+=`<div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payGo(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payGo(1)">›</button></div>`;
   h+=`<div class="rc"><div class="rs-row">
     <div class="rs"><div class="rs-n" style="color:var(--yel);font-size:18px">${fmtMoney(sum(due))}</div><div class="rs-l">К оплате</div></div>
     <div class="rs"><div class="rs-n" style="color:var(--grn);font-size:18px">${fmtMoney(sum(done))}</div><div class="rs-l">Оплачено</div></div>
@@ -1388,7 +1392,23 @@ function pgPay(){
         ${o.p.note?`<div class="tc-note">${escH(o.p.note)}</div>`:''}</div></div>`;
     });
   }
-  return h+`</div></div>`;
+  return h;
+}
+function pgPay(){
+  if(!A.payments)A.payments=[];
+  if(!A._pay)A._pay={mode:'month',ref:today()};
+  A._pay.mode='month';
+  let h=`<div class="ph"><div class="ph-row" style="margin-bottom:4px"><div class="ph-h1">💶 Платежи</div>
+    <button onclick="payToday()" style="height:34px;padding:0 12px;border-radius:10px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit">Сегодня</button></div></div><div class="pg"><div class="pcar"><div class="ptrack" id="ptrack">`;
+  const st=A._pay,ref0=st.ref,sel0=st.sel;
+  [-1,0,1].forEach(k=>{
+    const d=new Date(ref0.slice(0,8)+'01T00:00:00');d.setMonth(d.getMonth()+k);
+    st.ref=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01';
+    if(k===0){st.ref=ref0;st.sel=sel0;}else st.sel=null;
+    h+='<div class="ppan">'+payPanel()+'</div>';
+  });
+  st.ref=ref0;st.sel=sel0;
+  return h+'</div></div></div>';
 }
 function togglePaid(id,date){
   const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
