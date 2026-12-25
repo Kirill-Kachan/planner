@@ -774,13 +774,15 @@ function fmtD(s){
 }
 function fmtDFull(s){if(!s)return'';const d=new Date(s+'T00:00:00');return d.getDate()+' '+RUM[d.getMonth()]+' '+d.getFullYear();}
 function fmtDT(ts){if(!ts)return'';const d=new Date(ts);return d.getDate()+' '+RUMS[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+// Время для поля datetime-local — местное, не UTC
+function dtLocal(ts){const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());}
 function pad(n){return String(n).padStart(2,'0')}
 function isOver(t){return t.dl&&t.s!=='done'&&t.dl<today()}
 function plural(n,a,b,c){if(n%10===1&&n%100!==11)return a;if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return b;return c;}
 function getMondayOf(dateStr){
   const d=new Date(dateStr+'T00:00:00'),dow=d.getDay();
   d.setDate(d.getDate()-(dow===0?6:dow-1));
-  return d.toISOString().slice(0,10);
+  return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2800,7 +2802,7 @@ function showTaskSheet(isEdit){
   if(en!==undefined) e.note=en;
 
   const p=e.p||'yellow', st=e.s||'todo', cat=e.cat||'tasks', dl=e.dl||'';
-  const remVal=A.reminders[e.id]?new Date(A.reminders[e.id]).toISOString().slice(0,16):'';
+  const remVal=A.reminders[e.id]?dtLocal(A.reminders[e.id]):'';
 
   let pHtml='<div style="display:flex;gap:8px">';
   PRIOS.forEach(pr=>{
@@ -4383,9 +4385,12 @@ loadState();restoreRems();render();
 setTimeout(bkRemind,1200);
 
 // Обновление даты при возврате в приложение (iOS убивает setInterval в фоне)
+// На сегодня переводим только при смене суток; выбранный вручную день не трогаем
+let _curDay=today();
 function checkDateUpdate(){
-  const newToday=new Date().toISOString().slice(0,10);
-  if(A.selDate<newToday){
+  const newToday=today();
+  if(_curDay!==newToday){
+    _curDay=newToday;
     A.selDate=newToday;
     A.weekOffset=0;
     render();
