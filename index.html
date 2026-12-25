@@ -171,6 +171,11 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 /* ── PAGE HEADER ────────────────────────────── */
 .ph{padding:42px 16px 0}
 /* Page transition */
+@keyframes pslL{from{opacity:0;transform:translateX(38px)}to{opacity:1;transform:none}}
+@keyframes pslR{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
+.noanim .pg,.noanim .ph,.noanim .ws-wrap{animation:none}
+.pslide.pl{animation:pslL .26s cubic-bezier(.25,.8,.3,1)}
+.pslide.pr{animation:pslR .26s cubic-bezier(.25,.8,.3,1)}
 @keyframes pgIn{from{opacity:0;transform:translateY(22px) scale(.982)}to{opacity:1;transform:translateY(0) scale(1)}}
 .pg,.ph,.ws-wrap,.qsbar,.cf-wrap{animation:pgIn .65s cubic-bezier(.4,0,.2,1)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -1308,19 +1313,21 @@ function payShift(dir){
   if(st.mode==='day')d.setDate(d.getDate()+dir);
   else if(st.mode==='week')d.setDate(d.getDate()+7*dir);
   else{d.setDate(1);d.setMonth(d.getMonth()+dir);}
-  st.ref=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());render();
+  st.ref=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  A._payDir=dir;A._noAnim=1;render();A._payDir=0;A._noAnim=0;
 }
 function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;render();}
-function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;render();}
+function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;A._noAnim=1;render();A._noAnim=0;}
 // Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
 let _paySw=null;
-function paySw(e){
-  const t=e.changedTouches[0];
-  if(e.type==='touchstart'){_paySw={x:t.clientX,y:t.clientY};return;}
-  if(!_paySw)return;
-  const dx=t.clientX-_paySw.x,dy=t.clientY-_paySw.y;_paySw=null;
-  if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.5)payShift(dx<0?1:-1);
-}
+document.addEventListener('touchstart',e=>{
+  if(A.nav!=='pay'||$('ovl').classList.contains('on')||e.touches.length!==1||e.target.closest('[data-del],input,select,textarea')){_paySw=null;return;}
+  _paySw={x:e.touches[0].clientX,y:e.touches[0].clientY};
+},{passive:true});
+document.addEventListener('touchend',e=>{
+  if(!_paySw)return;const t=e.changedTouches[0],dx=t.clientX-_paySw.x,dy=t.clientY-_paySw.y;_paySw=null;
+  if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)payShift(dx<0?1:-1);
+},{passive:true});
 function payToday(){A._pay={mode:'month',ref:today()};render();}
 function pgPay(){
   if(!A.payments)A.payments=[];
@@ -1334,7 +1341,7 @@ function pgPay(){
   const late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
   let h=`<div class="ph"><div class="ph-row" style="margin-bottom:4px"><div class="ph-h1">💶 Платежи</div>
     <button onclick="payToday()" style="height:34px;padding:0 12px;border-radius:10px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit">Сегодня</button></div></div><div class="pg">`;
-  h+=`<div ontouchstart="paySw(event)" ontouchend="paySw(event)"><div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payShift(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payShift(1)">›</button></div>`;
+  h+=`<div class="pslide${A._payDir?(A._payDir>0?' pl':' pr'):''}"><div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payShift(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payShift(1)">›</button></div>`;
   h+=`<div class="rc"><div class="rs-row">
     <div class="rs"><div class="rs-n" style="color:var(--yel);font-size:18px">${fmtMoney(sum(due))}</div><div class="rs-l">К оплате</div></div>
     <div class="rs"><div class="rs-n" style="color:var(--grn);font-size:18px">${fmtMoney(sum(done))}</div><div class="rs-l">Оплачено</div></div>
@@ -1355,7 +1362,6 @@ function pgPay(){
     }
     h+=`</div></div>`;
   }
-  h+=`</div>`;
   if(!occ.length){
     h+=`<div class="empty"><div class="empty-ic">💶</div><div class="empty-t">Платежей нет</div></div>`;
   } else {
@@ -1370,7 +1376,7 @@ function pgPay(){
         ${o.p.note?`<div class="tc-note">${escH(o.p.note)}</div>`:''}</div></div>`;
     });
   }
-  return h+`</div>`;
+  return h+`</div></div>`;
 }
 function togglePaid(id,date){
   const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
@@ -1570,6 +1576,7 @@ function chSyncAll(){
   if(ch)saveState();
 }
 function render(){
+  $('app').classList.toggle('noanim',!!A._noAnim);
   chSyncAll();exMigrate();setTimeout(updateWkPill,0);
   const app=$('app');
   // FAB visible on tasks, workouts, auto, notes
