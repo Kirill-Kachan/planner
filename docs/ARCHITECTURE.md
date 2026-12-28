@@ -56,6 +56,7 @@ docs/        PRD, ARCHITECTURE, RULES, DESIGN, TASKS, MEMORY
 - `{n,s,r,w}` — обычное
 - `{n,s,r:[...],w,mixed:true}` — разные повторы
 - `{n,s,sets:[{r,w}],mixedW:true}` — разный вес
+- `{n:'Велотренажер',s,r,w}` — `r` минуты, `w` уровень сложности (`isBike`, `bikeTxt`, `bikeMigrate`); в тоннаж и повторы не входит
 - `{n,ladder:N,w:0}` — лесенка (объём N×(N+1))
 
 ## Важно
