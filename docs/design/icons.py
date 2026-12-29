@@ -5,7 +5,7 @@ def lib(p):
     if p not in _c: _c[p]=json.load(open(B+p+'/icons.json'))
     return _c[p]
 SLOT=dict( # слот: solar | phosphor | material | hugeicons
-tasks='checklist-minimalistic|list-checks|checklist|task-01',sport='dumbbell-large|barbell|fitness-center|dumbbell-01',pay='wallet-money|wallet|account-balance-wallet|wallet-01',
+tasks='checklist-minimalistic|list-checks|checklist|task-01',sport='dumbbell|barbell|fitness-center|dumbbell-01',pay='wallet-money|wallet|account-balance-wallet|wallet-01',
 notes='pen-new-square|note-pencil|edit-square|pencil-edit-02',auto='car|car-profile|directions-car|car-01',stats='chart-2|chart-bar|bar-chart|analytics-01',settings='settings|gear-six|settings|settings-01',
 all='list|list|format-list-bulleted|menu-01',late='danger-triangle|warning|warning|alert-02',today='calendar-mark|calendar-check|today|calendar-03',next='calendar|calendar-dots|event-upcoming|calendar-01',
 chain='share|tree-structure|account-tree|flowchart-01',wait='hourglass|hourglass-medium|hourglass-top|hourglass',ok='check-circle|check-circle|check-circle|checkmark-circle-02',
