@@ -1,4 +1,4 @@
-// Service worker приложения «Планы»: офлайн и слабый интернет
+// Service worker приложения Planner Go: офлайн и слабый интернет
 const CACHE = 'pln-v5';
 const CORE = ['./', './index.html'];
 
