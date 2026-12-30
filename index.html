@@ -732,9 +732,6 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .ovl,.ovl.on{opacity:1}.ovl{background:transparent;visibility:hidden;transition:background-color .25s ease-out,visibility 0s .36s}.ovl.on{background:rgba(0,0,0,.5);visibility:visible;transition-delay:0s}
 .nav{-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(150%);backdrop-filter:blur(var(--gl-blur)) saturate(150%)}
 .toast{background:rgba(var(--shc),.94)}
-.gs{position:relative;height:128px;border-radius:24px;border:1px solid var(--bd);overflow:hidden;margin-bottom:10px;padding:12px 16px;font-size:16px;font-weight:600;line-height:34px}
-.gs div{display:flex;align-items:center;gap:12px;white-space:nowrap}.gs div::before{content:'';width:20px;height:20px;box-sizing:border-box;border-radius:50%;border:2.5px solid var(--p-yellow)}.gs div:nth-child(2)::before{border-color:var(--p-red)}.gs div:nth-child(3)::before{border-color:var(--p-green)}
-.gs span{position:absolute;top:31px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-evenly;border:1px solid var(--bd2);left:26%;right:12px;color:var(--t2);background:rgba(var(--navc),var(--nav-a));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(150%);backdrop-filter:blur(var(--gl-blur)) saturate(150%)}
 
 /* Спорт */
 .hs{padding:10px 12px 12px}.act-seg{border-radius:22px;padding:4px}.act-b{height:40px;border-radius:18px;padding:0 2px;font-size:14px;font-weight:600;display:flex;align-items:center;justify-content:center;transition:background-color .18s ease-out,color .18s ease-out}
@@ -1473,8 +1470,10 @@ function payMode(m){if(!A._pay)A._pay={mode:'month',ref:today()};A._pay.mode=m;r
 function payPickDay(ds){A._pay.sel=A._pay.sel===ds?null:ds;A._noAnim=1;render();A._noAnim=0;}
 // Листание месяцев свайпом по шапке/календарю (карточки платежей оставляют свой свайп влево)
 let _paySw=null,_payBusy=false;
+// Шаг ленты — точное расстояние между соседними месяцами
+function payStep(el){const c=el.children;return c[1].getBoundingClientRect().left-c[0].getBoundingClientRect().left;}
 function payTr(el,x,ms,fin){
-  if(!el)return;const W=el.parentNode.clientWidth+24;
+  if(!el)return;const W=payStep(el);
   el.style.transition=ms?'transform '+ms+'ms cubic-bezier(.22,.8,.3,1)':'none';
   el.style.transform='translateX(calc(-33.3333% - 8px + '+x+'px))';
   const P=el.children,t=ms?ms+'ms':'0s';
@@ -1489,9 +1488,24 @@ function payTr(el,x,ms,fin){
 function payGo(dir){
   const el=$('ptrack');if(_payBusy)return;
   if(!el){payShift(dir);return;}
-  _payBusy=true;const w=el.parentNode.clientWidth+24;
-  payTr(el,-dir*w,300,-dir*w);
-  setTimeout(()=>{A._noAnim=1;payShift(dir);A._noAnim=0;_payBusy=false;},310);
+  _payBusy=true;const w=payStep(el);let done=0;
+  const fin=e=>{if(done||(e&&(e.target!==el||e.propertyName!=='transform')))return;done=1;el.removeEventListener('transitionend',fin);_payBusy=false;if(el.isConnected)paySettle(el,dir);};
+  el.addEventListener('transitionend',fin);
+  payTr(el,-dir*w,260,-dir*w);
+  setTimeout(fin,340);
+}
+// Въехавший месяц остаётся тем же элементом: его не перерисовываем, меняем только соседа за краем
+function paySettle(el,dir){
+  const st=A._pay,d=new Date(st.ref.slice(0,8)+'01T00:00:00'),k=x=>x.getFullYear()+'-'+pad(x.getMonth()+1)+'-01';
+  d.setMonth(d.getMonth()+dir);const ref=k(d);d.setMonth(d.getMonth()+dir);
+  st.sel=null;st.ref=k(d);
+  const app=$('app'),car=el.parentNode,p=document.createElement('div');p.className='ppan';p.innerHTML=payPanel();
+  st.ref=ref;
+  car.style.minHeight=Math.max(0,app.scrollTop+app.clientHeight-160)+'px'; // короткий месяц не сдвигает прокрутку
+  if(dir>0){el.firstElementChild.remove();el.append(p);}else{el.lastElementChild.remove();el.prepend(p);}
+  [...el.children].forEach((x,i)=>i===1?x.removeAttribute('aria-hidden'):x.setAttribute('aria-hidden','true'));
+  payTr(el,0,0);
+  if(el.children[1].offsetHeight<app.scrollTop+140)app.scrollTo({top:0,behavior:'smooth'});
 }
 document.addEventListener('touchstart',e=>{
   if(_payBusy||A.nav!=='pay'||$('ovl').classList.contains('on')||e.touches.length!==1||e.target.closest('[data-del],input,select,textarea')){_paySw=null;return;}
@@ -2433,7 +2447,6 @@ function pgSettings(){
     const tile=([id,t])=>`<button class="${!auto&&A.theme===id?'on':''}" onclick="pickTheme('${id}')" aria-pressed="${!auto&&A.theme===id}"><span class="tp" ${t.wall?`data-wall="${id}" style="--pc:rgba(255,255,255,.17)"`:`style="background:${t.bg};--pc:${t.pc}"`}><i></i><i></i><i></i><i></i></span>${t.l}</button>`;
     return `<div class="st">${back('Тема')}<div class="sg">${setTgl('','Как на телефоне','Светлая или тёмная',auto,"pickTheme(A.theme==='auto'?'"+(ui.last||'w1')+"':'auto')")}</div>
       <div class="sg"><div class="tg">${Object.entries(THEMES).map(tile).join('')}</div></div>
-      <div class="gs" aria-hidden="true"><div>Забрать посылку</div><div>Оплатить интернет</div><div>Позвонить в сервис</div><span>${['tasks','sport','pay','notes'].map(k=>ic(k,24)).join('')}</span></div>
       <div class="sg"><label class="rg-s" style="display:block"><div>Прозрачность<b id="glv_glass">${ui.glass}%</b></div><input type="range" min="0" max="100" value="${ui.glass}" oninput="setGlass(this.value,'glass')"></label>
       <label class="rg-s" style="display:block"><div>Размытие<b id="glv_blur">${Math.round(ui.blur*2.5)}%</b></div><input type="range" min="0" max="40" value="${ui.blur}" oninput="setGlass(this.value,'blur')"></label></div></div>`;
   }
