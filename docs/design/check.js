@@ -1,0 +1,82 @@
+const {chromium}=require('/opt/npm-tools/node_modules/playwright');const http=require('http'),fs=require('fs');
+const mode=process.argv[2]||'all';
+(async()=>{
+const old=require('child_process').execSync('git -C /home/claude/planner show HEAD:index.html',{maxBuffer:1e8}).toString();
+let cur=old;
+const srv=http.createServer((q,r)=>{if(q.url.startsWith('/index')||q.url==='/'){r.setHeader('content-type','text/html');r.end(cur);}else{r.statusCode=404;r.end();}}).listen(8123);
+const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:797},deviceScaleFactor:2,timezoneId:'Europe/Berlin',hasTouch:true,isMobile:true,acceptDownloads:true,serviceWorkers:'block'});
+const font=fs.readdirSync('/tmp/fnt/node_modules/@fontsource-variable/inter/files').filter(f=>/(cyrillic|latin)-wght-normal/.test(f)&&!/ext/.test(f)).map(f=>`@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64,${fs.readFileSync('/tmp/fnt/node_modules/@fontsource-variable/inter/files/'+f).toString('base64')});unicode-range:${/cyr/.test(f)?'U+0400-04FF':'U+0000-03FF,U+2000-22FF'}}`).join('');
+await ctx.route(/^https/,r=>r.request().url().includes('fonts.googleapis')?r.fulfill({contentType:'text/css',body:font}):r.abort());
+const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+const U='http://localhost:8123/';
+await p.goto(U);
+await p.evaluate(()=>{ // старое сохранение
+ const D=n=>addDays(n);A.tasks=[
+ {id:1,title:'Записаться к врачу',p:'yellow',s:'todo',cat:'tasks',dl:D(-2),note:'Взять направление'},
+ {id:2,title:'Отправить документы в банк и проверить, что пришло подтверждение',p:'red',s:'todo',cat:'tasks',dl:D(0),note:''},
+ {id:3,title:'Купить топливный фильтр',p:'green',s:'todo',cat:'tasks',dl:D(0),note:''},
+ {id:4,title:'Забрать посылку',p:'yellow',s:'todo',cat:'tasks',dl:D(1)},
+ {id:5,title:'Оформить страховку',p:'blue',s:'todo',cat:'tasks',dl:D(3),ch:[{id:1,x:'Заявка',d:D(-5),p:0,f:1},{id:2,x:'Жду расчёт',d:D(-3),p:1}]},
+ {id:6,title:'Продлить подписку',p:'blue',s:'todo',cat:'tasks',dl:D(6)},
+ {id:7,title:'Разобрать кладовку',p:'green',s:'todo',cat:'tasks',dl:'',note:'Начать с верхних полок'},
+ {id:8,title:'Позвонить маме',p:'green',s:'done',cat:'tasks',doneAt:D(0)},{id:9,title:'Старая',p:'green',s:'done',cat:'work',doneAt:D(-60)},
+ {id:10,title:'Идея',p:'green',s:'todo',cat:'ideas'}];
+ A.waits=[{id:71,who:'Ведомство',what:'Решение по заявлению',stage:'Документы приняты',since:D(-9),done:false,log:[]},{id:72,who:'Мастер',what:'Смета',since:D(-20),done:true,doneAt:D(-1),log:[]}];
+ A.tasks[4].ch.push({id:3,x:'Агент: Договор',d:D(-1),p:0,w:73});A.waits.push({id:73,who:'Агент',what:'Договор',since:D(-1),stage:'',done:false,log:[]});
+ A.payments=[{id:1,t:'Аренда',a:780,date:D(1),d:D(1),rep:'month',paid:{}}];A.memos=[{id:5,text:'Заметка одна',ts:Date.now()}];
+ A.reminders={2:Date.now()+36e5};A.notion={key:'secret_x',dbId:'y'};A.theme='midnight';A.ui={glass:30,blur:28};saveState();
+ localStorage.setItem('pln6_wx',JSON.stringify({temp:3,icon:'☁️',city:'Берлин, Берлин'}));localStorage.setItem('pln6_bk',Date.now()-864e5);});
+const snap=()=>p.evaluate(()=>{const d=JSON.parse(localStorage.pln6);const o={};['tasks','workouts','reminders','cats','autoTasks','autoService','workoutTypes','memos','payments','waits','exMuscle','exBase'].forEach(k=>o[k]=JSON.stringify(d[k]));return{o,th:d.theme,ui:d.ui,n:'notion' in d}});
+await p.reload();const s0=await snap();
+cur=fs.readFileSync('/home/claude/planner/index.html','utf8');await p.goto(U);await p.waitForTimeout(500);const s1=await snap();
+const ok=(n,c,x)=>console.log(c?'ok  ':'FAIL',n,c?'':JSON.stringify(x));
+ok('данные после обновления те же',JSON.stringify(s0.o)===JSON.stringify(s1.o),Object.keys(s0.o).filter(k=>s0.o[k]!==s1.o[k]));
+ok('старая тема → Сумерки',s1.th==='w1'&&s1.ui.glass===50,s1);ok('ключ Notion удалён',!s1.n);
+const S=n=>p.screenshot({path:`/tmp/w/s_${n}.png`});
+const full=async n=>{const h=await p.evaluate(()=>$('app').scrollHeight);await p.setViewportSize({width:390,height:Math.min(2400,Math.max(797,h))});await p.waitForTimeout(350);await S(n);await p.setViewportSize({width:390,height:797});};
+await full('01задачи');
+const cnt=await p.$$eval('.fl button',e=>e.map(x=>x.getAttribute('aria-label')));console.log(cnt.join(' | '));
+for(const k of ['late','today','next','chain','wait','ok']){await p.click(`.fl button[onclick*="'${k}'"]`);const n=await p.$$eval('.gc .tc:not([data-grp=waitdone])',e=>e.length),c=+(await p.textContent('.fl .on'));ok('отбор '+k,n===c,{n,c});}
+await S('02отбор');
+await p.click(".fl button[onclick*=\"'all'\"]");
+await p.evaluate(()=>{A.selDate=addDays(1);A.weekOffset=getWeekDates(0).includes(addDays(1))?0:1;render()});await S('03день');await p.click('.hc-d');
+for(const [i,n] of [['workouts','спорт'],['pay','платежи'],['memos','заметки'],['auto','авто'],['report','статистика'],['settings','настройки']]){await p.click(`.nvi[onclick*="${i}"]`);await p.waitForTimeout(350);await full('1'+n);}
+for(const k of ['theme','backup','clear','about']){await p.evaluate(k=>goSub(k),k);await p.waitForTimeout(300);await full('2'+k);}
+// размеры: выход за край
+for(const n of ['tasks','workouts','pay','memos','auto','report','settings']){await p.evaluate(n=>setNav(n),n);const o=await p.evaluate(()=>[...document.querySelectorAll('#app *')].filter(e=>{const r=e.getBoundingClientRect();return r.width&&r.right>391&&!e.closest('.pcar')}).map(e=>e.className||e.tagName).slice(0,4));if(o.length)console.log('за краем',n,o);}
+// темы
+for(const t of ['w2','w3','w4','night','day']){await p.evaluate(t=>{setNav('tasks');pickTheme(t)},t);await p.waitForTimeout(300);await full('3'+t);}
+for(const [i,n] of [['workouts','спорт'],['pay','платежи'],['report','статистика'],['settings','настройки']]){await p.evaluate(n=>setNav(n),i);await p.waitForTimeout(300);await full('4'+n);}
+await p.evaluate(()=>pickTheme('auto'));await p.emulateMedia({colorScheme:'dark'});await p.waitForTimeout(100);const d1=await p.evaluate(()=>document.body.dataset.wall+themeNow());await p.emulateMedia({colorScheme:'light'});await p.waitForTimeout(100);const d2=await p.evaluate(()=>themeNow());ok('как на телефоне',d1==='nonenight'&&d2==='day',[d1,d2]);
+await p.evaluate(()=>{goSub('theme')});await p.click('.st .sr');ok('выключение возвращает прежнюю',await p.evaluate(()=>A.theme)==='day');await p.evaluate(()=>pickTheme('w1'));
+// формы
+await p.evaluate(()=>{setNav('tasks');openNew()});await p.waitForTimeout(500);await S('5форма');await p.evaluate(()=>closeSheet());
+await p.evaluate(()=>openChain(5));await p.waitForTimeout(500);await S('5доска');await p.evaluate(()=>closeChain());
+await p.evaluate(()=>{setNav('workouts');openNewWorkout()});await p.waitForTimeout(500);await S('5спорт');await p.evaluate(()=>closeSheet());await p.waitForTimeout(400);
+// копия
+await p.evaluate(()=>{setNav('settings');goSub('backup')});
+const [dl]=await Promise.all([p.waitForEvent('download'),p.click('.sb.a')]);await dl.saveAs('/tmp/w/bk.json');const j=JSON.parse(fs.readFileSync('/tmp/w/bk.json'));
+const s2=await snap();ok('копия содержит всё',Object.keys(s2.o).every(k=>JSON.stringify(j[k])===s2.o[k]),0);ok('в копии нет ключа Notion',!('notion' in j));console.log(dl.suggestedFilename());
+j.notion={key:'z'};j.theme='sepia';delete j.ui.last;fs.writeFileSync('/tmp/w/old.json',JSON.stringify(j));
+await p.evaluate(()=>{A.tasks=[];A.payments=[];A.workouts=[];saveState();});
+const [fc]=await Promise.all([p.waitForEvent('filechooser'),p.click('.sb:not(.a)')]);await fc.setFiles('/tmp/w/old.json');await p.waitForTimeout(500);
+const s3=await snap();ok('восстановление из старой копии',JSON.stringify(s2.o)===JSON.stringify(s3.o)&&s3.th==='w1'&&!s3.n,Object.keys(s2.o).filter(k=>s2.o[k]!==s3.o[k]));
+await p.reload();const s4=await snap();ok('после перезапуска на месте',JSON.stringify(s4.o)===JSON.stringify(s3.o));
+// история
+const w=await p.evaluate(()=>{const n=A.workouts.length;A.workouts.push({id:'my',date:'2026-12-29',type:'legs',exs:[{n:'X',s:1,r:1,w:1}]});const cut=A.workouts.filter(w=>w.id!=='w01');A.workouts=cut;addOldWorkouts();return[n,A.workouts.length,A.workouts.some(w=>w.id==='my'),A.workouts.some(w=>w.id==='w01')]});ok('старая история добавляется, свои целы',w[1]===w[0]+1&&w[2]&&w[3],w);
+// жесты касанием
+await p.evaluate(()=>{setNav('tasks')});await p.waitForTimeout(300);
+const c=await ctx.newCDPSession(p);const T=(t,x,y)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});
+const at=async q=>{const e=await p.$(q);await e.scrollIntoViewIfNeeded();const r=await e.boundingBox();return[r.x+r.width/2,r.y+r.height/2]};
+let [x,y]=await at('[data-del="wait:73"]');await T('touchStart',x+80,y);for(let i=1;i<9;i++)await T('touchMove',x+80-i*25,y);await T('touchEnd');await p.waitForTimeout(600);await S('6свайп');await p.tap('[data-del="wait:73"] .swp-ok');await p.waitForTimeout(300);
+ok('свайп «Получен» доходит до доски',await p.evaluate(()=>A.waits.find(w=>w.id===73).done&&!!A.tasks.find(t=>t.id===5).ch.find(s=>s.w===73).f));
+[x,y]=await at('[data-del="task:2"]');await T('touchStart',x,y);await p.waitForTimeout(550);let q=(await at('[data-del="task:3"]'));for(let i=1;i<8;i++)await T('touchMove',x,y+(q[1]+12-y)*i/7);await S('6перенос');await T('touchEnd');await p.waitForTimeout(300);
+ok('порядок перетаскиванием',await p.evaluate(()=>A.tasks.findIndex(t=>t.id===3)<A.tasks.findIndex(t=>t.id===2)));
+await p.waitForTimeout(500);[x,y]=await at('[data-del="task:4"]');q=await at('[data-del="task:3"]');[x,y]=await at('[data-del="task:4"]');await T('touchStart',x,y);await p.waitForTimeout(550);await T('touchMove',x+30,y);for(let i=1;i<8;i++)await T('touchMove',x+30,y+(q[1]-y)*i/7);await S('6вцепочку');await T('touchEnd');await p.waitForTimeout(500);
+ok('перенос в цепочку',await p.evaluate(()=>!A.tasks.find(t=>t.id===4)&&(A.tasks.find(t=>t.id===3).ch||[]).length===1));await p.evaluate(()=>closeChain());await p.waitForTimeout(500);
+await p.tap('[data-del="task:1"] .tc-chk');ok('кружок закрывает задачу',await p.evaluate(()=>A.tasks.find(t=>t.id===1).s==='done'));
+await p.evaluate(()=>{setNav('settings');goSub('clear')});await p.click('.sb.d');ok('очистка старше месяца',await p.evaluate(()=>!A.tasks.find(t=>t.id===9)&&!!A.tasks.find(t=>t.id===8)));
+// первый запуск
+const c2=await b.newContext({viewport:{width:390,height:797}});const p2=await c2.newPage();p2.on('pageerror',e=>errs.push('first:'+e.message));await p2.route(/^https/,r=>r.abort());await p2.goto(U);await p2.click('.nvi:last-child');console.log('первый запуск:',await p2.textContent('.hero small'));
+console.log('ошибки:',errs);await b.close();srv.close();
+})().catch(e=>{console.error(e);process.exit(1)});
