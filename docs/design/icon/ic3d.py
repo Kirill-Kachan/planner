@@ -85,7 +85,7 @@ def cam(p,to=(0,0,0),lens=70,ortho=None):
     o=bpy.data.objects.new('c',c);S.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector(to)-Vector(p)).to_track_quat('-Z','Y').to_euler();S.camera=o;return o
 def world(col,e):
     w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;b=next(n for n in w.node_tree.nodes if n.type=='BACKGROUND');b.inputs[0].default_value=lin(col);b.inputs[1].default_value=e
-AM='#f7a62b';EXP=0
+PF=__import__('glob').glob('/usr/share/fonts/truetype/google-fonts/**/AbrilFatface*.ttf',recursive=True) or __import__('glob').glob('/usr/share/fonts/truetype/google-fonts/**/DMSerifDisplay-R*.ttf',recursive=True) or ['/usr/share/fonts/truetype/dejavu/DejaVuSerif-Bold.ttf'];PF='/usr/share/texmf/fonts/opentype/public/tex-gyre/texgyrebonum-bold.otf';AM='#f7a62b';EXP=0
 CH=fil([(-1.12,.02,0),(-.36,-.76,0),(1.18,.86,0)],.22)
 def up(p,z):return[(x,y,z)for x,y,_ in p]
 G=lambda x:(0,0,math.radians(x))
@@ -149,6 +149,75 @@ elif N==10:
         t=2*math.pi*i/480;r=1.02+.36*math.cos(3*t);pts.append((r*math.cos(2*t),r*math.sin(2*t),.95+.42*math.sin(3*t)))
     tube(pts,.29,grad('#0f7fbe',['#35ab98','#ffa826','#ee4f1c'],0,.18,1,lo=-1.5,hi=1.5),closed=True)
     area((-3,4,7),3,560,'#ffffff');area((4,-3,4),2,240,'#ffc28a');area((-4,-4,3),2,220,'#5ab8ff');cam((0,-1.6,12),(0,.02,.6),84)
+elif N in(20,21,22,23,24):
+    def txt(t,font,size,ex,bev,m,loc,rot=(0,0,0)):
+        c=bpy.data.curves.new('x','FONT');c.body=t;c.font=bpy.data.fonts.load(font);c.size=size;c.extrude=ex;c.bevel_depth=bev;c.bevel_resolution=6;c.align_x='CENTER';c.align_y='CENTER';o=bpy.data.objects.new('x',c);S.collection.objects.link(o);o.location=loc;o.rotation_euler=rot;c.materials.append(m);return o
+    def bump(m,scale,k,dist=.02):
+        t=m.node_tree;b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED');n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=scale;n.inputs['Detail'].default_value=6;u=t.nodes.new('ShaderNodeBump');u.inputs['Strength'].default_value=k;u.inputs['Distance'].default_value=dist
+        co=t.nodes.new('ShaderNodeNewGeometry');t.links.new(co.outputs['Position'],n.inputs['Vector']);t.links.new(n.outputs[0],u.inputs['Height']);t.links.new(u.outputs[0],b.inputs['Normal']);return m
+    def cyl(r,d,m,loc,v=128,bev=.03):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=d,location=loc,vertices=v);o=bpy.context.object;o.data.materials.append(m);q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=5;q.limit_method='ANGLE';sm(o);o.modifiers.new('w','WEIGHTED_NORMAL');return o
+    if N==20: # Бумага: слои вокруг галочки
+        from shapely.geometry import LineString,box
+        import random
+        world('#ffffff',.5);L=LineString([(x,y-.02)for x,y,_ in CH])
+        cs=['#f7efe0','#ffc65a','#f58a2a','#d64a26','#8c2a35','#1c4a5c']
+        for i,c in enumerate(cs):
+            h=L.buffer(1.12-i*.19,quad_segs=40);p=list(h.exterior.coords)[:-1]
+            q=[(x*(1+.035*math.sin(3*math.atan2(y,x)+i*1.3)),y*(1+.035*math.sin(3*math.atan2(y,x)+i*1.3)))for x,y in p]
+            m=bump(mat(c,.85),60,.18,.01);cu=bpy.data.curves.new('p','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=.025;cu.bevel_depth=.008
+            for P in([(-4,-4),(4,-4),(4,4),(-4,4)],q):
+                sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+                for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
+                sp.use_cyclic_u=True
+            o=bpy.data.objects.new('p',cu);S.collection.objects.link(o);o.location=(0,0,-i*.2);cu.materials.append(m)
+        plane(mat('#0b2530',.9),-1.25,10)
+        area((-4,5,6),2.2,620,'#fff4e2');cam((0,0,13),(0,0,0),92)
+    elif N==21: # Часы: стрелки складываются в галочку
+        world('#9fb8cc',.45);d=mat('#0d2b3c',.55,.3);plane(d,0,14)
+        st=mat('#e9eef2',.16,1);am=mat('#ff8a14',.3,coat=1)
+        for i in range(60):
+            a=math.radians(i*6);big=i%5==0;L=.3 if big else .1;w=.075 if big else .022;rr_=1.72
+            bpy.ops.mesh.primitive_cube_add(size=1,location=((rr_-L/2)*math.sin(a),(rr_-L/2)*math.cos(a),.05),rotation=(0,0,-a));o=bpy.context.object;o.scale=(w,L,.09 if big else .02);bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);q=o.modifiers.new('b','BEVEL');q.width=.012;q.segments=3;o.data.materials.append(am if i==0 else st)
+        bpy.ops.mesh.primitive_torus_add(major_radius=1.98,minor_radius=.13,location=(0,0,.12),major_segments=200,minor_segments=40);o=bpy.context.object;o.data.materials.append(st);sm(o)
+        def hand(deg,L,w,z,m):
+            a=math.radians(deg);u=(math.sin(a),math.cos(a));tube([(0,0,z),(u[0]*L,u[1]*L,z)],w,m)
+        wh=mat('#ffffff',.35,emit=.25);hand(308,.92,.12,.3,wh);hand(42,1.42,.12,.38,wh);tube([(.0,.42,.52),(0,-1.45,.52)],.024,am)
+        cyl(.17,.3,am,(0,0,.45))
+        area((-4,4,5),2.5,480,'#ffffff');area((4,3,3),2,200,'#ffd9a8');area((0,-5,3),3,120,'#7fc4ff');cam((0,-1.7,11.5),(0,0,.05),90)
+    elif N==22: # Пластилин: календарь
+        world('#ffffff',.6);plane(bump(mat('#8fd0c4',.8),3,.25,.08),-.02,20)
+        w=lambda c:bump(mat(c,.62,sss=.25,coat=.12),5.5,.3,.09)
+        poly(rr(2.5,2.5,.55),.16,w('#fff3dd'),.2,z=.36);poly(rr(2.5,.62,.3),.2,w('#f2612f'),.2,z=.42,loc=(0,.95,0))
+        for x in(-.62,.62):tube([(x,.86,.5),(x,1.02,.92),(x,1.36,.95),(x,1.52,.5)] and fil([(x,.9,.6),(x,.9,1.05),(x,1.55,1.05),(x,1.55,.5)],.24),.115,w('#2b3f55'))
+        cc=['#f7b733','#5cb8a6','#f7b733','#e98aa0','#4a90c8']
+        k=0
+        for j in range(2):
+            for i in range(3):
+                if(i,j)==(2,1):continue
+                o=sph(((i-1)*.72,.12-j*.74,.73),.25,w(cc[k]),64);o.scale=(1,1,.62);k+=1
+        tube(fil([(.47,-.62,.82),(.68,-.84,.82),(1.12,-.32,.86)],.1),.115,w('#f2612f'))
+        area((-4,4,6),3,520,'#fff3e0');area((4,-3,4),3,130,'#ffd0c0');cam((0,-3.2,11.2),(0,.05,.35),82)
+    elif N==23: # Мрамор и латунь
+        world('#fff2de',.6);m=mat('#0f3a30',.4);t=m.node_tree;b=next(q for q in t.nodes if q.type=='BSDF_PRINCIPLED')
+        co=t.nodes.new('ShaderNodeNewGeometry');n=t.nodes.new('ShaderNodeTexNoise');n.inputs['Scale'].default_value=.38;n.inputs['Detail'].default_value=7;n.inputs['Roughness'].default_value=.5;n.inputs['Distortion'].default_value=1.1
+        q=t.nodes.new('ShaderNodeValToRGB');e=q.color_ramp.elements;e[0].position=.40;e[0].color=lin('#06211b');e[1].position=.7;e[1].color=lin('#14493c')
+        for p,c in((.488,'#0f4436'),(.5,'#86b09a'),(.512,'#0c3a2e')):z=e.new(p);z.color=lin(c)
+        t.links.new(co.outputs['Position'],n.inputs['Vector']);t.links.new(n.outputs[0],q.inputs[0]);t.links.new(q.outputs[0],b.inputs['Base Color']);plane(m,0,14)
+        br=mat('#ffc468',.24,1);txt('P',PF,3.7,.05,.035,br,(-.02,.0,.06))
+        for r_,w_ in((2.02,.035),(1.9,.014)):
+            bpy.ops.mesh.primitive_torus_add(major_radius=r_,minor_radius=w_,location=(0,0,.02),major_segments=200);o=bpy.context.object;o.data.materials.append(br);sm(o)
+        area((-3,5,5),3.5,640,'#fff3df',sy=5);area((4,-3,4),2.5,200,'#ffd79a');cam((0,-1.2,12),(0,0,0),90)
+    elif N==24: # Кнопка GO
+        world('#c4d4e2',.4);plane(bump(mat('#23282e',.55,.6),180,.12,.004),0,14)
+        st=mat('#dfe5ea',.22,1);dk=mat('#0c0f12',.4)
+        cyl(1.72,.3,st,(0,0,.15),160,.1);cyl(1.46,.32,dk,(0,0,.16),160,.02)
+        o=sph((0,0,.2),1.36,mat('#ff7a10',.16,coat=1,emit=.28,ecol='#ff5a00'),160);o.scale=(1,1,.36)
+        txt('GO','/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',1.75,.05,.02,mat('#fff8ec',.3,coat=1),(0,-.02,.7))
+        for x in(-1.72,1.72):
+            for y in(-1.72,1.72):
+                cyl(.17,.1,st,(x,y,.05),64,.03);bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.1),rotation=(0,0,x*y+.4));k=bpy.context.object;k.scale=(.24,.035,.02);k.data.materials.append(dk)
+        l=bpy.data.lights.new('p','POINT');l.energy=0;area((-4,5,6),2.6,560,'#ffffff');area((4,3,3),2,180,'#a8d4ff');area((0,-5,4),3,140,'#ffb070');cam((0,-2.6,11.3),(0,0,.15),84)
 r=S.render;r.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=10;S.cycles.caustics_refractive=False;S.cycles.caustics_reflective=False;S.cycles.device='CPU'
 r.resolution_x=r.resolution_y=RES;r.resolution_percentage=100;r.image_settings.file_format='PNG'
 S.view_settings.view_transform='Khronos PBR Neutral'
