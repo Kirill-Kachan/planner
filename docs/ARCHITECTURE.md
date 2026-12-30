@@ -8,7 +8,7 @@
 | Слой | Решение |
 |---|---|
 | Фронтенд | Один файл `index.html`, ванильный JS, без сборки |
-| Стили | CSS-переменные, 11 тем через `data-theme` |
+| Стили | CSS-переменные на `body`, 6 тем через `data-theme` и `data-wall` |
 | Бэкенд / БД | Нет. `localStorage`, ключ `pln6` (pln1–5 читаются, только если `pln6` нет) |
 | Офлайн | Файл `sw.js` (кэш `pln-v5`): страница — сеть до 3,5 с, иначе кэш; остальное — кэш + фоновое обновление |
 | Иконка/манифест | PNG и manifest как data URI внутри файла |
@@ -28,7 +28,7 @@ docs/        PRD, ARCHITECTURE, RULES, DESIGN, TASKS, MEMORY
 - Состояние: объект `A`; `loadState` / `saveState` / миграции.
 - Рендер: `render`, `renderNav`, `pgTasks`, `pgWorkouts`, `pgAuto`, `pgMemos`, `pgPay`, `pgReport`, `pgSettings`. В начале каждого `render()` — `chSyncAll()` и `exMigrate()`.
 - Тренировки: `openWorkoutForm`, `saveWorkout`, `groupExs`, `totalReps`, `fmtEx`, `fmtExPrev`, `exVol`, `wVol`.
-- Резерв: `exportBackup`, `importBackup`, `resetWorkouts`.
+- Резерв: `exportBackup`, `importBackup`, `addOldWorkouts` (только добавляет).
 - Даты: `today()`, `addDays(n, база?)`, `getWeekDates()`, `getMondayOf()` — только локальное время.
 - Форма тренировки: блок = упражнение + список подходов `{r,w}`; `exToBlock` / `blockToEx` переводят в форматы хранения (одна запись на упражнение, даже при разных повторах и весе).
 - Долгое нажатие: атрибуты `data-del="тип:id"` + `data-grp`; удаление и перетаскивание (`LP_MOVE`).
