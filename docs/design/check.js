@@ -23,7 +23,7 @@ await p.evaluate(()=>{ // старое сохранение
  {id:10,title:'Идея',p:'green',s:'todo',cat:'ideas'}];
  A.waits=[{id:71,who:'Ведомство',what:'Решение по заявлению',stage:'Документы приняты',since:D(-9),done:false,log:[]},{id:72,who:'Мастер',what:'Смета',since:D(-20),done:true,doneAt:D(-1),log:[]}];
  A.tasks[4].ch.push({id:3,x:'Агент: Договор',d:D(-1),p:0,w:73});A.waits.push({id:73,who:'Агент',what:'Договор',since:D(-1),stage:'',done:false,log:[]});
- A.payments=[{id:1,title:'Аренда',amount:780,date:D(1),rep:'month',paid:{}}];A.workouts.push({id:'n1',date:D(0),type:'back',exs:[{n:'Подтягивания',ladder:7,w:0},{n:'Скамья Скотта',s:3,sets:[{r:12,w:25},{r:12,w:30},{r:12,w:32.5}],mixedW:true},{n:'Молотки с гантелями',s:3,r:12,w:12.5},{n:'Велотренажер',s:1,r:22,w:7}]},{id:'n2',date:D(-2),type:'chest',exs:[{n:'Брусья',s:3,r:12,w:0}]},{id:'n3',date:D(-9),type:'legs',exs:[{n:'Жим ногами',s:3,r:[12,10,8],w:50,mixed:true}]});A.memos=[{id:5,text:'Заметка одна',ts:Date.now()}];
+ A.payments=[{id:1,title:'Аренда',amount:780,date:D(1),rep:'month',paid:{}},{id:2,title:'Интернет',amount:39.9,date:'2026-12-03',rep:'month',paid:{'2026-12-03':true},note:'Договор'},{id:3,title:'Телефон',amount:19.99,date:'2026-12-21',rep:'none',paid:{}},{id:4,title:'Рассрочка',amount:1245.5,date:'2026-12-30',rep:'custom',rn:2,ru:'month',end:'2027-06-30',paid:{}},{id:5,title:'Кофе',amount:.1,date:'2026-12-30',rep:'none',paid:{}},{id:6,title:'Старый счёт',amount:55,date:'2026-11-17',rep:'none',paid:{}}];A.workouts.push({id:'n1',date:D(0),type:'back',exs:[{n:'Подтягивания',ladder:7,w:0},{n:'Скамья Скотта',s:3,sets:[{r:12,w:25},{r:12,w:30},{r:12,w:32.5}],mixedW:true},{n:'Молотки с гантелями',s:3,r:12,w:12.5},{n:'Велотренажер',s:1,r:22,w:7}]},{id:'n2',date:D(-2),type:'chest',exs:[{n:'Брусья',s:3,r:12,w:0}]},{id:'n3',date:D(-9),type:'legs',exs:[{n:'Жим ногами',s:3,r:[12,10,8],w:50,mixed:true}]});A.memos=[{id:5,text:'Заметка одна',ts:Date.now()}];
  A.reminders={2:Date.now()+36e5};A.notion={key:'secret_x',dbId:'y'};A.theme='midnight';A.ui={glass:30,blur:28};saveState();
  localStorage.setItem('pln6_wx',JSON.stringify({temp:3,icon:'☁️',city:'Берлин, Берлин'}));localStorage.setItem('pln6_bk',Date.now()-864e5);});
 const snap=()=>p.evaluate(()=>{const d=JSON.parse(localStorage.pln6);const o={};['tasks','workouts','reminders','cats','autoTasks','autoService','workoutTypes','memos','payments','waits','exMuscle','exBase'].forEach(k=>o[k]=JSON.stringify(d[k]));return{o,th:d.theme,ui:d.ui,n:'notion' in d}});
@@ -70,6 +70,18 @@ await p.evaluate(()=>{A.ui={...UI0,last:'w1'};applyGlass();saveState();setNav('w
 for(const k of ['m','a']){await p.evaluate(k=>setWkPer(k),k);await S('5период '+k);}await p.evaluate(()=>setWkPer('w'));
 await p.evaluate(()=>{A.workouts=A.workouts.filter(w=>w.id!=='n1'||1)});
 
+// платежи
+await p.evaluate(()=>{A._pay=null;setNav('pay')});await p.waitForTimeout(300);
+const T3=()=>p.$$eval('.ppan:nth-child(2) .pt b',e=>e.map(x=>x.textContent.replace(/\s/g,' ')));
+const t3=await T3();ok('итоги месяца',t3.join('|')==='2 045,59 €|74,99 €|39,90 €',t3);
+ok('суммы над датами',(await p.$$eval('.ppan:nth-child(2) .pd small',e=>e.map(x=>x.textContent.replace(/\s/g,' ')).filter(Boolean))).join('|')==='39,90|19,99|1 245,60|780,00',0);
+await p.click('.ppan:nth-child(2) .pd.has >> nth=0');ok('отбор по дню',(await p.$$('.ppan:nth-child(2) .tc')).length===2);await S('8день');
+await p.click('.ppan:nth-child(2) [data-del="pay:4"] .tc-chk');ok('отметка оплаты',await p.evaluate(()=>A.payments[3].paid['2026-12-30']===true));
+await p.click('.ppan:nth-child(2) button.pt');ok('просрочено открывает нужный месяц',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Ноябрь'&&(await p.textContent('.ppan:nth-child(2) .tc-title'))==='Старый счёт');
+await p.click('.ppan:nth-child(2) [aria-label="Следующий месяц"]');await p.waitForTimeout(500);ok('стрелка листает',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Декабрь');
+{const c=await ctx.newCDPSession(p);const T=(t,x,y)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});await T('touchStart',330,200);for(let i=1;i<9;i++)await T('touchMove',330-i*18,200);await S('8листание');await T('touchEnd');await p.waitForTimeout(500);}
+ok('листание пальцем',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Январь 2027');await S('8январь');
+await p.click('.ppan:nth-child(2) .pn');await p.evaluate(()=>openPay(4));await p.waitForTimeout(500);await S('8форма');await p.click('#sht .btn-s');await p.waitForTimeout(400);ok('правка платежа сохраняет всё',await p.evaluate(()=>{const x=A.payments[3];return x.amount===1245.5&&x.rn===2&&x.ru==='month'&&x.end==='2027-06-30'&&x.paid['2026-12-30']===true}));
 // копия
 await p.evaluate(()=>{setNav('settings');goSub('backup')});
 const [dl]=await Promise.all([p.waitForEvent('download'),p.click('.sb.a')]);await dl.saveAs('/tmp/w/bk.json');const j=JSON.parse(fs.readFileSync('/tmp/w/bk.json'));

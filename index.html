@@ -782,6 +782,24 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .qdl{gap:6px}.sht .qdlb{padding:0 11px}
 .pbtn{width:46px;height:46px;border-radius:23px;border-width:2px;background:var(--bg3)!important}.pbtn.on{transform:none;border-color:var(--tx)}.psq{width:20px;height:20px;border-radius:10px}
 .qdlb,.pch{min-height:42px;border-radius:21px;padding:0 14px;font-size:15px;font-weight:600;border-width:1px;display:flex;align-items:center}
+
+/* Платежи */
+.pcar{margin:0 -12px;padding:0 12px}.ppan .gl{padding:14px 4px 8px}
+.pm{display:flex;align-items:center;margin-left:-10px}.pm button{width:40px;height:44px;display:flex;align-items:center;justify-content:center;color:var(--t2)}
+.pn{height:40px;padding:0 15px;border-radius:20px;background:var(--bg3);font-size:14.5px;font-weight:600;color:var(--tx);white-space:nowrap}
+.pts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;padding:8px 8px 12px}
+.pt{display:grid;grid-template-columns:auto 1fr;gap:1px 5px;text-align:left;color:var(--tx);min-width:0}.pt span{display:flex}.pt small{font-size:13px;line-height:18px;color:var(--t2)}.pt b{grid-column:1/-1;font-size:16.5px;line-height:21px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pg7{display:grid;grid-template-columns:repeat(7,1fr)}.pw{font-size:12.5px;color:var(--t2);text-align:center}
+.pd{height:50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--tx)}
+.pd small{height:14px;font-size:11px;line-height:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pd b{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
+.pd.has small{color:var(--act)}.pd.late small{color:var(--red)}.pd.ok small{color:var(--grn)}
+.pd.has b{background:var(--acc);color:var(--on)}.pd.late b{background:var(--red);color:var(--on)}.pd.ok b{background:var(--grn);color:var(--on)}
+[data-theme="light"] .pd.late b,[data-theme="light"] .pd.ok b{color:#fff}
+.pd.tod b{box-shadow:inset 0 0 0 1.5px var(--tx)}.pd.tod:not(.has):not(.late):not(.ok) b{background:var(--tx);color:var(--bg)}
+.pd.sel b{outline:2px solid var(--tx);outline-offset:2px}
+.btn-sec{height:50px;border-radius:25px;font-size:16px;font-weight:600;border:0;background:var(--bg3);color:var(--tx)}
+.wk-del-link{width:calc(100% - 32px)}
 </style>
 </head>
 <body>
@@ -1491,65 +1509,45 @@ document.addEventListener('touchend',e=>{
   if(Math.abs(dx)>70||(v>.5&&Math.abs(dx)>25))payGo(dx<0?1:-1);
   else payTr(el,0,240);
 },{passive:true});
-function payToday(){A._pay={mode:'month',ref:today()};render();}
+function payToday(){A._pay={mode:'month',ref:today()};softRender();}
+function payOn(d){A._pay={mode:'month',ref:d,sel:d};softRender();}
 function payPanel(){
   A._pay.mode='month';
-  const st=A._pay,r=payRange(),occ0=payOcc(r.from,r.to),occ=st.sel?occ0.filter(o=>o.date===st.sel):occ0;
-  const tod=today();
+  const st=A._pay,r=payRange(),all=payOcc(r.from,r.to),occ=st.sel?all.filter(o=>o.date===st.sel):all,tod=today();
   const paid=o=>!!(o.p.paid&&o.p.paid[o.date]);
   const sum=a=>a.reduce((s,o)=>s+Math.round((+o.p.amount||0)*100),0)/100;
-  const due=occ0.filter(o=>!paid(o)),done=occ0.filter(paid);
-  const late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
-  let h='';
-  h+=`<div class="ws-hdr" style="margin-bottom:10px"><button class="ws-nav" onclick="payGo(-1)">‹</button><span class="ws-month">${r.label}</span><button class="ws-nav" onclick="payGo(1)">›</button></div>`;
-  h+=`<div class="rc"><div class="rs-row">
-    <div class="rs"><div class="rs-n" style="color:var(--yel);font-size:18px">${fmtMoney(sum(due))}</div><div class="rs-l">К оплате</div></div>
-    <div class="rs"><div class="rs-n" style="color:var(--grn);font-size:18px">${fmtMoney(sum(done))}</div><div class="rs-l">Оплачено</div></div>
-    <div class="rs"><div class="rs-n" style="color:${late.length?'var(--red)':'var(--t3)'};font-size:18px">${late.length?fmtMoney(sum(late)):'—'}</div><div class="rs-l">Просрочено</div></div>
-  </div></div>`;
-  if(st.mode==='month'){
-    const first=new Date(r.from+'T00:00:00');
-    const lead=(first.getDay()+6)%7;
-    const dim=new Date(first.getFullYear(),first.getMonth()+1,0).getDate();
-    const byDay={};occ0.forEach(o=>{(byDay[o.date]=byDay[o.date]||[]).push(o);});
-    h+=`<div class="pcal"><div class="pcal-w">${['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pcal-g">`;
-    for(let i=0;i<lead;i++)h+=`<div></div>`;
-    for(let d=1;d<=dim;d++){
-      const ds=r.from.slice(0,8)+pad(d),list=byDay[ds]||[];
-      const unpaid=list.filter(o=>!paid(o));
-      const cls=(ds===tod?' tod':'')+(ds===st.sel?' sel':'')+(list.length?(unpaid.length?(ds<tod?' late':' has'):' ok'):'');
-      h+=`<div class="pcal-d${cls}" onclick="payPickDay('${ds}')"><b>${d}</b>${list.length?`<i>${fmtNum(sum(list))}</i>`:''}</div>`;
-    }
-    h+=`</div></div>`;
+  const due=all.filter(o=>!paid(o)),done=all.filter(paid),late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
+  const first=new Date(r.from+'T00:00:00'),y=first.getFullYear(),dim=new Date(y,first.getMonth()+1,0).getDate(),by={};
+  all.forEach(o=>{(by[o.date]=by[o.date]||[]).push(o);});
+  const cell=(n)=>n>=10000?fmtNum(Math.round(n)):fmtMoney(n).replace(' €','').replace('\u00a0€','');
+  let cal='<i></i>'.repeat((first.getDay()+6)%7);
+  for(let d=1;d<=dim;d++){
+    const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],c=!l.length?'':l.some(o=>!paid(o))?(ds<tod?' late':' has'):' ok';
+    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+fmtMoney(sum(l)):''}" onclick="payPickDay('${ds}')"><small>${l.length?cell(sum(l)):''}</small><b>${d}</b></button>`;
   }
-  if(!occ.length){
-    h+=`<div class="empty"><div class="empty-ic">💶</div><div class="empty-t">Платежей нет</div></div>`;
-  } else {
-    let lastD='';
-    occ.forEach(o=>{
-      if(o.date!==lastD){lastD=o.date;const dd=new Date(o.date+'T00:00:00');h+=`<div class="gl" style="${o.date===tod?'color:var(--yel)':''}"><span>${RUDF[dd.getDay()]}, ${dd.getDate()} ${RUM[dd.getMonth()]}</span><span class="gl-n">${fmtMoney(sum(occ.filter(x=>x.date===o.date)))}</span></div>`;}
-      const pd=paid(o),ov=!pd&&o.date<tod;
-      h+=`<div class="tc ${pd?'pg':ov?'pr':'py'}" data-del="pay:${o.p.id}" data-grp="pay" data-date="${o.date}" onclick="openPay('${o.p.id}')">
-        <div class="tc-chk${pd?' on':''}" onclick="event.stopPropagation();togglePaid('${o.p.id}','${o.date}')"></div>
-        <div class="tc-body"><div class="tc-title${pd?' done':''}">${escH(o.p.title)}</div>
-        <div class="tc-tags"><span class="tag" style="background:var(--bg3);color:var(--tx);font-weight:800">${fmtMoney(o.p.amount)}</span>${o.p.rep&&o.p.rep!=='none'?`<span class="tag">🔁 ${payRepTxt(o.p)}</span>`:''}${ov?`<span class="tag" style="color:var(--red);font-weight:800">⚠️ просрочено</span>`:''}</div>
-        ${o.p.note?`<div class="tc-note">${escH(o.p.note)}</div>`:''}</div></div>`;
-    });
-  }
-  return h;
+  const tot=(i,l,v,c,go)=>`<${go?'button onclick="'+go+'"':'div'} class="pt"><span style="color:${c}">${ic(i,18)}</span><small>${l}</small><b>${v}</b></${go?'button':'div'}>`;
+  let h=`<div class="hc"><div class="hc-t"><div class="pm"><button onclick="payGo(-1)" aria-label="Прошлый месяц">${ic('left',19)}</button><span class="hc-d">${RUMF[first.getMonth()]}${y!==+tod.slice(0,4)?' '+y:''}</span><button onclick="payGo(1)" aria-label="Следующий месяц">${ic('right',19)}</button></div><button class="pn" onclick="payToday()">Сегодня</button></div>
+    <div class="pts">${tot('wait','к оплате',fmtMoney(sum(due)),'var(--act)')}${tot('late','просрочено',late.length?fmtMoney(sum(late)):'—',late.length?'var(--red)':'var(--t2)',late.length?`payOn('${late[0].date}')`:'')}${tot('ok','оплачено',fmtMoney(sum(done)),'var(--grn)')}</div>
+    <div class="pg7 pw">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pg7">${cal}</div></div>`;
+  if(!occ.length)return h+`<div class="em">${ic('pay',44)}Платежей нет</div>`;
+  const days=[...new Set(occ.map(o=>o.date))];
+  return h+days.map(ds=>{
+    const l=occ.filter(o=>o.date===ds),d=new Date(ds+'T00:00:00');
+    return `<div class="gl"${ds===tod?' style="color:var(--act)"':''}><span>${ds===tod?'Сегодня':RUD[d.getDay()].toLowerCase()}, ${d.getDate()} ${RUM[d.getMonth()]}</span><span class="gl-n">${fmtMoney(sum(l))}</span></div><div class="gc">${l.map(o=>{
+      const p=o.p,pd=paid(o),ov=!pd&&ds<tod,col=pd?'var(--t2)':ov?'var(--red)':'var(--act)',rep=payRepTxt(p);
+      return `<div class="tc" data-del="pay:${p.id}" data-grp="pay" data-date="${ds}" onclick="openPay('${p.id}')"><div class="tc-chk${pd?' on':''}" style="--pc:${col}" role="checkbox" aria-checked="${pd}" aria-label="Оплачено" onclick="event.stopPropagation();togglePaid('${p.id}','${ds}')"></div>
+        <div class="tc-body"><div class="tc-title"${pd?' style="color:var(--t2)"':''}>${escH(p.title)}</div>${ov?tSub('late','просрочено'):''}${rep?tSub('rep',rep+(p.end?' до '+wkShort(p.end):'')):''}${tSub('note',p.note)}</div><span class="tv" style="color:${col}">${fmtMoney(p.amount)}</span></div>`;}).join('')}</div>`;}).join('');
 }
 function pgPay(){
   if(!A.payments)A.payments=[];
   if(!A._pay)A._pay={mode:'month',ref:today()};
-  A._pay.mode='month';
-  let h=`<div class="ph"><div class="ph-row" style="margin-bottom:4px"><div class="ph-h1">Платежи</div>
-    <button onclick="payToday()" style="height:34px;padding:0 12px;border-radius:10px;background:var(--bg3);color:var(--t2);font-size:12px;font-weight:700;border:1.5px solid var(--bd2);cursor:pointer;font-family:inherit">Сегодня</button></div></div><div class="pg"><div class="pcar"><div class="ptrack" id="ptrack">`;
   const st=A._pay,ref0=st.ref,sel0=st.sel;
+  let h='<div class="tk"><div class="pcar"><div class="ptrack" id="ptrack">';
   [-1,0,1].forEach(k=>{
     const d=new Date(ref0.slice(0,8)+'01T00:00:00');d.setMonth(d.getMonth()+k);
     st.ref=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-01';
     if(k===0){st.ref=ref0;st.sel=sel0;}else st.sel=null;
-    h+='<div class="ppan">'+payPanel()+'</div>';
+    h+='<div class="ppan"'+(k?' aria-hidden="true"':'')+'>'+payPanel()+'</div>';
   });
   st.ref=ref0;st.sel=sel0;
   return h+'</div></div></div>';
@@ -1558,11 +1556,11 @@ function togglePaid(id,date){
   const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
   if(!p.paid)p.paid={};
   if(p.paid[date])delete p.paid[date];else p.paid[date]=true;
-  saveState();render();
+  saveState();softRender();
 }
 function openNewPay(){
   const st=A._pay||{mode:'month',ref:today()};
-  openPay(null,st.mode==='day'?st.ref:today());
+  openPay(null,st.sel||today());
 }
 function openPay(id,date){
   const p=id?(A.payments||[]).find(x=>String(x.id)===String(id)):null;
@@ -1572,10 +1570,10 @@ function openPay(id,date){
       <div style="flex:1"><div class="sl">Дата</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
     <div class="ss"><div class="sl">Повтор</div><select class="si" id="payR" onchange="payRepUi()">${[['none','Один раз'],['day','Каждый день'],['week','Каждую неделю'],['month','Каждый месяц'],['year','Каждый год'],['custom','Свой период…']].map(o=>`<option value="${o[0]}"${(p&&p.rep||'none')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
     <div class="ss" id="payCust" style="display:${p&&p.rep==='custom'?'flex':'none'};gap:8px;align-items:center"><span style="color:var(--t2);font-size:14px">Каждые</span><input class="si" id="payRN" type="number" inputmode="numeric" min="1" step="1" style="flex:1" value="${p&&p.rep==='custom'?(p.rn||1):2}"><select class="si" id="payRU" style="flex:1">${[['day','дн.'],['week','нед.'],['month','мес.'],['year','г.']].map(o=>`<option value="${o[0]}"${(p&&p.ru||'month')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
-    <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">Повторять до (необязательно)</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
+    <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">Повторять до</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
     <div class="ss"><div class="sl">Заметка</div><input class="si" id="payN" placeholder="Кому, номер счёта…" value="${p?escH(p.note||''):''}"></div>
     <button class="btn-s" onclick="savePay('${p?p.id:''}')">${p?'Сохранить':'Добавить платёж'}</button>
-    ${p?`<button class="btn-d" onclick="lpDelete('pay','${p.id}');closeSheet()">🗑 Удалить платёж</button>`:''}`);
+    ${p?`<button class="wk-del-link" onclick="lpDelete('pay','${p.id}');closeSheet()">${ic("trash",20)}Удалить платёж</button>`:''}`);
 }
 function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';}
 function savePay(id){
@@ -1604,7 +1602,7 @@ function openWait(id){
     <button class="btn-s" onclick="saveWait('${w?w.id:''}')">${w?'Сохранить':'Добавить'}</button>
     ${w&&!w.done?`<button class="btn-sec" onclick="doneWait('${w.id}')">✓ Ответ получен</button>`:''}
     ${w&&w.done?`<button class="btn-sec" onclick="reopenWait('${w.id}')">↺ Снова жду</button>`:''}
-    ${w?`<button class="btn-d" onclick="lpDelete('wait','${w.id}');closeSheet()">🗑 Удалить</button>`:''}`);
+    ${w?`<button class="wk-del-link" onclick="lpDelete('wait','${w.id}');closeSheet()">${ic("trash",20)}Удалить</button>`:''}`);
 }
 function saveWait(id){
   const who=($('wtWho')?.value||'').trim(),what=($('wtWhat')?.value||'').trim();
@@ -2247,7 +2245,7 @@ function openAutoEdit(id){
       <input type="date" class="si" id="aeDl" value="${t.dl||today()}"></div>
     <button class="btn-s" onclick="completeAutoTask('${id}')">✓ Выполнено → в историю</button>
     <button class="btn-sec" onclick="saveAutoEdit('${id}')">Сохранить без выполнения</button>
-    <button class="btn-d" onclick="delAutoTask('${id}')">🗑 Удалить задачу</button>`);
+    <button class="wk-del-link" onclick="delAutoTask('${id}')">${ic("trash",20)}Удалить задачу</button>`);
 }
 function selAutoType(type){
   $('aeType').value=type;
@@ -2335,7 +2333,7 @@ function openServiceEdit(id){
     <div class="ss"><div class="sl">Заметки</div>
       <textarea class="si" id="seNote" rows="2">${s.note||''}</textarea></div>
     <button class="btn-s" onclick="saveServiceEdit('${id}')">Сохранить</button>
-    <button class="btn-d" onclick="delService('${id}')">🗑 Удалить запись</button>`);
+    <button class="wk-del-link" onclick="delService('${id}')">${ic("trash",20)}Удалить запись</button>`);
 }
 function saveServiceEdit(id){
   const s=A.autoService.find(x=>x.id===id);if(!s)return;
@@ -2801,7 +2799,7 @@ function showTaskSheet(isEdit){
     </div>
     <button class="btn-s" onclick="saveTask()">${isEdit?'Сохранить изменения':'Добавить задачу'}</button>
     ${resumeBtn}
-    ${isEdit?`<button class="btn-d" onclick="delTask(${e.id})">🗑 Удалить задачу</button>`:''}
+    ${isEdit?`<button class="wk-del-link" onclick="delTask(${e.id})">${ic("trash",20)}Удалить задачу</button>`:''}
   `);
 }
 
@@ -3756,7 +3754,7 @@ function editMemo(idx){
       <textarea class="si" id="memoEditText" rows="6" style="font-size:14px;line-height:1.6">${escH(m.text)}</textarea>
     </div>
     <button class="btn-s" onclick="updateMemo(${idx})">Сохранить</button>
-    <button class="btn-d" onclick="deleteMemo(${idx})">🗑 Удалить заметку</button>`);
+    <button class="wk-del-link" onclick="deleteMemo(${idx})">${ic("trash",20)}Удалить заметку</button>`);
 }
 
 function updateMemo(idx){
