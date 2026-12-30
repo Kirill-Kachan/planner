@@ -218,6 +218,132 @@ elif N in(20,21,22,23,24):
             for y in(-1.72,1.72):
                 cyl(.17,.1,st,(x,y,.05),64,.03);bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.1),rotation=(0,0,x*y+.4));k=bpy.context.object;k.scale=(.24,.035,.02);k.data.materials.append(dk)
         l=bpy.data.lights.new('p','POINT');l.energy=0;area((-4,5,6),2.6,560,'#ffffff');area((4,3,3),2,180,'#a8d4ff');area((0,-5,4),3,140,'#ffb070');cam((0,-2.6,11.3),(0,0,.15),84)
+elif N>=30:
+    import numpy as np,random
+    random.seed(7);np.random.seed(7)
+    def mesh(v,f,m,smooth=True):
+        me=bpy.data.meshes.new('m');me.from_pydata(v,[],f);me.update();o=bpy.data.objects.new('m',me);S.collection.objects.link(o);me.materials.append(m)
+        if smooth:sm(o)
+        return o
+    def box(loc,dim,m,bev=.03,rot=(0,0,0)):
+        bpy.ops.mesh.primitive_cube_add(size=1,location=loc,rotation=rot);o=bpy.context.object;o.scale=dim;bpy.ops.object.transform_apply(location=False,rotation=False,scale=True);q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=5;o.data.materials.append(m);sm(o);o.modifiers.new('w','WEIGHTED_NORMAL');return o
+    def cyl(r,d,m,loc,v=160,bev=.03):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=d,location=loc,vertices=v);o=bpy.context.object;o.data.materials.append(m);q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=6;q.limit_method='ANGLE';sm(o);o.modifiers.new('w','WEIGHTED_NORMAL');return o
+    def tor(R_,r_,m,loc=(0,0,0),rot=(0,0,0)):
+        bpy.ops.mesh.primitive_torus_add(major_radius=R_,minor_radius=r_,location=loc,rotation=rot,major_segments=220,minor_segments=36);o=bpy.context.object;o.data.materials.append(m);sm(o);return o
+    def spot(p,e,col,to,size=.25,ang=60):
+        l=bpy.data.lights.new('s','SPOT');l.energy=e;l.color=lin(col)[:3];l.shadow_soft_size=size;l.spot_size=math.radians(ang);l.spot_blend=.6;o=bpy.data.objects.new('s',l);S.collection.objects.link(o);o.location=p;o.rotation_euler=(Vector(to)-Vector(p)).to_track_quat('-Z','Y').to_euler();return o
+    if N==30: # Портал: ступени к свету
+        world('#7fb8d4',.5);wl=mat('#2c7f9c',.85)
+        cu=bpy.data.curves.new('p','CURVE');cu.dimensions='2D';cu.fill_mode='BOTH';cu.extrude=.35;cu.bevel_depth=.02
+        A=[(-.95,-.0)]+[(.95*math.cos(math.radians(t)),1.75+.95*math.sin(math.radians(t)))for t in range(180,-1,-4)]+[(.95,-.0)]
+        for P in([(-8,-3),(8,-3),(8,8),(-8,8)],A):
+            sp=cu.splines.new('POLY');sp.points.add(len(P)-1)
+            for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
+            sp.use_cyclic_u=True
+        o=bpy.data.objects.new('p',cu);S.collection.objects.link(o);o.rotation_euler=(math.pi/2,0,0);cu.materials.append(wl)
+        for i in range(7):box((0,-.2-i*.42,-.5-i*.24),(1.9+i*.42,1.4,1.0),wl,.015)
+        bk=grad('#ff7a2a',['#ffb14a','#ffe0a0'],2,1,0,lo=0,hi=3);nb=next(q for q in bk.node_tree.nodes if q.type=='BSDF_PRINCIPLED');rp=next(q for q in bk.node_tree.nodes if q.type=='VALTORGB');bk.node_tree.links.new(rp.outputs[0],nb.inputs['Emission Color']);nb.inputs['Emission Strength'].default_value=.9
+        o=plane(bk,0,14,(math.pi/2,0,0),(0,6,2));o.visible_shadow=False
+        o=sph((0,5,1.75),.85,mat('#000000',1,emit=1.6,ecol='#fff3cf'));o.visible_shadow=False
+        spot((0,4.2,3.4),15000,'#ffa445',(0,-2.2,-1.4),.2,80);area((-5,-7,6),4,330,'#9fd4f0');cam((0,-13,2.9),(0,0,.72),88)
+    elif N==31: # Дзен: песок и камни
+        world('#cfe0ea',.25);n=900;L=5.6;xs=np.linspace(-L/2,L/2,n);X,Y=np.meshgrid(xs,xs)
+        c1=(.52,.42);c2=(-1.05,-1.0);r1=np.hypot(X-c1[0],Y-c1[1]);r2=np.hypot(X-c2[0],Y-c2[1]);w=2*math.pi/.235
+        st=np.sin((X*.5+Y*.866)*w);a1=np.sin(r1*w);a2=np.sin(r2*w);s_=lambda r,R:1/(1+np.exp((r-R)/.018))
+        k1=s_(r1,1.62);k2=s_(r2,.86);H=st*(1-k1)+a1*k1;H=H*(1-k2)+a2*k2;H=.05*H+np.random.normal(0,.0035,H.shape)
+        v=np.stack([X.ravel(),Y.ravel(),H.ravel()],1).tolist();i=np.arange(n*n).reshape(n,n);f=np.stack([i[:-1,:-1].ravel(),i[:-1,1:].ravel(),i[1:,1:].ravel(),i[1:,:-1].ravel()],1).tolist()
+        mesh(v,f,mat('#ecd2a6',.95))
+        def stone(p,r,c,sc,rough=.35):
+            o=sph(p,r,mat(c,rough,coat=.4),128);o.scale=sc;t=bpy.data.textures.new('n','CLOUDS');t.noise_scale=.9;q=o.modifiers.new('d','DISPLACE');q.texture=t;q.strength=.16;return o
+        stone((c1[0],c1[1],.12),.68,'#1c2a33',(1.12,.92,.6));stone((c2[0],c2[1],.1),.34,'#ff8a1a',(1.05,.95,.72),.22)
+        area((-5,3.4,2.1),1.0,620,'#ffd9a8',(0,0,0));area((3,-4,5),4,70,'#9fc8e8');cam((0,-1.2,12),(0,0,0),92)
+    elif N==32: # Вершина
+        world('#ffe6cc',.7);bgc='#f2a65a';plane(mat(bgc,.95),0,400)
+        n=30;L=4.4;P=[];xs=np.linspace(-L/2,L/2,n)
+        for j in range(n):
+            for i in range(n):
+                x=xs[i]+random.uniform(-.045,.045);y=xs[j]+random.uniform(-.045,.045);r=math.hypot(x,y);a=math.atan2(y,x)
+                h=2.3*max(0,1-r/(1.62+.16*math.sin(3*a+1)))**1.25*(1+.16*math.sin(5*a+r*3))+ .5*max(0,1-math.hypot(x-1.05,y+.75)/.75)+.42*max(0,1-math.hypot(x+1.1,y+.7)/.7)
+                P.append((x,y,h+random.uniform(-.05,.05)*(h>.12)-(.03 if h<.02 else 0)))
+        k=max(range(len(P)),key=lambda q:P[q][2]);F=[]
+        for j in range(n-1):
+            for i in range(n-1):
+                a=j*n+i;q=(a,a+1,a+n+1,a+n);F+= [(q[0],q[1],q[2]),(q[0],q[2],q[3])] if (i+j)%2 else [(q[0],q[1],q[3]),(q[1],q[2],q[3])]
+        m=grad('#0f4254',['#1b6b7c','#2f8a92','#fff4e2','#ffffff'],2,.8,0,lo=0,hi=2.3);next(q for q in m.node_tree.nodes if q.type=='VALTORGB').color_ramp.interpolation='CONSTANT';mesh(P,F,m,False)
+        T=P[k];tube([T,(T[0],T[1],T[2]+.95)],.026,mat('#26323c',.4))
+        mesh([(T[0],T[1],T[2]+.95),(T[0]+.72,T[1]-.25,T[2]+.70),(T[0],T[1],T[2]+.46)],[(0,1,2)],mat('#c8200f',.7),False)
+        area((-5,-3,6),1.6,900,'#fff0d8',(0,0,.8));area((5,-4,3),4,120,'#8fd0ff');cam((0,-10.5,7.2),(0,0,1.3),94)
+    elif N==33: # Кубики
+        world('#bcd6e8',.45);plane(mat('#0a1a24',.9),-.6,20);ck={(1,3),(2,2),(3,3),(4,4),(5,5)};dk=[mat(c,.7)for c in('#1d4a61','#24607c','#173c50')];am=mat('#ff9417',.25,coat=1,emit=.12,ecol='#ff7a00');g=.62
+        for i in range(-2,9):
+            for j in range(-2,9):
+                on=(i,j)in ck;h=1.75 if on else .75+.16*math.sin(i*1.3+j*.9)+random.uniform(0,.22)
+                box(((i-3)*g,(j-3.35)*g,h/2-.6),(g*.93,g*.93,h),am if on else random.choice(dk),.055)
+        area((-4,4,6),2,620,'#fff2e0');area((5,-3,4),3,160,'#6fbce8');cam((1.6,-4.6,11),(0,0,.3),84)
+    elif N==34: # Орбиты
+        wall([(0,.3,3.2,'#1c3a5c',.9),(2.6,-2.4,2.4,'#40204a',.7)],'#070b14',-3,16,.3);world('#6f8fb0',.12);T=(math.radians(-48),math.radians(18),0)
+        from mathutils import Euler
+        E_=Euler(T).to_matrix();sph((0,0,0),.52,mat('#ff9a1a',.5,emit=1.15,ecol='#ffa21f'))
+        l=bpy.data.lights.new('p','POINT');l.energy=330;l.color=lin('#ffc27a')[:3];l.shadow_soft_size=.4;o=bpy.data.objects.new('p',l);S.collection.objects.link(o);bpy.data.objects['Sphere'].visible_shadow=False
+        go=mat('#e8b86a',.25,1);D=[(.98,215,.17,'#f3d9b0'),(1.36,60,.25,'#38b6c9'),(1.74,318,.34,'#e2502c'),(2.06,165,.42,'#2f7fd0'),(2.06,22,.2,'#f5efe2')]
+        for R_ in(.98,1.36,1.74,2.06):tor(R_,.02,go,(0,0,0),T)
+        for R_,a,r_,c in D:
+            p=E_@Vector((R_*math.cos(math.radians(a)),R_*math.sin(math.radians(a)),0));sph(p,r_,mat(c,.45,coat=.5))
+        area((-5,5,6),3,260,'#cfe6ff');cam((0,0,12.5),(0,0,0),86)
+    elif N==35: # Компас
+        world('#dfe8ee',.5);plane(mat('#0e2f2b',.7),0,14);br=mat('#f0b65a',.2,1);ink=mat('#16232c',.4)
+        cyl(1.95,.34,br,(0,0,.17),200,.1);cyl(1.66,.06,mat('#f6ead2',.55),(0,0,.34),200,.01);tor(1.70,.06,br,(0,0,.38))
+        for i in range(72):
+            a=math.radians(i*5);b_=i%18==0;L=.24 if b_ else(.15 if i%6==0 else .08);box(((1.55-L/2)*math.sin(a),(1.55-L/2)*math.cos(a),.375),(.05 if b_ else .018,L,.012),ink,.002,(0,0,-a))
+        for q,Ls,wd,c in((45,.72,.13,'#d9c39a'),(0,1.12,.17,'#c9ab78')):
+            for i in range(4):
+                a=math.radians(q+i*90);u=Vector((math.sin(a),math.cos(a),0));p=Vector((u.y,-u.x,0));Z=Vector((0,0,.385));C=u*wd*1.0
+                for sgn,cc in((1,c),(-1,'#8a6a3a')):mesh([Z,Z+u*Ls,Z+C+p*wd*sgn],[(0,1,2)],mat(cc,.5),False)
+        a=math.radians(38);u=Vector((math.sin(a),math.cos(a),0));p=Vector((u.y,-u.x,0));z=Vector((0,0,.52))
+        for sg,c1_,c2_ in((1,'#ff7a12','#e0420c'),(-1,'#27424f','#142832')):
+            mesh([z+Vector((0,0,.13)),z+u*1.32*sg,z+p*.2],[(0,1,2)],mat(c1_,.25,coat=1),False);mesh([z+Vector((0,0,.13)),z+u*1.32*sg,z-p*.2],[(0,1,2)],mat(c2_,.25,coat=1),False)
+        cyl(.12,.16,br,(0,0,.62),64,.04)
+        area((-4,4,5),2.6,560,'#fff3df');area((4,2,3),2,200,'#ffd9a0');area((0,-6,4),3,160,'#ffe8c8');cam((0,-1.9,11.4),(0,0,.15),90)
+    elif N==36: # Тумблер
+        world('#c4d4e2',.4);pm=mat('#d9dee2',.5,.0);plane(pm,0,20)
+        def caps(w,h,n=40):return rr(w,h,h/2-.001,n)
+        poly(caps(3.5,1.86),.12,mat('#c3cad0',.24,1),.05,z=.1);poly(caps(3.16,1.52),.1,mat('#1a0d04',.3),.01,z=.2)
+        g=grad('#ff5a0a',['#ff8a1a','#ffc04a'],0,.3,1,lo=-1.6,hi=.6);nb=next(q for q in g.node_tree.nodes if q.type=='BSDF_PRINCIPLED');rp=next(q for q in g.node_tree.nodes if q.type=='VALTORGB');g.node_tree.links.new(rp.outputs[0],nb.inputs['Emission Color']);nb.inputs['Emission Strength'].default_value=.3;poly(caps(3.0,1.36),.1,g,.03,z=.23)
+        k=mat('#f4f6f8',.2,1);cyl(.72,.5,k,(.8,0,.55),200,.09);cyl(.55,.03,mat('#e4e9ed',.32,1),(.8,0,.815),200,.012)
+        for r_ in(.12,.2,.28,.36,.44):tor(r_,.006,mat('#aab3ba',.3,1),(.8,0,.832))
+        area((-4,5,6),2.6,480,'#ffffff');area((4,4,3),2,200,'#cfe6ff');area((0,-5,3.5),3,110,'#ffd0a0');cam((0,-2.4,11.3),(0,0,.2),104)
+    elif N==37: # Кристалл
+        wall([(0,.3,2.5,'#5b3f8f',.9),(1.8,-2,2,'#a04a3a',.6)],'#120e26',-2.2,14,.45);world('#dcecf6',.5);from mathutils import Matrix
+        def cr(base,d,L,r_,c):
+            d=Vector(d).normalized();q=d.to_track_quat('Z','Y').to_matrix();V=[];n=6
+            for zz,k in((0,.62),(L*.12,1),(L*.72,1.04)):V+=[(k*r_*math.cos(math.pi*2*i/n+.3),k*r_*math.sin(math.pi*2*i/n+.3),zz)for i in range(n)]
+            V.append((.08*r_,.05*r_,L));F=[tuple(range(n-1,-1,-1))]
+            for a in(0,1):F+=[(a*n+i,a*n+(i+1)%n,(a+1)*n+(i+1)%n,(a+1)*n+i)for i in range(n)]
+            F+=[(2*n+i,2*n+(i+1)%n,3*n)for i in range(n)];o=mesh([tuple(q@Vector(v)+Vector(base))for v in V],F,mat(c,.02,0,.88,1.55,coat=1),False);w_=o.modifiers.new('b','BEVEL');w_.width=.015;w_.segments=2
+        cr((0,-1.55,0),(.04,1,.12),3.3,.56,'#ffa52e');cr((.35,-1.5,.15),(.62,1,.1),2.25,.38,'#ff7a1c');cr((-.32,-1.5,.2),(-.6,1,.15),2.45,.4,'#ffc85a');cr((.5,-1.45,.4),(1.35,1,.2),1.35,.26,'#ffb84a');cr((-.45,-1.45,.4),(-1.45,1,.3),1.5,.28,'#ff8a2a')
+        area((-3,4,5),2.5,600,'#ffffff');area((4,3,3),1.6,380,'#ffd0a0');area((0,1.2,-1.8),2.4,260,'#ffb050',(0,0,3));area((0,-5,4),2,160,'#8fd8ff');cam((0,0,12.5),(0,0,0),92)
+    elif N==38: # Фольга: надувные буквы
+        from PIL import Image as I,ImageDraw as D_,ImageFont as Fo
+        import scipy.sparse as sp,scipy.sparse.linalg as sl
+        from scipy.ndimage import gaussian_filter
+        def puff(ch,cx,cy,sc,m,rot):
+            n=360;im=I.new('L',(n*4,n*4));ft=Fo.truetype('/usr/share/fonts/truetype/google-fonts/Poppins-Bold.ttf',1300);bb=ft.getbbox(ch);ImageW=bb[2]-bb[0];D_.Draw(im).text((n*2-(bb[0]+bb[2])/2,n*2-(bb[1]+bb[3])/2),ch,font=ft,fill=255,stroke_width=36,stroke_fill=255)
+            A=np.array(im.resize((n,n),I.BOX))>127;idx=-np.ones((n,n),int);ys,xs_=np.nonzero(A);N_=len(ys);idx[ys,xs_]=range(N_);r_=[];c_=[]
+            for dy,dx in((0,1),(1,0),(0,-1),(-1,0)):
+                q=idx[ys+dy,xs_+dx];k=q>=0;r_.append(np.nonzero(k)[0]);c_.append(q[k])
+            r_=np.concatenate(r_);c_=np.concatenate(c_);M=sp.csc_matrix((-np.ones(len(r_)),(r_,c_)),(N_,N_))+sp.eye(N_)*4;u=sl.spsolve(M.tocsc(),np.ones(N_))
+            Hh=np.zeros((n,n));Hh[ys,xs_]=np.sqrt(u);Hh=gaussian_filter(Hh,1.1);s2=sc/n;Hz=Hh*s2*1.25
+            B=gaussian_filter(A.astype(float),1.2)>.06;yy,xx=np.nonzero(B);id2=-np.ones((n,n),int);id2[yy,xx]=range(len(yy));cr_,sr=math.cos(rot),math.sin(rot);X=(xx-n/2)*s2;Y=-(yy-n/2)*s2
+            v=np.stack([cx+X*cr_-Y*sr,cy+X*sr+Y*cr_,Hz[yy,xx]+.02],1).tolist();f=[]
+            for a,b_ in zip(yy,xx):
+                if a<n-1 and b_<n-1:
+                    q=(id2[a,b_],id2[a+1,b_],id2[a+1,b_+1],id2[a,b_+1])
+                    if min(q)>=0:f.append(tuple(int(z)for z in q))
+            o=mesh(v,f,m);w_=o.modifiers.new('s','SMOOTH');w_.factor=.5;w_.iterations=4;return o
+        world('#ffd9c4',.75);wall([(-1.8,1.8,2.8,'#ffd2c0',.9)],'#ff9f8a',0,14);f_=mat('#ff4f2a',.13,1)
+        puff('G',-.86,.42,3.6,f_,.14);puff('O',.82,-.42,3.5,mat('#ffb02a',.13,1),-.1).location.z=.12
+        area((-4,4,4),1.6,520,'#ffffff');area((4,3,3),1.2,360,'#fff0d0',sy=5);area((-5,-3,2.5),1.4,260,'#ff9ad0',sy=5);area((3,-5,3),1.4,220,'#8fc8ff',sy=4);cam((0,-1.6,11.8),(0,0,.2),84)
 r=S.render;r.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=10;S.cycles.caustics_refractive=False;S.cycles.caustics_reflective=False;S.cycles.device='CPU'
 r.resolution_x=r.resolution_y=RES;r.resolution_percentage=100;r.image_settings.file_format='PNG'
 S.view_settings.view_transform='Khronos PBR Neutral'
