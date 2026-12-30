@@ -1,7 +1,7 @@
 const {chromium}=require('/opt/npm-tools/node_modules/playwright');const http=require('http'),fs=require('fs');
 const mode=process.argv[2]||'all';
 (async()=>{
-const old=require('child_process').execSync('git -C /home/claude/planner show HEAD:index.html',{maxBuffer:1e8}).toString();
+const old=require('child_process').execSync('git -C /home/claude/planner show dc24263:index.html',{maxBuffer:1e8}).toString();
 let cur=old;
 const srv=http.createServer((q,r)=>{if(q.url.startsWith('/index')||q.url==='/'){r.setHeader('content-type','text/html');r.end(cur);}else{r.statusCode=404;r.end();}}).listen(8123);
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:797},deviceScaleFactor:2,timezoneId:'Europe/Berlin',hasTouch:true,isMobile:true,acceptDownloads:true,serviceWorkers:'block'});
@@ -23,7 +23,7 @@ await p.evaluate(()=>{ // старое сохранение
  {id:10,title:'Идея',p:'green',s:'todo',cat:'ideas'}];
  A.waits=[{id:71,who:'Ведомство',what:'Решение по заявлению',stage:'Документы приняты',since:D(-9),done:false,log:[]},{id:72,who:'Мастер',what:'Смета',since:D(-20),done:true,doneAt:D(-1),log:[]}];
  A.tasks[4].ch.push({id:3,x:'Агент: Договор',d:D(-1),p:0,w:73});A.waits.push({id:73,who:'Агент',what:'Договор',since:D(-1),stage:'',done:false,log:[]});
- A.payments=[{id:1,t:'Аренда',a:780,date:D(1),d:D(1),rep:'month',paid:{}}];A.memos=[{id:5,text:'Заметка одна',ts:Date.now()}];
+ A.payments=[{id:1,title:'Аренда',amount:780,date:D(1),rep:'month',paid:{}}];A.workouts.push({id:'n1',date:D(0),type:'back',exs:[{n:'Подтягивания',ladder:7,w:0},{n:'Скамья Скотта',s:3,sets:[{r:12,w:25},{r:12,w:30},{r:12,w:32.5}],mixedW:true},{n:'Молотки с гантелями',s:3,r:12,w:12.5},{n:'Велотренажер',s:1,r:22,w:7}]},{id:'n2',date:D(-2),type:'chest',exs:[{n:'Брусья',s:3,r:12,w:0}]},{id:'n3',date:D(-9),type:'legs',exs:[{n:'Жим ногами',s:3,r:[12,10,8],w:50,mixed:true}]});A.memos=[{id:5,text:'Заметка одна',ts:Date.now()}];
  A.reminders={2:Date.now()+36e5};A.notion={key:'secret_x',dbId:'y'};A.theme='midnight';A.ui={glass:30,blur:28};saveState();
  localStorage.setItem('pln6_wx',JSON.stringify({temp:3,icon:'☁️',city:'Берлин, Берлин'}));localStorage.setItem('pln6_bk',Date.now()-864e5);});
 const snap=()=>p.evaluate(()=>{const d=JSON.parse(localStorage.pln6);const o={};['tasks','workouts','reminders','cats','autoTasks','autoService','workoutTypes','memos','payments','waits','exMuscle','exBase'].forEach(k=>o[k]=JSON.stringify(d[k]));return{o,th:d.theme,ui:d.ui,n:'notion' in d}});
@@ -31,7 +31,7 @@ await p.reload();const s0=await snap();
 cur=fs.readFileSync('/home/claude/planner/index.html','utf8');await p.goto(U);await p.waitForTimeout(500);const s1=await snap();
 const ok=(n,c,x)=>console.log(c?'ok  ':'FAIL',n,c?'':JSON.stringify(x));
 ok('данные после обновления те же',JSON.stringify(s0.o)===JSON.stringify(s1.o),Object.keys(s0.o).filter(k=>s0.o[k]!==s1.o[k]));
-ok('старая тема → Сумерки',s1.th==='w1'&&s1.ui.glass===50,s1);ok('ключ Notion удалён',!s1.n);
+ok('старая тема → Сумерки',s1.th==='w1'&&s1.ui.glass===38,s1);ok('ключ Notion удалён',!s1.n);
 const S=n=>p.screenshot({path:`/tmp/w/s_${n}.png`});
 const full=async n=>{const h=await p.evaluate(()=>$('app').scrollHeight);await p.setViewportSize({width:390,height:Math.min(2400,Math.max(797,h))});await p.waitForTimeout(350);await S(n);await p.setViewportSize({width:390,height:797});};
 await full('01задачи');
@@ -52,7 +52,24 @@ await p.evaluate(()=>{goSub('theme')});await p.click('.st .sr');ok('выключ
 // формы
 await p.evaluate(()=>{setNav('tasks');openNew()});await p.waitForTimeout(500);await S('5форма');await p.evaluate(()=>closeSheet());
 await p.evaluate(()=>openChain(5));await p.waitForTimeout(500);await S('5доска');await p.evaluate(()=>closeChain());
-await p.evaluate(()=>{setNav('workouts');openNewWorkout()});await p.waitForTimeout(500);await S('5спорт');await p.evaluate(()=>closeSheet());await p.waitForTimeout(400);
+
+await p.evaluate(()=>{setNav('workouts')});ok('нет «Типов» в Спорте',!(await p.textContent('#app')).includes('Типы'));
+await p.evaluate(()=>openNewWorkout());await p.waitForTimeout(500);await S('5спорт');
+const n0=await p.evaluate(()=>A.workouts.length);await p.click('#sht .sr:nth-child(2)');await p.waitForTimeout(400);
+const big=async n=>{await p.setViewportSize({width:390,height:1900});await p.waitForTimeout(400);await S(n);await p.setViewportSize({width:390,height:797});};
+await p.click('.exb-fill');await p.click('.exb:nth-child(2) .exb-add');await big('5форма2');
+await p.click('.exb:nth-child(1) .exb-fold');await p.click('.exb:nth-child(3) [aria-label=Выше]');await p.click('.exb-addEx');await p.click('.exb:last-child .exn');await p.waitForTimeout(300);await p.fill('#exWhQ','велосипед');await p.waitForTimeout(600);await S('5барабан');ok('название в барабане не закрыто',await p.evaluate(()=>{const e=document.querySelector('.exwh-i.on'),r=e.getBoundingClientRect(),l=[...document.elementsFromPoint(r.left+r.width/2,r.top+20)],z=q=>l.findIndex(x=>x.matches(q));return e.textContent==='Велотренажер'&&(z('.exwh-band')<0||z('.exwh-i')<z('.exwh-band'))&&+getComputedStyle(document.querySelector('.exwh-l')).zIndex===1;}));await p.click('#exWh .btn-s');
+await p.fill('.exb:last-child .sr','25');await p.fill('.exb:last-child .sw','6');await p.click('#sht .btn-s');await p.waitForTimeout(500);
+const nw=await p.evaluate(()=>A.workouts[A.workouts.length-1]);ok('тренировка сохранена',(await p.evaluate(()=>A.workouts.length))===n0+1&&nw.exs.some(e=>e.n==='Велотренажер'&&e.w===6)&&nw.exs[0].ladder===7,nw.exs);
+await p.evaluate(()=>openEditWorkout('n1'));await p.waitForTimeout(400);await p.click('#sht .btn-s');await p.waitForTimeout(400);
+ok('правка без изменений ничего не меняет',JSON.stringify(await p.evaluate(()=>A.workouts.find(w=>w.id==='n1').exs))===JSON.stringify([{n:'Подтягивания',ladder:7,w:0},{n:'Скамья Скотта',s:3,sets:[{r:12,w:25},{r:12,w:30},{r:12,w:32.5}],mixedW:true},{n:'Молотки с гантелями',s:3,r:12,w:12.5},{n:'Велотренажер',s:1,r:22,w:7}]),0);
+await p.evaluate(()=>openEditWorkout('n1'));await p.waitForTimeout(400);await p.mouse.click(195,8);await p.waitForTimeout(500);ok('свёрнутая тренировка',await p.isVisible('#wkPill'));await S('5свёрнута');await p.click('#wkPill');await p.waitForTimeout(400);await p.click('.sht-x');await p.waitForTimeout(500);
+await p.evaluate(()=>openManageWorkoutTypes());await p.waitForTimeout(400);await big('5типы');await p.evaluate(()=>closeSheet());await p.waitForTimeout(400);
+for(const [g,bl,n] of [[0,20,'0'],[100,0,'100 без размытия'],[100,40,'100 размыто']]){await p.evaluate(([g,b])=>{A.ui.glass=g;A.ui.blur=b;applyGlass();setNav('tasks');$('app').scrollTop=150},[g,bl]);await p.waitForTimeout(300);await S('7задачи '+n);await p.evaluate(()=>openNew());await p.waitForTimeout(500);await S('7форма '+n);await p.evaluate(()=>closeSheet());await p.waitForTimeout(400);await p.evaluate(()=>{setNav('settings');goSub('theme')});await p.waitForTimeout(300);await full('7тема '+n);}
+await p.evaluate(()=>{A.ui={...UI0,last:'w1'};applyGlass();saveState();setNav('workouts')});
+for(const k of ['m','a']){await p.evaluate(k=>setWkPer(k),k);await S('5период '+k);}await p.evaluate(()=>setWkPer('w'));
+await p.evaluate(()=>{A.workouts=A.workouts.filter(w=>w.id!=='n1'||1)});
+
 // копия
 await p.evaluate(()=>{setNav('settings');goSub('backup')});
 const [dl]=await Promise.all([p.waitForEvent('download'),p.click('.sb.a')]);await dl.saveAs('/tmp/w/bk.json');const j=JSON.parse(fs.readFileSync('/tmp/w/bk.json'));
