@@ -7,7 +7,7 @@ const srv=http.createServer((q,r)=>{if(q.url.startsWith('/index')||q.url==='/'){
 const b=await chromium.launch();const ctx=await b.newContext({viewport:{width:390,height:797},deviceScaleFactor:2,timezoneId:'Europe/Berlin',hasTouch:true,isMobile:true,acceptDownloads:true,serviceWorkers:'block'});
 const font=fs.readdirSync('/tmp/fnt/node_modules/@fontsource-variable/inter/files').filter(f=>/(cyrillic|latin)-wght-normal/.test(f)&&!/ext/.test(f)).map(f=>`@font-face{font-family:Inter;font-weight:100 900;src:url(data:font/woff2;base64,${fs.readFileSync('/tmp/fnt/node_modules/@fontsource-variable/inter/files/'+f).toString('base64')});unicode-range:${/cyr/.test(f)?'U+0400-04FF':'U+0000-03FF,U+2000-22FF'}}`).join('');
 await ctx.route(/^https/,r=>r.request().url().includes('fonts.googleapis')?r.fulfill({contentType:'text/css',body:font}):r.abort());
-const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
+const p=await ctx.newPage();await p.clock.install({time:new Date('2026-12-30T12:00:00+01:00')});const errs=[];p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());
 const U='http://localhost:8123/';
 await p.goto(U);
 await p.evaluate(()=>{ // старое сохранение

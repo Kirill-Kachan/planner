@@ -1,6 +1,6 @@
 // Service worker приложения Planner Go: офлайн и слабый интернет
 const CACHE = 'pln-v5';
-const CORE = ['./', './index.html'];
+const CORE = ['./', './index.html', './icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
