@@ -528,58 +528,8 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 .hd-wx{font-size:15px;font-weight:600;color:var(--t2);margin-top:4px;cursor:pointer}
 .hd-wx i{font-style:normal;opacity:.6;margin:0 2px}
 .hd-ic{font-size:17px}
-.chv{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .25s}
-.chv.on{opacity:1;pointer-events:all}
-.chv-top{display:flex;align-items:center;gap:10px;padding:14px 14px 10px}
-.chv-b{width:36px;height:36px;border-radius:50%;background:var(--bg3);color:var(--tx);font-size:22px;line-height:1}
-.chv-t{flex:1;font-size:16px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.chv-vp{flex:1;position:relative;overflow:hidden;touch-action:none;background-image:radial-gradient(var(--bd2) 1px,transparent 1px);background-size:22px 22px}
-.chv-w{position:absolute;left:0;top:0;transform-origin:0 0}
-.chv-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
-.chn{position:absolute;width:170px;height:96px;box-sizing:border-box;padding:8px 10px;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:12px;overflow:hidden}
-.chn.root{border-left:5px solid var(--acc)}
-.chn.sel{border-color:var(--rg1);box-shadow:0 0 0 2px color-mix(in srgb,var(--rg1) 35%,transparent)}
-.chn-d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11px;font-weight:800;color:var(--rg1);text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
-.chn-x{font-size:13px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
-.chv-zm{display:flex;gap:6px}
-.chv-zm button{width:34px;height:34px;border-radius:10px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);font-size:20px;font-weight:700}
-.chv-bar{display:flex;gap:10px;padding:12px 14px 18px}
-.chv-add{flex:1.4;height:48px;border-radius:14px;background:var(--acc);color:var(--on);font-size:15px;font-weight:800}
-.chv-sec{flex:1;height:48px;border-radius:14px;background:var(--bg2);border:1px solid var(--bd2);color:var(--tx);font-size:14px;font-weight:700}
-.chv-del{color:var(--red)}
 .lp-float{position:relative;z-index:60;opacity:.92;box-shadow:0 14px 34px rgba(0,0,0,.45);pointer-events:none}
 .tc.lp-tgt{outline:2px solid var(--rg1);outline-offset:2px;background:color-mix(in srgb,var(--rg1) 12%,var(--bg2))}
-.chn.tgt{border-color:var(--rg1);box-shadow:0 0 0 3px color-mix(in srgb,var(--rg1) 40%,transparent)}
-.chn.carry{opacity:.35}
-.chn-ghost{background:var(--bg2);border:1.5px solid var(--rg1);border-radius:12px;padding:8px 10px;box-sizing:border-box;overflow:hidden;box-shadow:0 14px 34px rgba(0,0,0,.5)}
-.chv-b,.chv-zm button,.chv-add,.chv-sec{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);color:var(--tx)}
-[data-theme="light"] .chv-b,[data-theme="light"] .chv-zm button,[data-theme="light"] .chv-add,[data-theme="light"] .chv-sec{background:rgba(255,255,255,.55);border-color:rgba(0,0,0,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.8)}
-.chv-b,.chv-zm button{width:40px;height:40px;border-radius:13px;font-size:20px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0}
-.chv-zm{gap:8px}
-.chv-bar{gap:10px}
-.chv-add,.chv-sec{flex:1 1 0;min-width:0;height:50px;border-radius:15px;font-size:14px;font-weight:700}
-.chv-add{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--act)}
-.chv-del{color:var(--red)}
-.chv-top{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:10px}
-.chv-t{text-align:center;font-size:19px;font-weight:800;letter-spacing:-.02em}
-.chv-zm{position:absolute;right:14px;bottom:100px;z-index:5;display:flex;flex-direction:column;gap:8px}
-.chn{display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:8px 12px}
-.chn-d{font-size:10.5px;letter-spacing:.07em;margin-bottom:5px}
-.chn-x{font-size:14px;font-weight:600;line-height:1.28;letter-spacing:-.01em;-webkit-line-clamp:3}
-.chn.root{border-left-width:1.5px;border-top:4px solid var(--acc);background:var(--bg3)}
-.chn.root .chn-x{font-size:16px;font-weight:800;letter-spacing:-.02em}
-.chn.fin{border-color:#4aa57a;background:color-mix(in srgb,#4aa57a 12%,var(--bg2))}
-.chn.fin .chn-x{opacity:.7}
-.chn-ck{position:absolute;top:5px;right:7px;font-style:normal;font-size:12px;font-weight:900;color:#4aa57a}
-.chv-sec.chv-ok{color:#4aa57a}
-.chv-add,.chv-sec{font-size:13.5px}
-.chv-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;font-size:17px;line-height:1.2}
-.chn.root .chn-x{font-size:14.5px;line-height:1.2}
-.chv,.chv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.chn-d{font-size:10px;font-weight:600;letter-spacing:.02em;text-transform:none;color:var(--t2);opacity:.85;margin-bottom:4px;font-variant-numeric:tabular-nums}
-.chv-sec.chv-on{background:color-mix(in srgb,var(--acc) 26%,transparent);border-color:color-mix(in srgb,var(--acc) 55%,transparent);color:var(--act)}
-.chn.src{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 30%,transparent)}
-.chv-bar{gap:7px}.chv-add,.chv-sec{font-size:12.5px;padding:0}
 .exwh-bd{position:fixed;inset:0;z-index:265;background:rgba(0,0,0,.45)}
 .exwh{position:fixed;left:0;right:0;bottom:0;z-index:270;padding:14px 16px 28px;background:color-mix(in srgb,var(--bg2) 88%,transparent);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);border-top:1px solid var(--bd2);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.5)}
 .exwh-h{display:flex;gap:10px;align-items:center}
@@ -818,6 +768,36 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .xb{padding:0 14px 10px}.xb>*{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:36px;padding:5px 0;line-height:19px;font-size:14.5px;color:var(--t2);font-variant-numeric:tabular-nums}.xb>*>:last-child{text-align:right;color:var(--tx)}.xb>*>:first-child{white-space:nowrap}
 .xb label{min-height:46px}.xb select{height:38px;border-radius:19px;border:0;background:var(--bg3);color:var(--tx);padding:0 14px;font-size:16px;font-family:inherit}
 .ab-ic{display:block;margin:10px auto 20px;border-radius:22px;box-shadow:0 8px 20px rgba(0,0,0,.35)}
+/* Доска цепочек */
+.chv{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .22s ease-out}
+.chv.on{opacity:1;pointer-events:all}body[data-wall^="w"] .chv{background:var(--w)}
+.chv,.chv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.chv-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;padding:42px 14px 10px}
+.chv-b{width:44px;height:44px;border-radius:22px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--bg3);color:var(--tx)}
+.chv-t{text-align:center;font-size:18px;line-height:22px;font-weight:700;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.chv-vp{flex:1;position:relative;overflow:hidden;touch-action:none}
+.chv-w{position:absolute;left:0;top:0;transform-origin:0 0}
+.chv-svg{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.chn{position:absolute;width:170px;height:96px;box-sizing:border-box;padding:8px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;text-align:center;background:var(--bg2);border:1.5px solid var(--bd2);border-radius:20px;overflow:hidden;color:var(--tx)}
+.chn-x{max-width:100%;font-size:14px;line-height:18px;font-weight:600;letter-spacing:-.01em;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.chn-d{display:flex;align-items:center;gap:5px;font-size:12.5px;line-height:15px;color:var(--t2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.chn-d svg{color:var(--grn)}.chn.fin{border-color:var(--grn)}
+.chn.root{background:color-mix(in srgb,var(--acc) 20%,var(--bg2));border-color:var(--acc)}.chn.root .chn-x{font-weight:700;font-size:15px}
+.chn.sel{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
+.chn.src,.chn.tgt{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
+.chn.carry{opacity:.35}.chn-ghost{--bg2:#171d22;box-shadow:0 14px 34px rgba(0,0,0,.45)}body[data-theme="light"] .chn-ghost{--bg2:#fff}
+.chv-bar{display:flex;gap:6px;margin:8px 12px calc(16px + env(safe-area-inset-bottom));padding:6px;border-radius:33px;background:var(--bg2);border:1px solid var(--bd)}
+.chv-bar button{flex:1 1 0;min-width:0;height:58px;border-radius:27px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:16px;font-weight:600;color:var(--tx);transition:transform .14s ease-out,background-color .18s ease-out}
+.chv-bar button:active,.chv-b:active{transform:scale(.96)}
+.chv-bar .a{background:var(--acc);color:var(--on)}.chv-bar .on{background:var(--bg4);color:var(--act)}.chv-bar .g svg{color:var(--grn)}.chv-bar .d{color:var(--red)}
+.chv-bar .a:only-child{flex-direction:row;gap:9px;font-size:16.5px}
+.chi b{display:block;font-size:18px;line-height:24px;font-weight:700;white-space:pre-wrap;overflow-wrap:anywhere}.chi p{margin:8px 0 0;font-size:16px;line-height:23px;color:var(--t2);white-space:pre-wrap;overflow-wrap:anywhere}.chi time{display:block;margin-top:10px;font-size:14px;color:var(--t2)}
+
+/* Формы задачи и ожидания */
+.sht .act-b{min-height:42px;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:600;border-radius:21px;min-width:0}.sht .act-seg{border-radius:25px;padding:4px}
+.dl-s{gap:0!important;margin-bottom:8px}.dl-s .act-b{flex:1 1 auto;padding:0 6px}
+.bi{display:flex;align-items:center;justify-content:center;gap:9px}.bi.ok svg{color:var(--grn)}
+.hs-l{border:1px solid var(--bd2);border-radius:15px;padding:0 13px}.hs-l>div{display:flex;align-items:flex-start;gap:10px;padding:11px 0;font-size:15.5px;line-height:21px}.hs-l>div+div{border-top:1px solid var(--bd)}.hs-l span{flex:1;min-width:0;overflow-wrap:anywhere}.hs-l svg{color:var(--t2);flex-shrink:0;margin-top:1px}.hs-l time{color:var(--t2);font-size:14px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1074,7 +1054,7 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='31.12.2026 · 1';
+const UI0={glass:38,blur:20,v:2},VER='31.12.2026 · 2';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 function themeNow(){return A.theme==='auto'?(_mq&&_mq.matches?'day':'night'):A.theme;}
 function applyTheme(t){
@@ -1577,18 +1557,17 @@ function savePay(id){
 }
 // ══════════ ЖДУ ОТВЕТА ══════════
 function waitDays(w){return Math.max(0,Math.round((new Date(today()+'T00:00:00')-new Date((w.since||today())+'T00:00:00'))/86400000));}
-function openWait(id){
-  const w=id?(A.waits||[]).find(x=>String(x.id)===String(id)):null;
-  const log=w&&w.log&&w.log.length?`<div class="ss"><div class="sl">История этапов</div>${w.log.slice().reverse().map(l=>`<div style="font-size:12px;color:var(--t2);padding:4px 0;border-top:1px solid var(--bd)"><span style="color:var(--t3)">${fmtD(l.d)}</span> · ${escH(l.s)}</div>`).join('')}</div>`:'';
+function openWait(id,pre){
+  const w=id?(A.waits||[]).find(x=>String(x.id)===String(id)):null,v=w||pre||{};
+  const log=w&&w.log&&w.log.length?`<div class="ss"><div class="sl">История</div><div class="hs-l">${w.log.slice().reverse().map(l=>`<div>${ic('hist',18)}<span>${escH(l.s)}</span><time>${fmtD(l.d).toLowerCase()}</time></div>`).join('')}</div></div>`:'';
   openSheet(`<div class="sht-hdr">${w?'<span class="sht-ttl">Жду ответа</span>':kindSeg('wait')}<button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss"><div class="sl">От кого / откуда</div><input class="si" id="wtWho" placeholder="Компания, человек, ведомство" value="${w?escH(w.who||''):''}"></div>
-    <div class="ss"><div class="sl">Что жду</div><input class="si" id="wtWhat" placeholder="Письмо, ответ, решение, деньги…" value="${w?escH(w.what||''):''}"></div>
-    <div class="ss"><div class="sl">Этап процесса</div><input class="si" id="wtStage" placeholder="Например: документы отправлены" value="${w?escH(w.stage||''):''}"></div>
-    <div class="ss"><div class="sl">Жду с</div><input class="si" id="wtSince" type="date" value="${w?w.since||today():today()}"></div>
+    <div class="ss"><div class="sl">От кого</div><input class="si" id="wtWho" placeholder="Компания, человек, ведомство" value="${escH(v.who||'')}"></div>
+    <div class="ss"><div class="sl">Что жду</div><input class="si" id="wtWhat" placeholder="Письмо, решение, деньги" value="${escH(v.what||'')}"></div>
+    <div class="ss"><div class="sl">Этап</div><input class="si" id="wtStage" placeholder="Документы отправлены" value="${escH(v.stage||'')}"></div>
+    <div class="ss"><div class="sl">Жду с</div><input class="si" id="wtSince" type="date" value="${v.since||today()}"></div>
     ${log}
     <button class="btn-s" onclick="saveWait('${w?w.id:''}')">${w?'Сохранить':'Добавить'}</button>
-    ${w&&!w.done?`<button class="btn-sec" onclick="doneWait('${w.id}')">✓ Ответ получен</button>`:''}
-    ${w&&w.done?`<button class="btn-sec" onclick="reopenWait('${w.id}')">↺ Снова жду</button>`:''}
+    ${w?(w.done?`<button class="btn-sec bi" onclick="reopenWait('${w.id}')">${ic('undo',21)}Снова жду</button>`:`<button class="btn-sec bi ok" onclick="doneWait('${w.id}')">${ic('ok',22)}Ответ получен</button>`):''}
     ${w?`<button class="wk-del-link" onclick="lpDelete('wait','${w.id}');closeSheet()">${ic("trash",20)}Удалить</button>`:''}`);
 }
 function saveWait(id){
@@ -1784,7 +1763,9 @@ const IC={
   leg:[256,`<path fill="currentColor" d="m228.65 129.11l-60.73-20.24a24 24 0 0 1-14.32-13L130.39 41.6v-.1a16 16 0 0 0-20.14-8.5L34.53 60.49A16.05 16.05 0 0 0 24 75.53V192a16 16 0 0 0 16 16h200a16 16 0 0 0 16-16v-24.94a40 40 0 0 0-27.35-37.95M115.72 48l7.11 16.63l-21.56 7.85A8 8 0 0 0 104 88a7.9 7.9 0 0 0 2.73-.49l22.4-8.14l4.74 11.07l-16.6 6A8 8 0 0 0 120 112a7.9 7.9 0 0 0 2.73-.49l17.6-6.4a40.2 40.2 0 0 0 7.68 10l-14.74 5.36A8 8 0 0 0 136 136a8.1 8.1 0 0 0 2.73-.48l28-10.18l56.87 18.95A24 24 0 0 1 238.93 160H40V75.53ZM40 192v-16h200v16Z"/>`],
   bulb:[256,`<path fill="currentColor" d="M176 232a8 8 0 0 1-8 8H88a8 8 0 0 1 0-16h80a8 8 0 0 1 8 8m40-128a87.55 87.55 0 0 1-33.64 69.21A16.24 16.24 0 0 0 176 186v6a16 16 0 0 1-16 16H96a16 16 0 0 1-16-16v-6a16 16 0 0 0-6.23-12.66A87.59 87.59 0 0 1 40 104.49C39.74 56.83 78.26 17.14 125.88 16A88 88 0 0 1 216 104m-16 0a72 72 0 0 0-73.74-72c-39 .92-70.47 33.39-70.26 72.39a71.65 71.65 0 0 0 27.64 56.3A32 32 0 0 1 96 186v6h64v-6a32.15 32.15 0 0 1 12.47-25.35A71.65 71.65 0 0 0 200 104m-16.11-9.34a57.6 57.6 0 0 0-46.56-46.55a8 8 0 0 0-2.66 15.78c16.57 2.79 30.63 16.85 33.44 33.45A8 8 0 0 0 176 104a9 9 0 0 0 1.35-.11a8 8 0 0 0 6.54-9.23"/>`],
   wrench:[256,`<path fill="currentColor" d="M226.76 69a8 8 0 0 0-12.84-2.88l-40.3 37.19l-17.23-3.7l-3.7-17.23l37.19-40.3A8 8 0 0 0 187 29.24A72 72 0 0 0 88 96a72.3 72.3 0 0 0 6 28.94L33.79 177c-.15.12-.29.26-.43.39a32 32 0 0 0 45.26 45.26c.13-.13.27-.28.39-.42L131.06 162A72 72 0 0 0 232 96a71.6 71.6 0 0 0-5.24-27M160 152a56.14 56.14 0 0 1-27.07-7a8 8 0 0 0-9.92 1.77l-55.9 64.74a16 16 0 0 1-22.62-22.62L109.18 133a8 8 0 0 0 1.77-9.93a56 56 0 0 1 58.36-82.31l-31.2 33.81a8 8 0 0 0-1.94 7.1l5.66 26.33a8 8 0 0 0 6.14 6.14l26.35 5.66a8 8 0 0 0 7.1-1.94l33.81-31.2A56.06 56.06 0 0 1 160 152"/>`],
-  swap:[256,`<path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/>`]
+  swap:[256,`<path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/>`],
+  link:[256,`<path fill="currentColor" d="M165.66 90.34a8 8 0 0 1 0 11.32l-64 64a8 8 0 0 1-11.32-11.32l64-64a8 8 0 0 1 11.32 0M215.6 40.4a56 56 0 0 0-79.2 0l-30.06 30.05a8 8 0 0 0 11.32 11.32l30.06-30a40 40 0 0 1 56.57 56.56l-30.07 30.06a8 8 0 0 0 11.31 11.32l30.07-30.11a56 56 0 0 0 0-79.2m-77.26 133.82l-30.06 30.06a40 40 0 1 1-56.56-56.57l30.05-30.05a8 8 0 0 0-11.32-11.32L40.4 136.4a56 56 0 0 0 79.2 79.2l30.06-30.07a8 8 0 0 0-11.32-11.31"/>`],
+  undo:[256,`<path fill="currentColor" d="M224 128a96 96 0 0 1-94.71 96H128a95.38 95.38 0 0 1-65.9-26.2a8 8 0 0 1 11-11.63a80 80 0 1 0-1.67-114.78a3 3 0 0 1-.26.25L44.59 96H72a8 8 0 0 1 0 16H24a8 8 0 0 1-8-8V56a8 8 0 0 1 16 0v29.8L60.25 60A96 96 0 0 1 224 128"/>`]
 };
 function ic(id,z){const i=IC[id];return `<svg width="${z}" height="${z}" viewBox="0 0 ${i[0]} ${i[0]}" fill="none" aria-hidden="true" style="flex-shrink:0">${i[1]}</svg>`;}
 
@@ -2317,10 +2298,18 @@ function addOldWorkouts(){
   saveState();render();toast('Добавлено: '+add.length);
 }
 function kindSeg(k){
-  return `<div class="act-seg" style="flex:1;margin-right:10px"><span class="act-b${k==='task'?' on':''}" onclick="openNew()">Задача</span><span class="act-b${k==='wait'?' on':''}" onclick="openWait()">Жду ответа</span></div>`;
+  return `<div class="act-seg" style="flex:1;margin-right:12px">${[['task','tasks','Задача'],['wait','wait','Жду ответа']].map(([v,i,l])=>`<button class="act-b${v===k?' on':''}" aria-pressed="${v===k}" onclick="${v===k?'':`kindGo('${v}')`}">${ic(i,18)}${l}</button>`).join('')}</div>`;
 }
+// Переключение «Задача ⇄ Жду ответа» не теряет введённое
+let _kd={};
+function kindGo(k){
+  const v=i=>$(i)?.value||'';
+  if(k==='wait'){_kd.e={...A.edit,title:v('fT'),note:v('fN'),dl:v('fDl')};_kd.rem=v('fRem');openWait(null,{..._kd.w,what:v('fT')});}
+  else{_kd.w={who:v('wtWho'),stage:v('wtStage'),since:v('wtSince')};A.edit={...(_kd.e||newTask()),title:v('wtWhat')};showTaskSheet(false,_kd.rem);}
+}
+function newTask(){return{cat:A.filterCat!=='all'?A.filterCat:'tasks',p:'yellow',s:'todo',dl:A.selDate!==today()?A.selDate:'',note:''};}
 function openNew(){
-  A.edit={cat:A.filterCat!=='all'?A.filterCat:'tasks',p:'yellow',s:'todo',dl:A.selDate!==today()?A.selDate:'',note:''};
+  _kd={};A.edit=newTask();
   showTaskSheet(false);
 }
 
@@ -2336,7 +2325,7 @@ function openChain(id){
   _cv={id,sel:0,x:0,y:0,k:1};
   let v=$('chv');if(!v){v=document.createElement('div');v.id='chv';document.body.appendChild(v);}
   v.className='chv on';
-  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()">‹</button><div class="chv-t" id="chvT"></div><div class="chv-sp"></div></div>
+  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()" aria-label="Назад">${ic('left',20)}</button><div class="chv-t" id="chvT"></div><button class="chv-b" onclick="chEditTask()" aria-label="Изменить задачу">${ic('edit',20)}</button></div>
     <div class="chv-vp" id="chvVp"><div class="chv-w" id="chvW"></div></div>
     <div class="chv-bar" id="chvBar"></div>`;
   chRender();chFit();chBind();
@@ -2377,7 +2366,7 @@ function chEdge(a,b){
   else if(b.y+H<=a.y+8){x1=a.x+W/2;y1=a.y;x2=b.x+W/2;y2=b.y+H+2;const m=(y1+y2)/2;d=`M${x1} ${y1} C${x1} ${m} ${x2} ${m} ${x2} ${y2}`;}
   else if(b.x>=a.x){x1=a.x+W;y1=a.y+H/2;x2=b.x-2;y2=b.y+H/2;const m=(x1+x2)/2;d=`M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
   else{x1=a.x;y1=a.y+H/2;x2=b.x+W+2;y2=b.y+H/2;const m=(x1+x2)/2;d=`M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`;}
-  return `<path d="${d}" fill="none" stroke="var(--t3)" stroke-width="1.6" marker-end="url(#chA)"/>`;
+  return `<path d="${d}" fill="none" stroke="var(--t2)" stroke-width="2" marker-end="url(#chA)"/>`;
 }
 function chDt(d){if(!d)return'';const m=String(d).match(/^(\d{4})-(\d\d)-(\d\d)/);return m?`${m[3]}.${m[2]}.${m[1].slice(2)}`:'';}
 function chRender(){
@@ -2386,8 +2375,7 @@ function chRender(){
   if(_cv.L&&_cv.L.sh){_cv.x-=(L.sh.x-_cv.L.sh.x)*_cv.k;_cv.y-=(L.sh.y-_cv.L.sh.y)*_cv.k;}
   _cv.L=L;
   $('chvT').textContent=t.title;
-  const pr=PRIOS.find(x=>x.id===t.p)||PRIOS[1];
-  let h=`<svg class="chv-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}"><defs><marker id="chA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--t3)"/></marker></defs>`;
+  let h=`<svg class="chv-svg" width="${L.W}" height="${L.H}" viewBox="0 0 ${L.W} ${L.H}"><defs><marker id="chA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--t2)"/></marker></defs>`;
   const ids=new Set((t.ch||[]).map(s=>s.id));
   (t.ch||[]).forEach(s=>{
     const b=L.pos[s.id];if(!b)return;
@@ -2396,11 +2384,11 @@ function chRender(){
   });
   h+='</svg>';
   const rp=L.pos[0];
-  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px;border-left-color:${pr.c}"><div class="chn-d">${t.dl?chDt(t.dl):''}</div><div class="chn-x">${escH(t.title)}</div></div>`;
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px"><div class="chn-x">${escH(t.title)}</div>${t.dl?`<div class="chn-d">срок ${chDt(t.dl)}</div>`:''}</div>`;
   const selS=(t.ch||[]).find(z=>z.id===_cv.sel),lkSrc=new Set(selS?[selS.p||0,...(selS.q||[])]:[]);
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
-    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}${_cv.lk&&lkSrc.has(s.id)?' src':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px">${s.f?'<i class="chn-ck">✓</i>':''}<div class="chn-d">${chDt(s.d)}</div><div class="chn-x">${escH(s.x)}</div></div>`;
+    h+=`<div class="chn${_cv.sel===s.id?' sel':''}${s.f?' fin':''}${_cv.lk&&lkSrc.has(s.id)?' src':''}" data-n="${s.id}" style="left:${q.x}px;top:${q.y}px"><div class="chn-x">${escH(s.x)}</div><div class="chn-d">${s.f?ic('ok',14):''}${chDt(s.d)}</div></div>`;
   });
   const w=$('chvW');w.style.width=L.W+'px';w.style.height=L.H+'px';w.innerHTML=h;
   chApply();chBar();
@@ -2422,13 +2410,9 @@ function chFin(id){
   s.f=s.f?0:1;stepToWt(s);saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
 }
 function chBar(){
-  const sel=_cv.sel;
-  const st=sel?(chTask().ch||[]).find(x=>x.id===sel):null;
-  $('chvBar').innerHTML=sel
-    ?`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec${_cv.lk?' chv-on':''}" onclick="chLk()">Связь</button><button class="chv-sec${st&&st.f?' chv-ok':''}" onclick="chFin(${sel})">${st&&st.f?'Открыть':'Готово'}</button><button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`
-    :`<button class="chv-add" onclick="chStep(0,0)">Шаг</button><button class="chv-sec" onclick="chEditTask()">Изменить</button>`;
-  return;
-  $('chvBar').innerHTML=`<button class="chv-add" onclick="chStep(0,${sel})">Шаг</button><button class="chv-sec" onclick="${sel?`chStep(${sel},0)`:'chEditTask()'}">Изменить</button>${sel?`<button class="chv-sec chv-del" onclick="chDel(${sel})">Удалить</button>`:''}`;
+  const sel=_cv.sel,st=sel?(chTask().ch||[]).find(x=>x.id===sel):null;
+  const b=(i,l,go,c)=>`<button class="${c||''}" onclick="${go}">${ic(i,22)}${l}</button>`;
+  $('chvBar').innerHTML=b('plus','Шаг',`chStep(0,${st?sel:0})`,'a')+(st?b('link','Связь','chLk()',_cv.lk?'on':'')+b(st.f?'undo':'ok',st.f?'Открыть':'Готово',`chFin(${sel})`,st.f?'':'g')+b('trash','Удалить',`chDel(${sel})`,'d'):'');
 }
 function chApply(){const w=$('chvW');if(w)w.style.transform=`translate(${_cv.x}px,${_cv.y}px) scale(${_cv.k})`;}
 function chFit(){
@@ -2541,12 +2525,12 @@ function chInfo(id){
   if(id&&!s)return;
   const x=s?s.x:t.title,d=s?s.d:(t.dl||t.dd||''),n=s?s.n:t.note;
   openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Задача'}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss">${d?`<div class="sl" style="margin-bottom:6px;text-transform:none">${chDt(d)||fmtD(d)}</div>`:''}
-    <div style="font-size:17px;font-weight:700;line-height:1.35;white-space:pre-wrap;word-break:break-word;margin-bottom:12px">${escH(x)}</div>
-    ${n?`<div class="sl">Заметки</div><div style="font-size:15px;line-height:1.45;white-space:pre-wrap;word-break:break-word;margin-bottom:14px;color:var(--t2)">${escH(n)}</div>`:''}</div>
+    <div class="ss chi"><b>${escH(x)}</b>${n?`<p>${escH(n)}</p>`:''}${d?`<time>${s||!t.dl?'':'срок '}${chDt(d)||fmtD(d)}</time>`:''}</div>
     <button class="btn-s" onclick="${s?`chStep(${id},0)`:'chEditTask()'}">Изменить</button>`);
 }
-function chEditTask(){const id=_cv.id;closeChain();openEdit(id);}
+function chEditTask(){openEdit(_cv.id);}
+// После правки задачи с доски: доска остаётся открытой, если задача жива
+function chBack(){if(_cv){if(chTask())chRender();else closeChain();}}
 // add: chStep(0,parentId) — новый шаг после parentId; chStep(id,0) — правка шага
 function chStep(id,parent){
   const t=chTask();if(!t)return;
@@ -2571,6 +2555,7 @@ function chDel(id){
   const t=chTask();if(!t)return;
   const rm=new Set([id]);let grow=true;
   while(grow){grow=false;t.ch.forEach(s=>{if(!rm.has(s.id)&&rm.has(s.p)){rm.add(s.id);grow=true;}});}
+  if(!confirm(rm.size>1?'Удалить шаг и всё, что после него ('+rm.size+')?':'Удалить шаг?'))return;
   const par=(t.ch.find(s=>s.id===id)||{}).p||0;
   t.ch=t.ch.filter(s=>!rm.has(s.id));t.ch.forEach(s=>{if(s.q)s.q=s.q.filter(i=>!rm.has(i));});
   _cv.sel=par;saveState();chRender();toast(rm.size>1?'Ветка удалена':'Шаг удалён');
@@ -2582,122 +2567,43 @@ function openEdit(id){
   showTaskSheet(!!A.edit.id);
 }
 
-function showTaskSheet(isEdit){
-  const e=A.edit||{};
-  // Сохраняем текст если форма уже открыта
-  const et=$('fT')?.value, en=$('fN')?.value;
-  if(et!==undefined) e.title=et;
-  if(en!==undefined) e.note=en;
-
-  const p=e.p||'yellow', st=e.s||'todo', cat=e.cat||'tasks', dl=e.dl||'';
-  const remVal=A.reminders[e.id]?dtLocal(A.reminders[e.id]):'';
-
-  let pHtml='<div style="display:flex;gap:8px">';
-  PRIOS.forEach(pr=>{
-    pHtml+=`<div class="pbtn${p===pr.id?' on':''}" data-p="${pr.id}" onclick="eSel('p','${pr.id}')" style="background:${pr.bg}"><div class="psq" style="background:${pr.c}"></div></div>`;
-  });
-  pHtml+='</div>';
-
-  let sHtml='<div class="pr2">';
-  STATS.forEach(s=>{sHtml+=`<div class="pch${st===s.id?' on':''}" data-s="${s.id}" onclick="eSel('s','${s.id}')">${s.l}</div>`;});
-  sHtml+='</div>';
-
-  let cHtml='<div class="pr2" style="max-height:120px;overflow-y:auto">';
-  // Для идей показываем только категорию ideas, для остальных — без auto и ideas
-  const catList = cat==='ideas'
-    ? A.cats.filter(c=>c.id==='ideas')
-    : A.cats.filter(c=>c.id!=='auto'&&c.id!=='ideas');
-  catList.forEach(c=>{
-    const on=cat===c.id, pfx=c.parent?'↳ ':'';
-    cHtml+=`<div class="pch${on?' on':''}" data-cat="${c.id}" onclick="eSel('cat','${c.id}')" style="${on?'border-color:'+c.c+';color:'+c.c+';background:'+c.bg:''}"><span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${c.c};margin-right:4px;vertical-align:middle"></span>${pfx}${c.l}</div>`;
-  });
-  cHtml+='</div>';
-
-  const dlOpts=[{l:'Сегодня',v:today()},{l:'Завтра',v:tomorrow()},{l:'+3',v:addDays(3)},{l:'+7',v:addDays(7)}];
-  let qdHtml='<div class="qdl">';
-  dlOpts.forEach(o=>{qdHtml+=`<div class="qdlb${dl===o.v?' on':''}" data-dl="${o.v}" onclick="setDl('${o.v}')">${o.l}</div>`;});
-  qdHtml+=`<div class="qdlb${!dl?' on':''}" data-dl="" onclick="clearDl()">× Нет</div>`;
-  qdHtml+='</div>';
-
-  const resumeBtn=isEdit&&e.s==='done'?`<button class="btn-warn" onclick="resumeTask(${e.id})">↩ Возобновить</button>`:'';
-
+function showTaskSheet(isEdit,rem){
+  const e=A.edit||{},idea=e.cat==='ideas',dl=e.dl||'',p=e.p||'yellow';
+  const remVal=rem!=null?rem:A.reminders[e.id]?dtLocal(A.reminders[e.id]):'';
+  const days=[['Сегодня',today()],['Завтра',tomorrow()],['+3',addDays(3)],['+7',addDays(7)],['Нет','']];
   openSheet(`
     <div class="sht-hdr">
-      ${isEdit?'<span class="sht-ttl">Редактировать</span>':cat==='ideas'?memoSeg('idea'):kindSeg('task')}
+      ${isEdit?`<span class="sht-ttl">${idea?'Идея':'Задача'}</span>`:idea?memoSeg('idea'):kindSeg('task')}
       <button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button>
     </div>
     <div class="ss"><div class="sl">Название</div>
-      <textarea class="si" id="fT" rows="2" placeholder="${cat==='ideas'?'Идея':'Что нужно сделать?'}">${escH(e.title||'')}</textarea>
-    </div>
-    <div class="ss"><div class="sl">Приоритет</div>${pHtml}</div>
-    <div class="ss"><div class="sl">Дедлайн</div>
-      ${qdHtml}
-      <div style="display:flex;align-items:center;gap:8px;margin-top:6px">
-        <input type="date" class="si" id="fDl" value="${dl}" onchange="syncDlInput(this.value)" style="flex:1">
-        ${dl?`<button onclick="clearDl()" style="height:40px;padding:0 12px;border-radius:9px;background:var(--rbg);color:var(--red);border:none;cursor:pointer;font-family:inherit;font-size:12px;font-weight:700;flex-shrink:0">Сброс</button>`:''}
-      </div>
-    </div>
-    <div class="ss"><div class="sl">Напоминание</div>
-      <input type="datetime-local" class="si" id="fRem" value="${remVal}">
-    </div>
-    <div class="ss"><div class="sl">Заметка</div>
-      <textarea class="si" id="fN" rows="2" placeholder="Дополнительно...">${e.note||''}</textarea>
-    </div>
-    <button class="btn-s" onclick="saveTask()">${isEdit?'Сохранить изменения':'Добавить'}</button>
-    ${resumeBtn}
-    ${isEdit?`<button class="wk-del-link" onclick="delTask(${e.id})">${ic("trash",20)}Удалить задачу</button>`:''}
+      <textarea class="si" id="fT" rows="2" placeholder="${idea?'Идея':'Что нужно сделать?'}">${escH(e.title||'')}</textarea></div>
+    <div class="ss"><div class="sl">Приоритет</div><div class="pr-r" id="fP_s">${PRIOS.map(x=>`<button class="pbtn${p===x.id?' on':''}" data-v="${x.id}" aria-label="${x.l}" aria-pressed="${p===x.id}" onclick="A.edit.p='${x.id}';segSet('fP','${x.id}')"><span class="psq" style="background:var(--p-${x.id})"></span></button>`).join('')}</div><input type="hidden" id="fP" value="${p}"></div>
+    <div class="ss"><div class="sl">Срок</div>
+      <div class="act-seg dl-s">${days.map(([l,v])=>`<button class="act-b${dl===v?' on':''}" aria-pressed="${dl===v}" data-dl="${v}" onclick="setDl('${v}')">${l}</button>`).join('')}</div>
+      <input type="date" class="si" id="fDl" value="${dl}" onchange="setDl(this.value)" aria-label="Дата"></div>
+    <div class="ss"><div class="sl">Напоминание</div><input type="datetime-local" class="si" id="fRem" value="${remVal}"></div>
+    <div class="ss"><div class="sl">Заметка</div><textarea class="si" id="fN" rows="2">${escH(e.note||'')}</textarea></div>
+    <button class="btn-s" onclick="saveTask()">${isEdit?'Сохранить':'Добавить'}</button>
+    ${isEdit&&e.s==='done'?`<button class="btn-sec bi" onclick="resumeTask(${e.id})">${ic('undo',21)}Возобновить</button>`:''}
+    ${isEdit?`<button class="wk-del-link" onclick="delTask(${e.id})">${ic("trash",20)}Удалить</button>`:''}
   `);
 }
 
-function eSel(f,v){
-  if(!A.edit) return;
-  A.edit[f]=v;
-  if(f==='p'){
-    document.querySelectorAll('[data-p]').forEach(el=>el.classList.toggle('on',el.dataset.p===v));
-  } else if(f==='s'){
-    document.querySelectorAll('[data-s]').forEach(el=>el.classList.toggle('on',el.dataset.s===v));
-  } else if(f==='cat'){
-    document.querySelectorAll('[data-cat]').forEach(el=>{
-      const c=A.cats.find(x=>x.id===v);
-      const on=el.dataset.cat===v;
-      el.classList.toggle('on',on);
-      if(on&&c){el.style.borderColor=c.c;el.style.color=c.c;el.style.background=c.bg;}
-      else{el.style.borderColor='';el.style.color='';el.style.background='';}
-    });
-  }
-}
-
 function setDl(v){
-  if(!A.edit) return;
-  const newDl=A.edit.dl===v?'':v;
-  A.edit.dl=newDl;
-  document.querySelectorAll('[data-dl]').forEach(el=>{
-    el.classList.toggle('on', el.dataset.dl===newDl&&(newDl!==''||el.dataset.dl===''));
-    if(el.dataset.dl==='') el.classList.toggle('on',!newDl);
-  });
-  const inp=$('fDl'); if(inp) inp.value=newDl;
-}
-
-function clearDl(){
-  if(!A.edit) return;
-  A.edit.dl='';
-  document.querySelectorAll('[data-dl]').forEach(el=>el.classList.toggle('on',el.dataset.dl===''));
-  const inp=$('fDl'); if(inp) inp.value='';
-  showTaskSheet(!!A.edit.id);
-}
-
-function syncDlInput(v){
-  if(!A.edit) return;
+  if(!A.edit)return;
   A.edit.dl=v||'';
-  document.querySelectorAll('[data-dl]').forEach(el=>el.classList.toggle('on',v?el.dataset.dl===v:el.dataset.dl===''));
+  document.querySelectorAll('[data-dl]').forEach(el=>{const on=el.dataset.dl===A.edit.dl;el.classList.toggle('on',on);el.setAttribute('aria-pressed',on);});
+  const inp=$('fDl');if(inp&&inp.value!==A.edit.dl)inp.value=A.edit.dl;
 }
 
 function saveTask(){
   const title=($('fT')?.value||'').trim();
   if(!title){toast('Введи название задачи');return;}
-  const dl=$('fDl')?.value||A.edit.dl||'';
+  const dl=$('fDl')?.value||'';
   const note=($('fN')?.value||'').trim();
-  const rem=$('fRem')?.value||'';
+  const rem=$('fRem')?.value||'',remTs=rem?new Date(rem).getTime():0;
+  if(rem&&remTs<=Date.now()&&!(A.edit.id&&A.reminders[A.edit.id]&&dtLocal(A.reminders[A.edit.id])===rem)){toast('Время напоминания уже прошло');return;}
   const task={
     ...A.edit,
     title, dl, note,
@@ -2714,20 +2620,19 @@ function saveTask(){
     A.tasks.unshift(task); // в начало списка
   }
   if(rem){
-    const ts=new Date(rem).getTime();
-    if(ts>Date.now()){A.reminders[task.id]=ts;schedRem(task.id,task.title,ts);}
+    if(remTs>Date.now()){A.reminders[task.id]=remTs;schedRem(task.id,task.title,remTs);}
   } else {
     delete A.reminders[task.id];
   }
-  saveState();closeSheet();render();
-  toast(A.edit.id?'Задача обновлена ✓':'Задача добавлена ✓');
+  saveState();closeSheet();render();chBack();
+  toast(A.edit.id?'Сохранено':'Задача добавлена');
 }
 
 function delTask(id){
   if(!confirm('Удалить задачу?'))return;
   A.tasks=A.tasks.filter(t=>t.id!==id);
   delete A.reminders[id];
-  saveState();closeSheet();render();toast('Задача удалена');
+  saveState();closeSheet();render();chBack();toast('Задача удалена');
 }
 
 function toggleDone(e,id){
@@ -2741,7 +2646,7 @@ function toggleDone(e,id){
 function resumeTask(id){
   const t=A.tasks.find(t=>t.id===id);if(!t)return;
   t.s='todo';delete t.doneAt;
-  saveState();closeSheet();render();toast('Задача возобновлена');
+  saveState();closeSheet();render();chBack();toast('Задача возобновлена');
 }
 
 
@@ -3303,16 +3208,6 @@ function lpClear(){
   const b=$('lpBar');if(b)b.style.display='none';
   lpFab(['tasks','workouts','auto','memos','pay'].includes(A.nav));
 }
-function lpShowBar(t){
-  let b=$('lpBar');
-  if(!b){b=document.createElement('div');b.id='lpBar';document.body.appendChild(b);}
-  const [kind,id]=t.dataset.del.split(':');
-  const canMove=LP_MOVE.includes(kind);
-  b.innerHTML=(canMove?'<span class="lpb-h">Тяни блок вверх/вниз, чтобы изменить порядок</span>':'<span class="lpb-h">Выбрано</span>')+
-    `<button class="lpb-del" onclick="lpDelete('${kind}','${id}')">🗑 Удалить</button><button class="lpb-ok" onclick="lpClear()">Отмена</button>`;
-  b.style.display='flex';
-  lpFab(false);
-}
 function lpSelect(t){
   lpClear();lpSwipeClose();_lp.sel=t;t.classList.add('lp-sel');
   try{if(navigator.vibrate)navigator.vibrate(15);}catch(e){}
@@ -3647,7 +3542,7 @@ function importBackup(){
     try{
       const text=await file.text();
       const data=JSON.parse(text);
-      if(!data.tasks&&!data.workouts){toast('❌ Неверный формат файла');return;}
+      if(!data.tasks&&!data.workouts){toast('Это не файл копии');return;}
       if(!confirm('Восстановить данные из копии?\nТекущие данные будут заменены.'))return;
       A.tasks=data.tasks||A.tasks;
       A.workouts=data.workouts||A.workouts;
@@ -3661,8 +3556,8 @@ function importBackup(){
       A.payments=data.payments||A.payments||[];A.waits=data.waits||A.waits||[];A.exMuscle=data.exMuscle||A.exMuscle||{};A.exBase=data.exBase||A.exBase||[];A.ui=data.ui||A.ui||{...UI0};
       migrateLadderNames();bikeMigrate();
       saveState();applyTheme(A.theme);render();
-      toast('✅ Данные восстановлены');
-    }catch(err){toast('❌ Ошибка чтения файла');}
+      toast('Данные восстановлены');
+    }catch(err){toast('Не удалось прочитать файл');}
   };
   inp.click();
 }
@@ -3671,10 +3566,10 @@ function importBackup(){
 function requestNotifPermission(){
   if(!('Notification' in window)){toast('Здесь уведомления недоступны');return;}
   if(Notification.permission==='granted'){
-    toast('Уведомления уже включены ✓');return;
+    toast('Уведомления уже включены');return;
   }
   Notification.requestPermission().then(p=>{
-    if(p==='granted'){toast('Уведомления включены ✓');render();}
+    if(p==='granted'){toast('Уведомления включены');render();}
     else toast('Уведомления заблокированы. Разреши в настройках браузера');
   });
 }

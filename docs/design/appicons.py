@@ -10,7 +10,7 @@ info='ph:info',broom='ph:broom',dl='ph:download-simple',ul='ph:upload-simple',le
 hist='ph:clock-counter-clockwise',list='ph:list-dashes',note='ph:note',sets='ph:stack',rep='ph:repeat',ton='tabler:weight',rest='ph:moon',
 sun='ph:sun',moon='ph:moon',wcs='ph:cloud-sun',wcl='ph:cloud',wfog='ph:cloud-fog',wrain='ph:cloud-rain',wsnow='ph:cloud-snow',wthu='ph:cloud-lightning',wtmp='ph:thermometer',
 down='ph:caret-down',up='ph:caret-up',x='ph:x',edit='ph:pencil-simple',find='ph:magnifying-glass',inc='ph:arrow-up',dec='ph:arrow-down',body='ph:person-arms-spread',
-arm='ph:hand-fist',heart='ph:heartbeat',man='ph:person-simple',swim='ph:person-simple-swim',bike='ph:bicycle',yoga='ph:flower-lotus',tai='ph:person-simple-tai-chi',box='ph:boxing-glove',run='ph:person-simple-run',leg='ph:sneaker',bulb='ph:lightbulb',wrench='ph:wrench',swap='ph:arrows-clockwise')
+arm='ph:hand-fist',heart='ph:heartbeat',man='ph:person-simple',swim='ph:person-simple-swim',bike='ph:bicycle',yoga='ph:flower-lotus',tai='ph:person-simple-tai-chi',box='ph:boxing-glove',run='ph:person-simple-run',leg='ph:sneaker',bulb='ph:lightbulb',wrench='ph:wrench',swap='ph:arrows-clockwise',link='ph:link-simple',undo='ph:arrow-counter-clockwise')
 out=[]
 for k,v in M.items():
     p,n=v.split(':');d=D[p];i=d['icons'].get(n)
