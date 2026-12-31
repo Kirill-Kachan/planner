@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Planner Go">
@@ -83,7 +83,7 @@ input,textarea,select{font-family:inherit;color:var(--tx);background:var(--bg3)}
 .nvi-lbl{font-size:9px;font-weight:700;line-height:1}
 
 /* ── PAGE HEADER ────────────────────────────── */
-.ph{padding:42px 16px 0}
+.ph{padding:var(--top) 16px 0}
 /* Page transition */
 #ptrack{display:flex;gap:24px;width:calc(300% + 48px);align-items:flex-start;transform:translateX(calc(-33.3333% - 8px));will-change:transform}
 .pcar{overflow:hidden}
@@ -602,7 +602,7 @@ input[type=range]{accent-color:var(--acc);background:none}
 .gh .cv{transition:transform .2s ease-out;opacity:.7}.gh.cl .cv{transform:rotate(-90deg)}
 
 /* Шапка «Задач» */
-.tk{padding:42px 12px 0;animation:pgIn .24s cubic-bezier(.23,1,.32,1)}
+.tk{padding:var(--top) 12px 0;animation:pgIn .24s cubic-bezier(.23,1,.32,1)}
 .noanim .tk,.noanim .pg{animation:none}
 .hc{background:linear-gradient(150deg,rgba(242,181,102,.16),rgba(242,181,102,.05) 60%),var(--bg2);border:1px solid rgba(242,181,102,.26);border-radius:24px;padding:12px 8px 8px}
 .hc-t{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 8px}
@@ -643,7 +643,7 @@ input[type=range]{accent-color:var(--acc);background:none}
 .em svg{color:var(--grn)}
 
 /* Настройки */
-.st{padding:42px 16px 0;animation:pgIn .24s cubic-bezier(.23,1,.32,1)}.noanim .st{animation:none}
+.st{padding:var(--top) 16px 0;animation:pgIn .24s cubic-bezier(.23,1,.32,1)}.noanim .st{animation:none}
 .st h1{font-size:30px;line-height:36px;font-weight:700;letter-spacing:-.025em;padding:0 4px 14px}
 .st-b{display:flex;align-items:center;gap:12px;padding:0 0 14px}.st-b h1{font-size:24px;padding:0}
 .st-b button{width:44px;height:44px;border-radius:22px;background:var(--bg3);display:flex;align-items:center;justify-content:center;flex-shrink:0}
@@ -703,7 +703,7 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .we-l{min-width:0;flex:1 1 44%}.we-r{min-width:0;flex:0 1 auto;max-width:58%;text-align:right;font-variant-numeric:tabular-nums}.we-r b{justify-content:flex-end}.we-r svg{margin-top:2px}
 
 /* Листы и поля */
-.sht{padding-bottom:calc(24px + env(safe-area-inset-bottom))}.sht-hdr{padding:12px 16px 12px}.sht-ttl{font-size:21px;font-weight:700;letter-spacing:-.02em}
+.sht{padding-bottom:max(24px,calc(env(safe-area-inset-bottom) + 6px))}.sht-hdr{padding:12px 16px 12px}.sht-ttl{font-size:21px;font-weight:700;letter-spacing:-.02em}
 .sht-x{width:44px;height:44px;border-radius:22px;color:var(--tx);flex-shrink:0}
 .sl{font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--t2);margin-bottom:6px}
 .si{min-height:48px;border:1px solid var(--bd2);border-radius:15px;font-size:16px;padding:11px 13px}
@@ -772,7 +772,7 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .chv{position:fixed;inset:0;z-index:150;background:var(--bg);display:flex;flex-direction:column;opacity:0;pointer-events:none;transition:opacity .22s ease-out}
 .chv.on{opacity:1;pointer-events:all}body[data-wall^="w"] .chv{background:var(--w)}
 .chv,.chv *{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
-.chv-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;padding:42px 14px 10px}
+.chv-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:12px;padding:var(--top) 14px 10px}
 .chv-b{width:44px;height:44px;border-radius:22px;padding:0;display:flex;align-items:center;justify-content:center;background:var(--bg3);color:var(--tx)}
 .chv-t{text-align:center;font-size:18px;line-height:22px;font-weight:700;letter-spacing:-.02em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .chv-vp{flex:1;position:relative;overflow:hidden;touch-action:none}
@@ -786,7 +786,7 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .chn.sel{border-color:var(--tx);box-shadow:0 0 0 1px var(--tx)}
 .chn.src,.chn.tgt{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 40%,transparent)}
 .chn.carry{opacity:.35}.chn-ghost{--bg2:#171d22;box-shadow:0 14px 34px rgba(0,0,0,.45)}body[data-theme="light"] .chn-ghost{--bg2:#fff}
-.chv-bar{display:flex;gap:6px;margin:8px 12px calc(16px + env(safe-area-inset-bottom));padding:6px;border-radius:33px;background:var(--bg2);border:1px solid var(--bd)}
+.chv-bar{display:flex;gap:6px;margin:8px 12px 14px;padding:6px;border-radius:33px;background:var(--bg2);border:1px solid var(--bd)}
 .chv-bar button{flex:1 1 0;min-width:0;height:58px;border-radius:27px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:13px;line-height:16px;font-weight:600;color:var(--tx);transition:transform .14s ease-out,background-color .18s ease-out}
 .chv-bar button:active,.chv-b:active{transform:scale(.96)}
 .chv-bar .a{background:var(--acc);color:var(--on)}.chv-bar .on{background:var(--bg4);color:var(--act)}.chv-bar .g svg{color:var(--grn)}.chv-bar .d{color:var(--red)}
@@ -798,12 +798,29 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .dl-s{gap:0!important;margin-bottom:8px}.dl-s .act-b{flex:1 1 auto;padding:0 6px}
 .bi{display:flex;align-items:center;justify-content:center;gap:9px}.bi.ok svg{color:var(--grn)}
 .hs-l{border:1px solid var(--bd2);border-radius:15px;padding:0 13px}.hs-l>div{display:flex;align-items:flex-start;gap:10px;padding:11px 0;font-size:15.5px;line-height:21px}.hs-l>div+div{border-top:1px solid var(--bd)}.hs-l span{flex:1;min-width:0;overflow-wrap:anywhere}.hs-l svg{color:var(--t2);flex-shrink:0;margin-top:1px}.hs-l time{color:var(--t2);font-size:14px;white-space:nowrap}
+/* «＋» и свёрнутая тренировка — то же стекло, что у меню */
+.fab,#wkPill{-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(150%);backdrop-filter:blur(var(--gl-blur)) saturate(150%);transition:transform .14s ease-out}
+.fab{background:color-mix(in srgb,var(--acc) var(--fab-a,100%),transparent);color:var(--fab-c,var(--on));border:1px solid color-mix(in srgb,var(--acc) 55%,transparent)}
+#wkPill{background:color-mix(in srgb,var(--on) var(--fab-a,100%),transparent)}
+
+/* Весь экран. iOS при запуске даёт странице высоту меньше экрана на строку часов (WebKit 301108), пока сам документ не выше:
+   растягиваем именно html и body. Растягивать отдельные слои бесполезно — проверено 24.11 */
+:root{--sat:env(safe-area-inset-top,0px);--top:max(14px,calc(var(--sat) + 8px))}
+@media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
+#wall{bottom:auto;height:100vh;height:100lvh}
+/* Полоса под часами: тот же фон, что у #wall. Без непрозрачного слоя сверху iOS размывает верх страницы сама */
+#stb{position:fixed;top:0;left:0;right:0;height:var(--sat);z-index:5}
+#stb,#stb::after{background:var(--bg);background-size:100vw 100vh;background-size:100vw 100lvh;background-repeat:no-repeat}
+body[data-wall^="w"] #stb,body[data-wall^="w"] #stb::after{background:var(--w);background-size:100vw 100vh;background-size:100vw 100lvh;background-repeat:no-repeat}
+#stb::after{content:'';position:absolute;left:0;right:0;top:100%;height:8px;background-position:0 calc(-1*var(--sat))!important;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
+.toast{top:calc(var(--sat) + 10px)}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <nav class="nav" id="nav"></nav>
 <button class="fab" id="fab" aria-label="Добавить"></button>
+<div id="stb"></div>
 <div class="ovl" id="ovl"><div class="sht" id="sht"></div></div>
 <div class="toast" id="toast"></div>
 <script>
@@ -1054,7 +1071,7 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='31.12.2026 · 2';
+const UI0={glass:38,blur:20,v:2},VER='31.12.2026 · 3';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 function themeNow(){return A.theme==='auto'?(_mq&&_mq.matches?'day':'night'):A.theme;}
 function applyTheme(t){
@@ -1593,6 +1610,7 @@ function applyGlass(){
   const ui=A.ui||UI0,t=Math.max(0,Math.min(100,+ui.glass||0))/100,st=document.body.style;
   st.setProperty('--ca',(1-t).toFixed(3));            // карточки: 100% — фон виден полностью
   st.setProperty('--nav-a',(1-.94*t).toFixed(3));     // меню
+  const fa=1-.88*t;st.setProperty('--fab-a',Math.round(fa*100)+'%');st.setProperty('--fab-c',fa<.65?'var(--tx)':'var(--on)'); // «＋»: значок светлеет, когда заливка тает
   st.setProperty('--sha',(1-.5*t).toFixed(3));        // листы: не прозрачнее половины, иначе не прочитать
   st.setProperty('--gl-blur',Math.max(0,Math.min(40,ui.blur==null?20:+ui.blur))+'px');
 }
