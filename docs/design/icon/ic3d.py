@@ -218,7 +218,7 @@ elif N in(20,21,22,23,24):
             for y in(-1.72,1.72):
                 cyl(.17,.1,st,(x,y,.05),64,.03);bpy.ops.mesh.primitive_cube_add(size=1,location=(x,y,.1),rotation=(0,0,x*y+.4));k=bpy.context.object;k.scale=(.24,.035,.02);k.data.materials.append(dk)
         l=bpy.data.lights.new('p','POINT');l.energy=0;area((-4,5,6),2.6,560,'#ffffff');area((4,3,3),2,180,'#a8d4ff');area((0,-5,4),3,140,'#ffb070');cam((0,-2.6,11.3),(0,0,.15),84)
-elif N>=30:
+elif 30<=N<40:
     import numpy as np,random
     random.seed(7);np.random.seed(7)
     def mesh(v,f,m,smooth=True):
@@ -344,6 +344,62 @@ elif N>=30:
         world('#ffd9c4',.75);wall([(-1.8,1.8,2.8,'#ffd2c0',.9)],'#ff9f8a',0,14);f_=mat('#ff4f2a',.13,1)
         puff('G',-.86,.42,3.6,f_,.14);puff('O',.82,-.42,3.5,mat('#ffb02a',.13,1),-.1).location.z=.12
         area((-4,4,4),1.6,520,'#ffffff');area((4,3,3),1.2,360,'#fff0d0',sy=5);area((-5,-3,2.5),1.4,260,'#ff9ad0',sy=5);area((3,-5,3),1.4,220,'#8fc8ff',sy=4);cam((0,-1.6,11.8),(0,0,.2),84)
+elif N>=48:
+    import numpy as np
+    from shapely.geometry import LineString,Point,Polygon
+    from shapely.ops import unary_union
+    from shapely import affinity
+    U=lambda x,y:((x-540)/190,(501-y)/190)
+    C=U(540,422);R_=240/190;W_=124/190
+    def arcp(a,b,r=R_):return[(C[0]+r*math.cos(math.radians(a+(b-a)*i/160)),C[1]+r*math.sin(math.radians(a+(b-a)*i/160)))for i in range(161)]
+    def shp(g,d,m,bev=.04,z=0):
+        gs=g.geoms if hasattr(g,'geoms') else[g]
+        for q in gs:
+            c=bpy.data.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=d;c.bevel_depth=bev;c.bevel_resolution=8
+            for rg in[q.exterior,*q.interiors]:
+                P=list(rg.coords)[:-1];sp=c.splines.new('POLY');sp.points.add(len(P)-1)
+                for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
+                sp.use_cyclic_u=True
+            o=bpy.data.objects.new('p',c);S.collection.objects.link(o);o.location=(0,0,z);c.materials.append(m)
+    def cyl(r,d,m,loc,v=200,bev=.03):
+        bpy.ops.mesh.primitive_cylinder_add(radius=r,depth=d,location=loc,vertices=v);o=bpy.context.object;o.data.materials.append(m);q=o.modifiers.new('b','BEVEL');q.width=bev;q.segments=6;q.limit_method='ANGLE';sm(o);o.modifiers.new('w','WEIGHTED_NORMAL');return o
+    def body(a0,a1,w=W_,cap='flat'):
+        cs=2 if cap=='flat' else 1
+        return unary_union([LineString([U(300,884),U(300,418)]).buffer(w/2,cap_style=cs),LineString(arcp(a0,a1)).buffer(w/2,cap_style=cs,join_style=1,quad_segs=24)]).buffer(-.012).buffer(.012).simplify(.0015)
+    if N==48: # Дзен
+        from scipy.ndimage import distance_transform_edt
+        from PIL import Image as I,ImageDraw as D_
+        world('#cfe0ea',.3);n=900;L=6.4;B=body(48,360);im=I.new('L',(n,n));dr=D_.Draw(im);bar=LineString([U(560,422),U(842,422)]).buffer(W_/2,cap_style=2);al=unary_union([B,bar])
+        dr.polygon([((x/L+.5)*n,(y/L+.5)*n)for x,y in al.exterior.coords],fill=255)
+        for h in al.interiors:dr.polygon([((x/L+.5)*n,(y/L+.5)*n)for x,y in h.coords],fill=0)
+        d=distance_transform_edt(np.array(im)<128)*L/n;xs=np.linspace(-L/2,L/2,n);X,Y=np.meshgrid(xs,xs);H=-.05*np.cos(d*2*math.pi/.36)*np.exp(-d*.12)+np.random.normal(0,.003,d.shape)
+        v=np.stack([X.ravel(),Y.ravel(),H.ravel()],1).tolist();i=np.arange(n*n).reshape(n,n);f=np.stack([i[:-1,:-1].ravel(),i[:-1,1:].ravel(),i[1:,1:].ravel(),i[1:,:-1].ravel()],1).tolist()
+        me=bpy.data.meshes.new('m');me.from_pydata(v,[],f);o=bpy.data.objects.new('m',me);S.collection.objects.link(o);me.materials.append(mat('#ecd2a6',.95));sm(o)
+        shp(B.buffer(-.1).buffer(.0),.12,mat('#1a2a34',.38,coat=.35),.1,.08);shp(LineString([U(560,422),U(842,422)]).buffer(W_/2-.1,cap_style=2),.16,mat('#ff8a14',.25,coat=1),.1,.14)
+        area((-5,3.6,2.6),1.2,760,'#ffdcae');area((2,-4,6),4,120,'#cfe4f2');cam((0,-1.2,12),(0,0,0),79)
+    elif N==49: # Компас
+        world('#f3dcb4',.62);wall([(-1.8,2,3,'#1d5247',.9)],'#0b2823',0,14);br=mat('#ffc873',.2,1)
+        shp(body(72,378),.16,br,.06,.2)
+        cyl(R_-W_/2+.02,.06,mat('#f8edd6',.8),(C[0],C[1],.2),200,.01)
+        a=math.radians(45);u=Vector((math.cos(a),math.sin(a),0));p=Vector((u.y,-u.x,0));z=Vector((C[0],C[1],.5))
+        for sg,L_,c1_,c2_ in((1,1.86,'#ff8a1a','#e8500f'),(-1,.74,'#2b4a59','#16303d')):
+            for q,c in((1,c1_),(-1,c2_)):
+                me=bpy.data.meshes.new('n');me.from_pydata([z+Vector((0,0,.16)),z+u*L_*sg,z+p*.3*q],[],[(0,1,2)]);o=bpy.data.objects.new('n',me);S.collection.objects.link(o);me.materials.append(mat(c,.28,coat=1))
+        cyl(.12,.14,br,(C[0],C[1],.66),64,.04)
+        area((-4,4,5),2.6,620,'#fff3df');area((4,2,3),2,240,'#ffd9a0');area((0,-6,4),3,200,'#ffe8c8');cam((0,-1.7,11.6),(0,0,.15),77)
+    elif N==50: # Тумблер
+        world('#cfdce8',.5);wall([(-2,2,3,'#26465a',.9)],'#0f2230',0,14);st=mat('#eef2f5',.24,1);y0=C[1]
+        shp(body(50,350),.14,mat('#f6efe2',.3,coat=.8),.06,.2)
+        shp(LineString([(-.12,y0),(1.32,y0)]).buffer(.5,quad_segs=40),.2,st,.05,.24);shp(LineString([(-.12,y0),(1.32,y0)]).buffer(.4,quad_segs=40),.02,mat('#120802',.4),.0,.49)
+        g=grad('#ff4e08',['#ff8a1a','#ffc04a'],0,.3,1,lo=-.6,hi=1.4);nb=next(q for q in g.node_tree.nodes if q.type=='BSDF_PRINCIPLED');rp=next(q for q in g.node_tree.nodes if q.type=='VALTORGB');g.node_tree.links.new(rp.outputs[0],nb.inputs['Emission Color']);nb.inputs['Emission Strength'].default_value=.35
+        shp(LineString([(-.12,y0),(1.32,y0)]).buffer(.35,quad_segs=40),.02,g,.02,.5);cyl(.37,.3,mat('#fbfcfd',.22,.85),(1.32,y0,.66),160,.07)
+        area((-4,5,6),2.6,560,'#ffffff');area((4,3,3),2,200,'#cfe6ff');area((0,-5,3.5),3,140,'#ffd0a0');cam((0,-1.9,11.6),(0,0,.2),77)
+    elif N==51: # Орбита
+        wall([(C[0],C[1],2.4,'#27488f',.9),(2.4,-2.4,2.4,'#4a2360',.7)],'#070b1c',-.6,14,.3);world('#9fb8dc',.35)
+        go=mat('#ffd9a0',.22,1);tube([(*U(300,868),.3),(*U(300,430),.3)],.2,go);tube([(x,y,.3)for x,y in arcp(80,372)],.2,go)
+        sph((C[0],C[1],.35),.5,mat('#ff9a1a',.4,emit=.7,ecol='#ff9416'));l=bpy.data.lights.new('p','POINT');l.energy=130;l.color=lin('#ffb45a')[:3];l.shadow_soft_size=.4;o=bpy.data.objects.new('p',l);S.collection.objects.link(o);o.location=(C[0],C[1],.35);bpy.data.objects['Sphere'].visible_shadow=False
+        a=math.radians(46);sph((C[0]+R_*math.cos(a),C[1]+R_*math.sin(a),.35),.34,mat('#2f9be0',.3,coat=1))
+        area((-4,5,6),2.5,520,'#fff2e0',sy=4);area((4,-3,4),2.5,220,'#8fb8ff');area((-5,-3,3),2,160,'#ffb070');cam((0,-1.6,11.7),(0,0,.15),77)
 r=S.render;r.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=10;S.cycles.caustics_refractive=False;S.cycles.caustics_reflective=False;S.cycles.device='CPU'
 r.resolution_x=r.resolution_y=RES;r.resolution_percentage=100;r.image_settings.file_format='PNG'
 S.view_settings.view_transform='Khronos PBR Neutral'
