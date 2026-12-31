@@ -808,11 +808,11 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 :root{--sat:env(safe-area-inset-top,0px);--top:max(14px,calc(var(--sat) + 8px))}
 @media (display-mode:standalone),(display-mode:fullscreen){html,body{height:100vh}html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
 #wall{bottom:auto;height:100vh;height:100lvh}
-/* Полоса под часами: тот же фон, что у #wall. Без непрозрачного слоя сверху iOS размывает верх страницы сама */
-#stb{position:fixed;top:0;left:0;right:0;height:var(--sat);z-index:5}
-#stb,#stb::after{background:var(--bg);background-size:100vw 100vh;background-size:100vw 100lvh;background-repeat:no-repeat}
-body[data-wall^="w"] #stb,body[data-wall^="w"] #stb::after{background:var(--w);background-size:100vw 100vh;background-size:100vw 100lvh;background-repeat:no-repeat}
-#stb::after{content:'';position:absolute;left:0;right:0;top:100%;height:8px;background-position:0 calc(-1*var(--sat))!important;-webkit-mask-image:linear-gradient(#000,transparent);mask-image:linear-gradient(#000,transparent);pointer-events:none}
+/* Под часами: содержимое уезжает до края экрана, лишь мягко приглушается. Фон у слоя непрозрачный намеренно, видимость убавляет mask:
+   по разбору WebKit без такого закреплённого слоя iOS сама размывает верх вместе с шапкой */
+#stb{position:fixed;top:0;left:0;right:0;height:var(--sat);z-index:5;background:var(--bg);-webkit-mask-image:linear-gradient(transparent,transparent);mask-image:linear-gradient(transparent,transparent)}
+.scr #stb{-webkit-mask-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 55%,transparent);mask-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 55%,transparent)}
+.we-r b span svg{display:inline-block;vertical-align:-1px;margin-right:6px}
 .toast{top:calc(var(--sat) + 10px)}
 </style>
 </head>
@@ -1071,8 +1071,10 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='31.12.2026 · 3';
+const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 1';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
+// Затемнение под часами только при прокрутке
+document.addEventListener('scroll',e=>{if(e.target.id==='app')document.body.classList.toggle('scr',e.target.scrollTop>6);},{capture:true,passive:true});
 function themeNow(){return A.theme==='auto'?(_mq&&_mq.matches?'day':'night'):A.theme;}
 function applyTheme(t){
   if(t!=='auto'&&!THEMES[t]){t=t==='light'?'day':'w1';A.ui={...UI0};} // прежние темы
@@ -2073,7 +2075,7 @@ function wkCard(w,def){
   const exs=groupExs(w.exs),pg=prev?groupExs(prev.exs):[];
   const body=!open?'':`<div class="wb">${exs.map(ex=>{
     const pe=pg.find(e=>e.n===ex.n),a=exVol(ex),b=pe?exVol(pe):0,bike=isBike(ex.n),c=!pe||a===b?'':a>b?'inc':'dec';
-    return `<div class="we"><div class="we-l"><b>${escH(ex.n)}</b>${pe?`<small>пред. ${wkTxt(fmtExPrev(pe))}</small>`:''}</div><div class="we-r"${c?` style="color:var(--${c==='inc'?'grn':'red'})"`:''}><b>${c?ic(c,15):''}<span>${wkTxt(fmtEx(ex)+(!ex.ladder&&!ex.mixedW&&ex.w>0&&!bike?' · '+ex.w+'кг':''))}</span></b><small>всего ${fmtNum(totalReps(ex))}${bike?' мин':''}</small></div></div>`;}).join('')}
+    return `<div class="we"><div class="we-l"><b>${escH(ex.n)}</b>${pe?`<small>пред. ${wkTxt(fmtExPrev(pe))}</small>`:''}</div><div class="we-r"${c?` style="color:var(--${c==='inc'?'grn':'red'})"`:''}><b><span>${c?ic(c,15):''}${wkTxt(fmtEx(ex)+(!ex.ladder&&!ex.mixedW&&ex.w>0&&!bike?' · '+ex.w+'кг':''))}</span></b><small>всего ${fmtNum(totalReps(ex))}${bike?' мин':''}</small></div></div>`;}).join('')}
     <button class="sb" onclick="openEditWorkout('${w.id}')">${ic('edit',19)}Изменить</button></div>`;
   return `<div class="wk-card" data-del="wk:${w.id}" data-grp="wk"><button class="wh" aria-expanded="${open}" onclick="A._wkOpen['${w.id}']=${!open};softRender()"><span class="lpi">${svgIcon(t.icon,23)}</span><span class="sr-t">${escH(w.name||t.l)}<small>${wkShort(w.date)} · ${exs.length} упр.</small></span>${wkArrow(w,prev)}</button>${body}</div>`;
 }
