@@ -738,8 +738,8 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .pts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;padding:8px 8px 12px}
 .pt{display:grid;grid-template-columns:auto 1fr;gap:1px 5px;text-align:left;color:var(--tx);min-width:0}.pt span{display:flex}.pt small{font-size:13px;line-height:18px;color:var(--t2)}.pt b{grid-column:1/-1;font-size:16.5px;line-height:21px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pg7{display:grid;grid-template-columns:repeat(7,1fr)}.pw{font-size:12.5px;color:var(--t2);text-align:center}
-.pd{height:50px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--tx)}
-.pd small{height:14px;font-size:11px;line-height:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pd{height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--tx)}
+.pd small{height:14px;margin-bottom:4px;font-size:11px;line-height:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pd b{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .pd.has small{color:var(--act)}.pd.late small{color:var(--red)}.pd.ok small{color:var(--grn)}
 .pd.has b{background:var(--acc);color:var(--on)}.pd.late b{background:var(--red);color:var(--on)}.pd.ok b{background:var(--grn);color:var(--on)}
@@ -1071,7 +1071,7 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 1';
+const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 2';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 // Затемнение под часами только при прокрутке
 document.addEventListener('scroll',e=>{if(e.target.id==='app')document.body.classList.toggle('scr',e.target.scrollTop>6);},{capture:true,passive:true});
@@ -1409,17 +1409,31 @@ function payRepTxt(p){
   const n=Math.max(1,parseInt(p.rn)||1),u=p.ru||'month';
   return 'каждые '+n+' '+({day:'дн.',week:'нед.',month:'мес.',year:'г.'})[u];
 }
+// Отметка об оплате: paid[дата] = сумма, заплаченная в тот раз (true — старые записи, сумма берётся из платежа)
+function payIs(p,d){return !!(p.paid&&(p.paid[d]===true||typeof p.paid[d]==='number'));}
+function payAmt(p,d){const v=p.paid&&p.paid[d];return typeof v==='number'?v:+p.amount||0;}
+function payRep(p){return !!p.rep&&p.rep!=='none';}
+function payDates(p,from,to){
+  const out=[];
+  if(!p.off){
+    if(!payRep(p)){if(p.date>=from&&p.date<=to)out.push(p.date);}
+    else for(let k=0;k<40000;k++){const d=payDate(p,k);if(!(d<=to)||(p.end&&d>p.end))break;if(d>=from)out.push(d);}
+  }
+  // оплаченное раньше остаётся в истории, даже если расписание потом изменили или остановили
+  const has=new Set(out);
+  Object.keys(p.paid||{}).forEach(d=>{if(typeof p.paid[d]==='number'&&d>=from&&d<=to&&!has.has(d))out.push(d);});
+  return out;
+}
 function payOcc(from,to){
   const out=[];
-  (A.payments||[]).forEach(p=>{
-    if(!p.rep||p.rep==='none'){if(p.date>=from&&p.date<=to)out.push({p,date:p.date});return;}
-    for(let k=0;k<1200;k++){
-      const d=payDate(p,k);
-      if(d>to||(p.end&&d>p.end))break;
-      if(d>=from)out.push({p,date:d});
-    }
-  });
+  (A.payments||[]).forEach(p=>payDates(p,from,to).forEach(date=>out.push({p,date})));
   return out.sort((a,b)=>a.date.localeCompare(b.date)||a.p.title.localeCompare(b.p.title));
+}
+function paySum(a){return a.reduce((s,o)=>s+Math.round(payAmt(o.p,o.date)*100),0)/100;}
+// Перед правкой: закрепить суммы уже оплаченного
+function payFreeze(p){
+  const o={};payDates(p,'0000-00-00',Object.keys(p.paid||{}).sort().pop()||'0000-00-00').forEach(d=>{if(payIs(p,d))o[d]=payAmt(p,d);});
+  p.paid=o;
 }
 function payRange(){
   const st=A._pay||(A._pay={mode:'month',ref:today()});
@@ -1500,16 +1514,16 @@ function payOn(d){A._pay={mode:'month',ref:d,sel:d};softRender();}
 function payPanel(){
   A._pay.mode='month';
   const st=A._pay,r=payRange(),all=payOcc(r.from,r.to),occ=st.sel?all.filter(o=>o.date===st.sel):all,tod=today();
-  const paid=o=>!!(o.p.paid&&o.p.paid[o.date]);
-  const sum=a=>a.reduce((s,o)=>s+Math.round((+o.p.amount||0)*100),0)/100;
-  const due=all.filter(o=>!paid(o)),done=all.filter(paid),late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
+  const paid=o=>payIs(o.p,o.date),sum=paySum,open=l=>l.filter(o=>!paid(o));
+  // три числа не пересекаются: просроченное (за все месяцы) не входит в «к оплате»
+  const due=all.filter(o=>!paid(o)&&o.date>=tod),done=all.filter(paid),late=payOcc('0000-00-00',addDays(-1,tod)).filter(o=>!paid(o));
   const first=new Date(r.from+'T00:00:00'),y=first.getFullYear(),dim=new Date(y,first.getMonth()+1,0).getDate(),by={};
   all.forEach(o=>{(by[o.date]=by[o.date]||[]).push(o);});
   const cell=(n)=>n>=10000?fmtNum(Math.round(n)):fmtMoney(n).replace(' €','').replace('\u00a0€','');
   let cal='<i></i>'.repeat((first.getDay()+6)%7);
   for(let d=1;d<=dim;d++){
-    const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],c=!l.length?'':l.some(o=>!paid(o))?(ds<tod?' late':' has'):' ok';
-    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+fmtMoney(sum(l)):''}" onclick="payPickDay('${ds}')"><small>${l.length?cell(sum(l)):''}</small><b>${d}</b></button>`;
+    const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],left=open(l),c=!l.length?'':left.length?(ds<tod?' late':' has'):' ok',v=sum(left.length?left:l);
+    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+(left.length?ds<tod?'просрочено ':'к оплате ':'оплачено ')+fmtMoney(v):''}" onclick="payPickDay('${ds}')"><small>${l.length?cell(v):''}</small><b>${d}</b></button>`;
   }
   const tot=(i,l,v,c,go)=>`<${go?'button onclick="'+go+'"':'div'} class="pt"><span style="color:${c}">${ic(i,18)}</span><small>${l}</small><b>${v}</b></${go?'button':'div'}>`;
   let h=`<div class="hc"><div class="hc-t"><div class="pm"><button onclick="payGo(-1)" aria-label="Прошлый месяц">${ic('left',19)}</button><span class="hc-d">${RUMF[first.getMonth()]}${y!==+tod.slice(0,4)?' '+y:''}</span><button onclick="payGo(1)" aria-label="Следующий месяц">${ic('right',19)}</button></div><button class="pn" onclick="payToday()">Сегодня</button></div>
@@ -1518,11 +1532,11 @@ function payPanel(){
   if(!occ.length)return h+`<div class="em">${ic('pay',44)}Платежей нет</div>`;
   const days=[...new Set(occ.map(o=>o.date))];
   return h+days.map(ds=>{
-    const l=occ.filter(o=>o.date===ds),d=new Date(ds+'T00:00:00');
-    return `<div class="gl"${ds===tod?' style="color:var(--act)"':''}><span>${ds===tod?'Сегодня':RUD[d.getDay()].toLowerCase()}, ${d.getDate()} ${RUM[d.getMonth()]}</span><span class="gl-n">${fmtMoney(sum(l))}</span></div><div class="gc">${l.map(o=>{
+    const l=occ.filter(o=>o.date===ds),d=new Date(ds+'T00:00:00'),left=open(l);
+    return `<div class="gl"${ds===tod?' style="color:var(--act)"':''}><span>${ds===tod?'Сегодня':RUD[d.getDay()].toLowerCase()}, ${d.getDate()} ${RUM[d.getMonth()]}</span><span class="gl-n">${left.length&&left.length<l.length?fmtMoney(sum(left))+' из ':''}${fmtMoney(sum(l))}</span></div><div class="gc">${l.map(o=>{
       const p=o.p,pd=paid(o),ov=!pd&&ds<tod,col=pd?'var(--t2)':ov?'var(--red)':'var(--act)',rep=payRepTxt(p);
-      return `<div class="tc" data-del="pay:${p.id}" data-grp="pay" data-date="${ds}" onclick="openPay('${p.id}')"><div class="tc-chk${pd?' on':''}" style="--pc:${col}" role="checkbox" aria-checked="${pd}" aria-label="Оплачено" onclick="event.stopPropagation();togglePaid('${p.id}','${ds}')"></div>
-        <div class="tc-body"><div class="tc-title"${pd?' style="color:var(--t2)"':''}>${escH(p.title)}</div>${ov?tSub('late','просрочено'):''}${rep?tSub('rep',rep+(p.end?' до '+wkShort(p.end):'')):''}${tSub('note',p.note)}</div><span class="tv" style="color:${col}">${fmtMoney(p.amount)}</span></div>`;}).join('')}</div>`;}).join('');
+      return `<div class="tc" data-del="pay:${p.id}" data-grp="pay" data-date="${ds}" onclick="openPay('${p.id}','${ds}')"><div class="tc-chk${pd?' on':''}" style="--pc:${col}" role="checkbox" aria-checked="${pd}" aria-label="Оплачено" onclick="event.stopPropagation();togglePaid('${p.id}','${ds}')"></div>
+        <div class="tc-body"><div class="tc-title"${pd?' style="color:var(--t2)"':''}>${escH(p.title)}</div>${ov?tSub('late','просрочено'):''}${p.off?tSub('rep','повтор остановлен'):rep?tSub('rep',rep+(p.end?' до '+wkShort(p.end):'')):''}${tSub('note',p.note)}</div><span class="tv" style="color:${col}">${fmtMoney(payAmt(p,ds))}</span></div>`;}).join('')}</div>`;}).join('');
 }
 function pgPay(){
   if(!A.payments)A.payments=[];
@@ -1541,38 +1555,72 @@ function pgPay(){
 function togglePaid(id,date){
   const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
   if(!p.paid)p.paid={};
-  if(p.paid[date])delete p.paid[date];else p.paid[date]=true;
+  if(payIs(p,date)){
+    const v=p.paid[date];delete p.paid[date];
+    if(!payDates(p,date,date).length&&!confirm('Повтор уже остановлен или перенесён. Убрать этот платёж из истории?')){p.paid[date]=v;return;}
+  }else p.paid[date]=Math.round((+p.amount||0)*100)/100;
   saveState();softRender();
 }
 function openNewPay(){
   const st=A._pay||{mode:'month',ref:today()};
-  openPay(null,st.sel||today());
+  openPay(null,st.sel||(st.ref.slice(0,7)===today().slice(0,7)?today():st.ref.slice(0,8)+'01'));
 }
 function openPay(id,date){
   const p=id?(A.payments||[]).find(x=>String(x.id)===String(id)):null;
+  A._payEd=p&&date&&payIs(p,date)?{d:date,a:payAmt(p,date)}:null; // открыт уже оплаченный раз
   openSheet(`<div class="sht-hdr"><span class="sht-ttl">${p?'Платёж':'Новый платёж'}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
     <div class="ss"><div class="sl">Что платить</div><input class="si" id="payT" placeholder="Например: аренда" value="${p?escH(p.title):''}"></div>
-    <div class="ss" style="display:flex;gap:8px"><div style="flex:1"><div class="sl">Сумма, €</div><input class="si" id="payA" type="number" inputmode="decimal" step="any" placeholder="0" value="${p?p.amount:''}"></div>
-      <div style="flex:1"><div class="sl">Дата</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
+    <div class="ss" style="display:flex;gap:8px"><div style="flex:1"><div class="sl">Сумма, €</div><input class="si" id="payA" type="number" inputmode="decimal" step="any" placeholder="0" value="${p?(A._payEd?A._payEd.a:p.amount):''}"></div>
+      <div style="flex:1"><div class="sl" id="payDL">${p&&payRep(p)?'Первый раз':'Дата'}</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
     <div class="ss"><div class="sl">Повтор</div><select class="si" id="payR" onchange="payRepUi()">${[['none','Один раз'],['day','Каждый день'],['week','Каждую неделю'],['month','Каждый месяц'],['year','Каждый год'],['custom','Свой период…']].map(o=>`<option value="${o[0]}"${(p&&p.rep||'none')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
     <div class="ss" id="payCust" style="display:${p&&p.rep==='custom'?'flex':'none'};gap:8px;align-items:center"><span style="color:var(--t2);font-size:14px">Каждые</span><input class="si" id="payRN" type="number" inputmode="numeric" min="1" step="1" style="flex:1" value="${p&&p.rep==='custom'?(p.rn||1):2}"><select class="si" id="payRU" style="flex:1">${[['day','дн.'],['week','нед.'],['month','мес.'],['year','г.']].map(o=>`<option value="${o[0]}"${(p&&p.ru||'month')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
     <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">Повторять до</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
     <div class="ss"><div class="sl">Заметка</div><input class="si" id="payN" placeholder="Кому, номер счёта…" value="${p?escH(p.note||''):''}"></div>
     <button class="btn-s" onclick="savePay('${p?p.id:''}')">${p?'Сохранить':'Добавить платёж'}</button>
-    ${p?`<button class="wk-del-link" onclick="lpDelete('pay','${p.id}');closeSheet()">${ic("trash",20)}Удалить платёж</button>`:''}`);
+    ${p?`${p.off?`<button class="btn-sec bi" onclick="payOff('${p.id}',0)">${ic('undo',21)}Возобновить повтор</button>`:''}<button class="wk-del-link" onclick="payDel('${p.id}')">${ic("trash",20)}Удалить платёж</button>`:''}`);
 }
-function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';}
+function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';const l=$('payDL');if(l)l.textContent=v==='none'?'Дата':'Первый раз';}
 function savePay(id){
   const title=($('payT')?.value||'').trim();
   const amount=Math.round((parseFloat(String($('payA')?.value||'').replace(',','.'))||0)*100)/100;
   const date=$('payD')?.value||today();
   if(!title){toast('Введи название платежа');return;}
+  if(!(amount>0)){toast('Укажи сумму');return;}
   if(!A.payments)A.payments=[];
   const rep=$('payR')?.value||'none';
   const o={title,amount,date,rep,rn:rep==='custom'?Math.max(1,parseInt($('payRN')?.value)||1):undefined,ru:rep==='custom'?($('payRU')?.value||'month'):undefined,end:rep!=='none'?($('payE')?.value||undefined):undefined,note:($('payN')?.value||'').trim()};
-  if(id){const p=A.payments.find(x=>String(x.id)===String(id));if(p)Object.assign(p,o);}
+  if(o.end&&o.end<date){toast('«Повторять до» раньше первой даты');return;}
+  if(id){const p=A.payments.find(x=>String(x.id)===String(id));if(p)payEdit(p,o);}
   else A.payments.push({id:Date.now(),paid:{},...o});
   saveState();closeSheet();render();toast(id?'Сохранено':'Платёж добавлен');
+}
+// Правка платежа: оплаченное не пересчитывается задним числом
+function payEdit(p,o){
+  const ed=A._payEd,was=+p.amount||0;payFreeze(p);
+  if(ed){
+    if(o.amount!==ed.a)p.paid[ed.d]=o.amount;                       // поправили сумму этого раза
+    if(o.amount===ed.a||(ed.a!==was&&payRep(p)))o.amount=was;        // у остальных она была другая — не трогаем
+  }
+  const old={...p},same=(old.rep||'none')===o.rep&&(old.rn||0)===(o.rn||0)&&(old.ru||'')===(o.ru||'');
+  Object.assign(p,o);
+  if(same&&old.date!==o.date){
+    // небольшой сдвиг даты: k-й платёж остаётся k-м, отметки переезжают вместе с ним
+    const u=o.rep==='custom'?o.ru:o.rep,per=({week:7,month:30,year:365})[u]*(o.rn||1)||0,sh=Math.abs(new Date(o.date)-new Date(old.date))/864e5;
+    if(!payRep(o)||sh<=per/2){
+      const m={},left={...p.paid};
+      for(let k=0,last=Object.keys(left).sort().pop();last&&k<40000;k++){const d=payDate(old,k);if(!(d<=last))break;if(d in left){m[payDate(p,k)]=left[d];delete left[d];}if(!payRep(o))break;}
+      p.paid={...left,...m};
+    }
+  }
+}
+function payOff(id,v){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;payFreeze(p);if(v)p.off=1;else delete p.off;saveState();closeSheet();render();toast(v?'Повтор остановлен':'Повтор возобновлён');}
+// Удаление: у повторяющегося с историей можно оставить оплаченное
+function payDel(id){
+  const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
+  if(!payRep(p)||p.off||!Object.keys(p.paid||{}).some(d=>payIs(p,d)&&payDates(p,d,d).length)){lpDelete('pay',id,1);closeSheet();return;}
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${escH(p.title)}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
+    <button class="btn-s" onclick="payOff('${p.id}',1)">Остановить, оплаченное оставить</button>
+    <button class="wk-del-link" onclick="lpDelete('pay','${p.id}',1);closeSheet()">${ic("trash",20)}Удалить вместе с историей</button>`);
 }
 // ══════════ ЖДУ ОТВЕТА ══════════
 function waitDays(w){return Math.max(0,Math.round((new Date(today()+'T00:00:00')-new Date((w.since||today())+'T00:00:00'))/86400000));}
@@ -3174,7 +3222,8 @@ function openNewIdeaSheet(){
   showTaskSheet(false);
 }
 // ══════════ ДОЛГОЕ НАЖАТИЕ: выделить → удалить / перетащить ══════════
-function lpDelete(kind,id){
+function lpDelete(kind,id,sure){
+  if(kind==='pay'&&!sure){lpClear();payDel(id);return;}
   const names={task:'задачу',memo:'заметку',atask:'задачу по авто',svc:'запись истории',wk:'тренировку',pay:'платёж',wait:'ожидание'};
   if(!confirm('Удалить '+(names[kind]||'элемент')+'?'))return;
   if(kind==='task'){A.tasks=A.tasks.filter(t=>String(t.id)!==String(id));delete A.reminders[id];}
@@ -3245,7 +3294,7 @@ function lpActions(kind,t){
 function lpDone(kind,id,date){
   if(kind==='task'){const t=A.tasks.find(x=>String(x.id)===String(id));if(t){t.s='done';t.doneAt=today();}}
   else if(kind==='wait'){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(w){w.done=true;w.doneAt=today();wtToSteps(w);}}
-  else if(kind==='pay'){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(p){(p.paid=p.paid||{})[date]=true;}}
+  else if(kind==='pay'){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(p){p.paid=p.paid||{};if(!payIs(p,date))p.paid[date]=Math.round((+p.amount||0)*100)/100;}}
   lpSwipeClose();saveState();render();toast('Готово');
 }
 function lpSwipeClose(){

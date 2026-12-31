@@ -76,15 +76,15 @@ await p.evaluate(()=>{A.workouts=A.workouts.filter(w=>w.id!=='n1'||1)});
 // платежи
 await p.evaluate(()=>{A._pay=null;setNav('pay')});await p.waitForTimeout(300);
 const T3=()=>p.$$eval('.ppan:nth-child(2) .pt b',e=>e.map(x=>x.textContent.replace(/\s/g,' ')));
-const t3=await T3();ok('итоги месяца',t3.join('|')==='2 045,59 €|74,99 €|39,90 €',t3);
+const t3=await T3();ok('итоги месяца',t3.join('|')==='2 025,60 €|74,99 €|39,90 €',t3);
 ok('суммы над датами',(await p.$$eval('.ppan:nth-child(2) .pd small',e=>e.map(x=>x.textContent.replace(/\s/g,' ')).filter(Boolean))).join('|')==='39,90|19,99|1 245,60|780,00',0);
 await p.click('.ppan:nth-child(2) .pd.has >> nth=0');ok('отбор по дню',(await p.$$('.ppan:nth-child(2) .tc')).length===2);await S('8день');
-await p.click('.ppan:nth-child(2) [data-del="pay:4"] .tc-chk');ok('отметка оплаты',await p.evaluate(()=>A.payments[3].paid['2026-12-30']===true));
+await p.click('.ppan:nth-child(2) [data-del="pay:4"] .tc-chk');ok('отметка оплаты',await p.evaluate(()=>A.payments[3].paid['2026-12-30']===1245.5));
 await p.click('.ppan:nth-child(2) button.pt');ok('просрочено открывает нужный месяц',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Ноябрь'&&(await p.textContent('.ppan:nth-child(2) .tc-title'))==='Старый счёт');
 await p.click('.ppan:nth-child(2) [aria-label="Следующий месяц"]');await p.waitForTimeout(500);ok('стрелка листает',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Декабрь');
 {const c=await ctx.newCDPSession(p);const T=(t,x,y)=>c.send('Input.dispatchTouchEvent',{type:t,touchPoints:t==='touchEnd'?[]:[{x,y}]});await T('touchStart',330,200);for(let i=1;i<9;i++)await T('touchMove',330-i*18,200);await S('8листание');await T('touchEnd');await p.waitForTimeout(500);}
 ok('листание пальцем',(await p.textContent('.ppan:nth-child(2) .hc-d'))==='Январь 2027');await S('8январь');
-await p.click('.ppan:nth-child(2) .pn');await p.evaluate(()=>openPay(4));await p.waitForTimeout(500);await S('8форма');await p.click('#sht .btn-s');await p.waitForTimeout(400);ok('правка платежа сохраняет всё',await p.evaluate(()=>{const x=A.payments[3];return x.amount===1245.5&&x.rn===2&&x.ru==='month'&&x.end==='2027-06-30'&&x.paid['2026-12-30']===true}));
+await p.click('.ppan:nth-child(2) .pn');await p.evaluate(()=>openPay(4));await p.waitForTimeout(500);await S('8форма');await p.click('#sht .btn-s');await p.waitForTimeout(400);ok('правка платежа сохраняет всё',await p.evaluate(()=>{const x=A.payments[3];return x.amount===1245.5&&x.rn===2&&x.ru==='month'&&x.end==='2027-06-30'&&x.paid['2026-12-30']===1245.5}));
 // заметки
 await p.evaluate(()=>setNav('memos'));await p.waitForTimeout(300);ok('HTML в заметке не исполняется',!(await p.$('.mt-x b')));
 ok('кнопка скрыта у пустой заметки',await p.isHidden('#memoOk'));await p.fill('#memoInput','Быстрая');await p.evaluate(()=>render());ok('черновик переживает перерисовку',(await p.inputValue('#memoInput'))==='Быстрая');await p.click('#memoOk');
