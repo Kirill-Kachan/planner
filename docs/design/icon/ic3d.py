@@ -450,7 +450,12 @@ elif 70<=N<80:
     wall([(1.9,-1.9,2.2,'#cfe2ea',.8)] if LT else [(-2,2,2.8,'#1c4256',.9)],'#efe6d6' if LT else '#0a1a24',0,12);world('#f2f6fa' if LT else '#b4c8da',.6 if not NE else .18)
     cols=[mat(c,.3,coat=.8,emit=(1.5 if NE else 0),ecol=c)for c in(AMB,GRN,RED)]
     X0,X1,Y0,Y1=548,846,366,466
-    full=geo.tr(unary_union(geo.lanes()[0]+[box(X0,Y0,X1,Y1)]));st=1024/15;D=(st*12.5,st*1.5)
+    if N>=74:
+        AN,BO=[((44,66,92),(890,815,740)),((44,66,92),(740,815,890)),((44,66,92),(815,890,740))][N-74];LL=[]
+        for q,a_,b_ in zip((288,240,192),AN,BO):
+            up_=LineString(geo.arcpts(q,a_,180)+[(geo.CX-q,b_-18)]).buffer(18,cap_style=1,quad_segs=24)
+            lo_=LineString(geo.arcpts(q,180,360)).buffer(18,cap_style=2,quad_segs=24).difference(box(200,300,374,950)).difference(box(600,300,950,Y1+12));LL+=[(up_,lo_)]
+    full=geo.tr(unary_union(([g for p in LL for g in p] if N>=74 else geo.lanes()[0])+[box(X0,Y0,X1,Y1)]));st=1024/15;D=(st*12.5,st*1.5)
     bd=[mat(c,.35,coat=.6)for c in(('#dfe6ea','#a9cad8','#5fa3bf')if LT else('#3b5566','#34708c','#2f8db5'))]
     for i in range(15):
         for j in range(15):
@@ -458,7 +463,7 @@ elif 70<=N<80:
             if (i,j)==(12,1):continue
             if d<16 or r_<4:continue
             q=r_/1024*VW;sph((*U(x,y),q*.55),q,bd[min(2,int(t*3))],32)
-    sph((*U(*D),.12),.105,mat('#ff9a10',.2,coat=1,emit=.8,ecol='#ff8a00'),64)
+    sph((*U(*D),.12),.105,mat('#ff8f08',.25,coat=1,emit=.3,ecol='#ff7e00'),64)
     def ex(g,m,z,dp=.1,bv=.02):
         for q in(g.geoms if hasattr(g,'geoms')else[g]):
             c=bpy.data.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=dp;c.bevel_depth=bv;c.bevel_resolution=6
@@ -467,7 +472,10 @@ elif 70<=N<80:
                 for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
                 sp.use_cyclic_u=True
             o=bpy.data.objects.new('p',c);S.collection.objects.link(o);o.location=(0,0,z);c.materials.append(m)
-    if N in(70,72):
+    if N>=74:
+        for p,m in zip(LL,cols):
+            for g in p:ex(g.buffer(-3.4),m,.34)
+    elif N in(70,72):
         for g,m in zip(geo.lanes()[0],cols):ex(g.difference(box(600,300,900,Y1+12)).union(g.intersection(box(200,0,900,300))).buffer(-3.4),m,.34)
     else:
         for r_,m in zip((288,240,192),cols):
