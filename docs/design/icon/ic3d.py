@@ -440,6 +440,46 @@ elif 60<=N<70:
             for p in q:sph((*U(*p),.12),.102,m,48)
         for p in Bz:sph((*U(*p),.14),.112,cols[3],48)
     area((-4,5,6),3,560,'#f4f8ff');area((4,-3,5),3,120,'#ffdcb8');cam((0,-1.3,12),(0,0,.12),82)
+elif 70<=N<80:
+    # объём выбранной сборки: 70 плоские дорожки, 71 трубки, 72 светлый, 73 неон
+    sys.path.insert(0,'/home/claude/icon');import geo
+    from shapely.geometry import box,Point,LineString
+    from shapely.ops import unary_union
+    VW=5.2;U=lambda x,y:((x-512)/1024*VW,(512-y)/1024*VW);k_=.96/1024*VW
+    LT=N==72;NE=N==73;AMB,GRN,RED='#ffab2b','#2fbf9b','#ff4f30'
+    wall([(1.9,-1.9,2.2,'#cfe2ea',.8)] if LT else [(-2,2,2.8,'#1c4256',.9)],'#efe6d6' if LT else '#0a1a24',0,12);world('#f2f6fa' if LT else '#b4c8da',.6 if not NE else .18)
+    cols=[mat(c,.3,coat=.8,emit=(1.5 if NE else 0),ecol=c)for c in(AMB,GRN,RED)]
+    X0,X1,Y0,Y1=548,846,366,466
+    full=geo.tr(unary_union(geo.lanes()[0]+[box(X0,Y0,X1,Y1)]));st=1024/15;D=(st*12.5,st*1.5)
+    bd=[mat(c,.35,coat=.6)for c in(('#dfe6ea','#a9cad8','#5fa3bf')if LT else('#3b5566','#34708c','#2f8db5'))]
+    for i in range(15):
+        for j in range(15):
+            x=(i+.5)*st;y=(j+.5)*st;d=full.distance(Point(x,y));t=max(0,min(1,(x+y-820)/1150));r_=min(6+t**1.2*25,d-8,st*.46)
+            if (i,j)==(12,1):continue
+            if d<16 or r_<4:continue
+            q=r_/1024*VW;sph((*U(x,y),q*.55),q,bd[min(2,int(t*3))],32)
+    sph((*U(*D),.12),.105,mat('#ff9a10',.2,coat=1,emit=.8,ecol='#ff8a00'),64)
+    def ex(g,m,z,dp=.1,bv=.02):
+        for q in(g.geoms if hasattr(g,'geoms')else[g]):
+            c=bpy.data.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=dp;c.bevel_depth=bv;c.bevel_resolution=6
+            for rg in[q.exterior,*q.interiors]:
+                P=[U(*geo.T(*p))for p in list(rg.simplify(.15).coords)[:-1]];sp=c.splines.new('POLY');sp.points.add(len(P)-1)
+                for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
+                sp.use_cyclic_u=True
+            o=bpy.data.objects.new('p',c);S.collection.objects.link(o);o.location=(0,0,z);c.materials.append(m)
+    if N in(70,72):
+        for g,m in zip(geo.lanes()[0],cols):ex(g.difference(box(600,300,900,Y1+12)).union(g.intersection(box(200,0,900,300))).buffer(-3.4),m,.34)
+    else:
+        for r_,m in zip((288,240,192),cols):
+            P1=[(CX_,y)for CX_,y in geo.arcpts(r_,50,180)]+[(geo.CX-r_,870)]
+            tube([(*U(*geo.T(*p)),.3)for p in P1],19*k_,m)
+            lo=360-math.degrees(math.asin((Y1+30-geo.CY)/r_));P2=[p for p in geo.arcpts(r_,184,lo)if p[0]>374+20 or p[1]<0]
+            P2=[p for p in P2 if p[1]>geo.CY];tube([(*U(*geo.T(*p)),.3)for p in P2],19*k_,m)
+    cyy=(Y0+Y1)/2;ln=LineString([(X0+50,cyy),(X1-50,cyy)])
+    ex(ln.buffer(47,quad_segs=40),mat('#143040' if LT else '#fff6e8',.3,coat=.8,emit=.5 if NE else 0,ecol='#fff0d8'),.36,.12,.02)
+    kx,ky=U(*geo.T(X1-50,cyy));bpy.ops.mesh.primitive_cylinder_add(radius=37*k_,depth=.16,location=(kx,ky,.56),vertices=160);o=bpy.context.object;o.data.materials.append(mat('#ff9a14',.22,coat=1,emit=.9 if NE else .15,ecol='#ff8a00'));q=o.modifiers.new('b','BEVEL');q.width=.04;q.segments=6;q.limit_method='ANGLE';sm(o);o.modifiers.new('w','WEIGHTED_NORMAL')
+    e=.18 if NE else 1
+    area((-4,5,6),3,620*e,'#f8fbff');area((4,-3,5),3,150*e,'#ffdcb8');cam((0,-1.3,12),(0,0,.12),82)
 r=S.render;r.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=10;S.cycles.caustics_refractive=False;S.cycles.caustics_reflective=False;S.cycles.device='CPU'
 r.resolution_x=r.resolution_y=RES;r.resolution_percentage=100;r.image_settings.file_format='PNG'
 S.view_settings.view_transform='Khronos PBR Neutral'
