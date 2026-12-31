@@ -344,7 +344,7 @@ elif 30<=N<40:
         world('#ffd9c4',.75);wall([(-1.8,1.8,2.8,'#ffd2c0',.9)],'#ff9f8a',0,14);f_=mat('#ff4f2a',.13,1)
         puff('G',-.86,.42,3.6,f_,.14);puff('O',.82,-.42,3.5,mat('#ffb02a',.13,1),-.1).location.z=.12
         area((-4,4,4),1.6,520,'#ffffff');area((4,3,3),1.2,360,'#fff0d0',sy=5);area((-5,-3,2.5),1.4,260,'#ff9ad0',sy=5);area((3,-5,3),1.4,220,'#8fc8ff',sy=4);cam((0,-1.6,11.8),(0,0,.2),84)
-elif N>=48:
+elif 48<=N<60:
     import numpy as np
     from shapely.geometry import LineString,Point,Polygon
     from shapely.ops import unary_union
@@ -400,6 +400,46 @@ elif N>=48:
         sph((C[0],C[1],.35),.5,mat('#ff9a1a',.4,emit=.7,ecol='#ff9416'));l=bpy.data.lights.new('p','POINT');l.energy=130;l.color=lin('#ffb45a')[:3];l.shadow_soft_size=.4;o=bpy.data.objects.new('p',l);S.collection.objects.link(o);o.location=(C[0],C[1],.35);bpy.data.objects['Sphere'].visible_shadow=False
         a=math.radians(46);sph((C[0]+R_*math.cos(a),C[1]+R_*math.sin(a),.35),.34,mat('#2f9be0',.3,coat=1))
         area((-4,5,6),2.5,520,'#fff2e0',sy=4);area((4,-3,4),2.5,220,'#8fb8ff');area((-5,-3,3),2,160,'#ffb070');cam((0,-1.6,11.7),(0,0,.15),77)
+elif 60<=N<70:
+    # 60-62 бусины на фоне + объёмный знак (цвета 1,2,5); 63,64 знак из бусин (2,5)
+    sys.path.insert(0,'/home/claude/icon');import geo;from flat5 import V
+    VW=5.2;U=lambda x,y:((x-512)/1024*VW,(512-y)/1024*VW)
+    v=V[{60:0,61:1,62:4,63:1,64:4,65:14}[N]];LT=N==65;gph=v[0]=='Графит'
+    wall([(1.6,1.6,1.7,'#ffd9a0',.8)] if LT else [(1.6,1.6,2.0,'#6b3d12',.75),(-2,2,2.6,v[1][0],.9)],'#e6eaed' if LT else v[1][1],0,12);world('#eef4fa' if LT else '#b4c8da',.55)
+    dk=mat('#f4f6f8' if LT else '#59626b' if gph else '#4a5c6b',.34,coat=.6);hot=mat('#ff9a10',.2,coat=1,emit=.42,ecol='#ff8a00')
+    cols=[mat(c,.28,coat=.8)for c in v[2:6]]
+    def lamp(x,y,z,e):
+        l=bpy.data.lights.new('p','POINT');l.energy=e;l.color=lin('#ffa53a')[:3];l.shadow_soft_size=.25;o=bpy.data.objects.new('p',l);S.collection.objects.link(o);o.location=(x,y,z);o.visible_glossy=False
+    if N<63 or LT:
+        n=8;st=VW/n
+        for i in range(-1,n+1):
+            for j in range(-1,n+1):
+                x=(i-(n-1)/2)*st;y=(j-(n-1)/2)*st
+                if(i,j)==(6,6):
+                    sph((x,y,.42),.32,hot).visible_shadow=False;lamp(x,y,.5,42)
+                else:sph((x,y,.1),.15,dk,48)
+        L_,B_=geo.lanes()
+        def ex(g,m):
+            for q in(g.geoms if hasattr(g,'geoms')else[g]):
+                c=bpy.data.curves.new('p','CURVE');c.dimensions='2D';c.fill_mode='BOTH';c.extrude=.09;c.bevel_depth=.02;c.bevel_resolution=5
+                for rg in[q.exterior,*q.interiors]:
+                    P=[U(*geo.T(*p))for p in list(rg.simplify(.15).coords)[:-1]];sp=c.splines.new('POLY');sp.points.add(len(P)-1)
+                    for a,k in zip(sp.points,P):a.co=(k[0],k[1],0,1)
+                    sp.use_cyclic_u=True
+                o=bpy.data.objects.new('p',c);S.collection.objects.link(o);o.location=(0,0,.5);c.materials.append(m)
+        for g,m in zip(L_+[B_],cols):ex(g.buffer(-3.4),m)
+    else:
+        from shapely.ops import unary_union
+        from shapely.geometry import Point
+        D,Bz=geo.lanedots(44);L_,B_=geo.lanes();F=geo.tr(unary_union(L_+[B_]));n=17
+        for i in range(n):
+            for j in range(n):
+                x=(i+.5)*1024/n;y=(j+.5)*1024/n
+                if F.distance(Point(x,y))>27:p=U(x,y);sph((*p,.04),.062,dk,32)
+        for q,m in zip(D,cols):
+            for p in q:sph((*U(*p),.12),.102,m,48)
+        for p in Bz:sph((*U(*p),.14),.112,cols[3],48)
+    area((-4,5,6),3,560,'#f4f8ff');area((4,-3,5),3,120,'#ffdcb8');cam((0,-1.3,12),(0,0,.12),82)
 r=S.render;r.engine='CYCLES';S.cycles.samples=SMP;S.cycles.use_denoising=True;S.cycles.max_bounces=10;S.cycles.transmission_bounces=10;S.cycles.caustics_refractive=False;S.cycles.caustics_reflective=False;S.cycles.device='CPU'
 r.resolution_x=r.resolution_y=RES;r.resolution_percentage=100;r.image_settings.file_format='PNG'
 S.view_settings.view_transform='Khronos PBR Neutral'
