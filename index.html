@@ -817,6 +817,11 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .scr #stb{-webkit-mask-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 55%,transparent);mask-image:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.5) 55%,transparent)}
 .we-r b span svg{display:inline-block;vertical-align:-1px;margin-right:6px}
 .toast{top:calc(var(--sat) + 10px)}
+/* Шапка окна всегда под рукой: за неё окно смахивают вниз */
+.sht{overscroll-behavior:contain}
+.sht-hdr{position:sticky;top:0;z-index:4;padding-top:26px}
+.sht-hdr::before{content:'';position:absolute;left:50%;top:9px;width:38px;height:5px;margin-left:-19px;border-radius:3px;background:var(--bg4)}
+.scd .sht-hdr{background:rgba(var(--shc),.9);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--bd)}
 </style>
 </head>
 <body>
@@ -1074,7 +1079,7 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 3';
+const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 4';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 // Затемнение под часами только при прокрутке
 document.addEventListener('scroll',e=>{if(e.target.id==='app')document.body.classList.toggle('scr',e.target.scrollTop>6);},{capture:true,passive:true});
@@ -3530,7 +3535,7 @@ async function fetchWeather(force){
 // SHEET / MISC
 // ═══════════════════════════════════════════════════════════
 function openSheet(html){
-  $('sht').innerHTML='<div class="sh"></div>'+html;
+  $('sht').innerHTML=html;$('sht').classList.remove('scd');
   $('ovl').classList.add('on');
   setTimeout(()=>{$('sht').scrollTop=0;},50);
 }
@@ -3668,7 +3673,30 @@ function bind(){
     el.addEventListener('click',()=>{A.selDate=el.dataset.dt;A.flt='all';A._noAnim=1;render();A._noAnim=0;});
   });
 }
-$('ovl').addEventListener('click',e=>{if(e.target===$('ovl')){if($('exList')&&$('wDate'))minimizeWorkout();else closeSheet();}});
+$('ovl').addEventListener('click',e=>{if(e.target===$('ovl'))sheetAway();});
+// Свайп вниз: тренировку сворачивает, остальные окна закрывает.
+// За шапку — всегда; у тренировки ещё и с любого места, если форма прокручена до начала
+function wkFormOpen(){return !!($('exList')&&$('wDate'));}
+function sheetAway(){if(wkFormOpen()){if(document.activeElement)document.activeElement.blur();minimizeWorkout();}else closeSheet();}
+let _sd=null;
+(()=>{const el=$('sht'),rest=()=>{el.style.transition='';el.style.transform='';};
+  el.addEventListener('scroll',()=>el.classList.toggle('scd',el.scrollTop>2),{passive:true});
+  el.addEventListener('touchstart',e=>{
+    _sd=null;if(e.touches.length!==1||!$('ovl').classList.contains('on'))return;
+    const hdr=e.target.closest('.sht-hdr');
+    if(!hdr&&!(wkFormOpen()&&el.scrollTop<=0))return;
+    _sd={x:e.touches[0].clientX,y:e.touches[0].clientY,t:Date.now(),on:false,dy:0};
+  },{passive:true});
+  el.addEventListener('touchmove',e=>{
+    const d=_sd;if(!d)return;if(e.touches.length!==1){_sd=null;rest();return;}
+    const dx=e.touches[0].clientX-d.x,dy=e.touches[0].clientY-d.y;
+    if(!d.on){if(dy<=0||Math.abs(dx)>dy){if(Math.abs(dx)>6||dy<-3)_sd=null;return;}if(e.cancelable)e.preventDefault();if(dy<7)return;d.on=true;el.style.transition='none';}
+    if(e.cancelable)e.preventDefault();
+    d.dy=Math.max(0,dy);el.style.transform='translateY('+d.dy+'px)';
+  },{passive:false});
+  const end=ok=>{const d=_sd;_sd=null;if(!d||!d.on)return;const v=d.dy/Math.max(1,Date.now()-d.t);rest();const wk=wkFormOpen();if(ok&&(d.dy>(wk?44:70)||(d.dy>(wk?16:26)&&v>(wk?.18:.35))))sheetAway();};
+  el.addEventListener('touchend',()=>end(true),{passive:true});el.addEventListener('touchcancel',()=>end(false),{passive:true});
+})();
 $('fab').innerHTML=ic('plus',24);
 
 // ═══════════════════════════════════════════════════════════
