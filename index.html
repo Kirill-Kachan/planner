@@ -738,12 +738,15 @@ body[data-theme="light"] .sht{--bg2:rgba(255,255,255,.75);--bg3:rgba(13,26,34,.0
 .pts{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:8px;padding:8px 8px 12px}
 .pt{display:grid;grid-template-columns:auto 1fr;gap:1px 5px;text-align:left;color:var(--tx);min-width:0}.pt span{display:flex}.pt small{font-size:13px;line-height:18px;color:var(--t2)}.pt b{grid-column:1/-1;font-size:16.5px;line-height:21px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pg7{display:grid;grid-template-columns:repeat(7,1fr)}.pw{font-size:12.5px;color:var(--t2);text-align:center}
-.pd{height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--tx)}
+.pd{min-height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;color:var(--tx)}
 .pd small{height:14px;margin-bottom:4px;font-size:11px;line-height:13px;font-weight:600;letter-spacing:-.02em;white-space:nowrap;font-variant-numeric:tabular-nums}
 .pd b{width:32px;height:32px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:15.5px;font-weight:600;font-variant-numeric:tabular-nums}
 .pd.has small{color:var(--act)}.pd.late small{color:var(--red)}.pd.ok small{color:var(--grn)}
 .pd.has b{background:var(--acc);color:var(--on)}.pd.late b{background:var(--red);color:var(--on)}.pd.ok b{background:var(--grn);color:var(--on)}
 [data-theme="light"] .pd.late b,[data-theme="light"] .pd.ok b{color:#fff}
+/* часть дня оплачена: обе суммы и кружок пополам */
+.pd small.g{color:var(--grn)!important;margin-bottom:0}.pd.mix{padding-top:4px}
+.pd.mix b{background:linear-gradient(90deg,var(--grn) 50%,var(--mx) 50%)}.pd.mix.late{--mx:var(--red)}.pd.mix.has{--mx:var(--acc)}
 .pd.tod b{box-shadow:inset 0 0 0 1.5px var(--tx)}.pd.tod:not(.has):not(.late):not(.ok) b{background:var(--tx);color:var(--bg)}
 .pd.sel b{outline:2px solid var(--tx);outline-offset:2px}
 .btn-sec{height:50px;border-radius:25px;font-size:16px;font-weight:600;border:0;background:var(--bg3);color:var(--tx)}
@@ -1071,7 +1074,7 @@ const THEMES={
   w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
   night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 2';
+const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 3';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 // Затемнение под часами только при прокрутке
 document.addEventListener('scroll',e=>{if(e.target.id==='app')document.body.classList.toggle('scr',e.target.scrollTop>6);},{capture:true,passive:true});
@@ -1522,8 +1525,8 @@ function payPanel(){
   const cell=(n)=>n>=10000?fmtNum(Math.round(n)):fmtMoney(n).replace(' €','').replace('\u00a0€','');
   let cal='<i></i>'.repeat((first.getDay()+6)%7);
   for(let d=1;d<=dim;d++){
-    const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],left=open(l),c=!l.length?'':left.length?(ds<tod?' late':' has'):' ok',v=sum(left.length?left:l);
-    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+(left.length?ds<tod?'просрочено ':'к оплате ':'оплачено ')+fmtMoney(v):''}" onclick="payPickDay('${ds}')"><small>${l.length?cell(v):''}</small><b>${d}</b></button>`;
+    const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],left=open(l),c=!l.length?'':left.length?(ds<tod?' late':' has')+(left.length<l.length?' mix':''):' ok',v=sum(left.length?left:l),pv=left.length&&left.length<l.length?sum(l.filter(paid)):0;
+    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+(left.length?ds<tod?'просрочено ':'к оплате ':'оплачено ')+fmtMoney(v)+(pv?', оплачено '+fmtMoney(pv):''):''}" onclick="payPickDay('${ds}')">${pv?`<small class="g">${cell(pv)}</small>`:''}<small>${l.length?cell(v):''}</small><b>${d}</b></button>`;
   }
   const tot=(i,l,v,c,go)=>`<${go?'button onclick="'+go+'"':'div'} class="pt"><span style="color:${c}">${ic(i,18)}</span><small>${l}</small><b>${v}</b></${go?'button':'div'}>`;
   let h=`<div class="hc"><div class="hc-t"><div class="pm"><button onclick="payGo(-1)" aria-label="Прошлый месяц">${ic('left',19)}</button><span class="hc-d">${RUMF[first.getMonth()]}${y!==+tod.slice(0,4)?' '+y:''}</span><button onclick="payGo(1)" aria-label="Следующий месяц">${ic('right',19)}</button></div><button class="pn" onclick="payToday()">Сегодня</button></div>
