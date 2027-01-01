@@ -851,6 +851,29 @@ const DEFAULT_CATS=[
   {id:'questions',l:'Вопросы',       c:'#64b5f6',bg:'rgba(100,181,246,.13)',parent:'work'},
   {id:'finance',  l:'Финансы',       c:'#ffd54f',bg:'rgba(255,213,79,.13)', parent:'work'},
 ];
+// ══════════ ЯЗЫК ══════════
+// Ключ — русская надпись. Словарь собирает docs/design/i18n.py из i18n.txt; нет перевода — остаётся русский.
+// Записи пользователя не переводятся. Смена языка перезапускает страницу, поэтому T() можно звать и в константах.
+/*I18N*/const TR={"Высокий":["Високий","Hoch","High"],"Средний":["Середній","Mittel","Medium"],"Низкий":["Низький","Niedrig","Low"],"Инфо":["Інфо","Info","Info"],"К выполнению":["До виконання","Offen","To do"],"В процессе":["У процесі","In Arbeit","In progress"],"Ожидаю ответа":["Чекаю відповіді","Warte auf Antwort","Waiting for reply"],"Выполнено":["Виконано","Erledigt","Done"],"Просрочено":["Прострочено","Überfällig","Overdue"],"Вс":["Нд","So","Sun"],"Пн":["Пн","Mo","Mon"],"Вт":["Вт","Di","Tue"],"Ср":["Ср","Mi","Wed"],"Чт":["Чт","Do","Thu"],"Пт":["Пт","Fr","Fri"],"Сб":["Сб","Sa","Sat"],"Воскресенье":["Неділя","Sonntag","Sunday"],"Понедельник":["Понеділок","Montag","Monday"],"Вторник":["Вівторок","Dienstag","Tuesday"],"Среда":["Середа","Mittwoch","Wednesday"],"Четверг":["Четвер","Donnerstag","Thursday"],"Пятница":["П’ятниця","Freitag","Friday"],"Суббота":["Субота","Samstag","Saturday"],"января":["січня","Januar","January"],"февраля":["лютого","Februar","February"],"марта":["березня","März","March"],"апреля":["квітня","April","April"],"мая":["травня","Mai","May"],"июня":["червня","Juni","June"],"июля":["липня","Juli","July"],"августа":["серпня","August","August"],"сентября":["вересня","September","September"],"октября":["жовтня","Oktober","October"],"ноября":["листопада","November","November"],"декабря":["грудня","Dezember","December"],"Январь":["Січень","Januar","January"],"Февраль":["Лютий","Februar","February"],"Март":["Березень","März","March"],"Апрель":["Квітень","April","April"],"Май":["Травень","Mai","May"],"Июнь":["Червень","Juni","June"],"Июль":["Липень","Juli","July"],"Август":["Серпень","August","August"],"Сентябрь":["Вересень","September","September"],"Октябрь":["Жовтень","Oktober","October"],"Ноябрь":["Листопад","November","November"],"Декабрь":["Грудень","Dezember","December"],"Янв":["січ.","Jan.","Jan"],"Фев":["лют.","Feb.","Feb"],"Мар":["бер.","März","Mar"],"Апр":["квіт.","Apr.","Apr"],"Июн":["черв.","Juni","Jun"],"Июл":["лип.","Juli","Jul"],"Авг":["серп.","Aug.","Aug"],"Сен":["вер.","Sept.","Sep"],"Окт":["жовт.","Okt.","Oct"],"Ноя":["лист.","Nov.","Nov"],"Дек":["груд.","Dez.","Dec"],"янв.":["січ.","Jan.","Jan"],"февр.":["лют.","Feb.","Feb"],"мар.":["бер.","März","Mar"],"апр.":["квіт.","Apr.","Apr"],"авг.":["серп.","Aug.","Aug"],"сент.":["вер.","Sept.","Sep"],"окт.":["жовт.","Okt.","Oct"],"нояб.":["лист.","Nov.","Nov"],"дек.":["груд.","Dez.","Dec"],"пн":["пн","Mo","Mon"],"вт":["вт","Di","Tue"],"ср":["ср","Mi","Wed"],"чт":["чт","Do","Thu"],"пт":["пт","Fr","Fri"],"сб":["сб","Sa","Sat"],"вс":["нд","So","Sun"],"Сегодня":["Сьогодні","Heute","Today"],"Завтра":["Завтра","Morgen","Tomorrow"],"Вчера":["Учора","Gestern","Yesterday"],"сегодня":["сьогодні","heute","today"],"ур.":["рів.","St.","lvl"],"мин":["хв","Min.","min"],"Не сохранилось: на телефоне нет места":["Не збережено: на телефоні немає місця","Nicht gespeichert: kein Speicherplatz frei","Not saved: no storage left on the phone"],"Сумерки":["Сутінки","Dämmerung","Dusk"],"Море":["Море","Meer","Sea"],"Лес":["Ліс","Wald","Forest"],"Сирень":["Бузок","Flieder","Lilac"],"Тёмная":["Темна","Dunkel","Dark"],"Светлая":["Світла","Hell","Light"],"Как на телефоне":["Як на телефоні","Wie auf dem Handy","Same as phone"],"По мышцам":["За м’язами","Nach Muskeln","By muscle"],"7 дн.":["7 дн.","7 T.","7 days"],"30 дн.":["30 дн.","30 T.","30 days"],"3 мес.":["3 міс.","3 Mon.","3 mo"],"Всё":["Усе","Alles","All"],"новое":["нове","neu","new"],"упр.":["впр.","Üb.","ex."],"Тренировок нет":["Тренувань немає","Keine Trainings","No workouts"],"По упражнениям":["За вправами","Nach Übungen","By exercise"],"Поиск":["Пошук","Suche","Search"],"Не найдено":["Не знайдено","Nichts gefunden","Not found"],"кг":["кг","kg","kg"],"Кг":["Кг","kg","Kg"],"т":["т","t","t"],"км":["км","km","km"],"повт.":["повт.","Wdh.","reps"],"Мышца":["М’яз","Muskel","Muscle"],"ежедневно":["щодня","täglich","daily"],"еженедельно":["щотижня","wöchentlich","weekly"],"ежемесячно":["щомісяця","monatlich","monthly"],"ежегодно":["щороку","jährlich","yearly"],"каждые":["кожні","alle","every"],"Каждые":["Кожні","Alle","Every"],"дн.":["дн.","T.","days"],"нед.":["тиж.","Wo.","wk"],"мес.":["міс.","Mon.","mo"],"г.":["р.","J.","yr"],"просрочено":["прострочено","überfällig","overdue"],"к оплате":["до сплати","offen","to pay"],"оплачено":["сплачено","bezahlt","paid"],"Оплачено":["Сплачено","Bezahlt","Paid"],"Прошлый месяц":["Минулий місяць","Voriger Monat","Previous month"],"Следующий месяц":["Наступний місяць","Nächster Monat","Next month"],"Платежей нет":["Платежів немає","Keine Zahlungen","No payments"],"из":["з","von","of"],"повтор остановлен":["повтор зупинено","Wiederholung beendet","repeat stopped"],"до":["до","bis","until"],"до#n":["до","bis","up to"],"Повтор уже остановлен или перенесён. Убрать этот платёж из истории?":["Повтор уже зупинено або перенесено. Прибрати цей платіж з історії?","Die Wiederholung wurde beendet oder verschoben. Diese Zahlung aus dem Verlauf entfernen?","The repeat was stopped or moved. Remove this payment from history?"],"Платёж":["Платіж","Zahlung","Payment"],"Новый платёж":["Новий платіж","Neue Zahlung","New payment"],"Первый раз":["Перший раз","Erstes Mal","First time"],"Дата":["Дата","Datum","Date"],"Один раз":["Один раз","Einmalig","Once"],"Каждый день":["Щодня","Jeden Tag","Every day"],"Каждую неделю":["Щотижня","Jede Woche","Every week"],"Каждый месяц":["Щомісяця","Jeden Monat","Every month"],"Каждый год":["Щороку","Jedes Jahr","Every year"],"Свой период…":["Свій період…","Eigener Zeitraum…","Custom…"],"Сохранить":["Зберегти","Speichern","Save"],"Добавить платёж":["Додати платіж","Zahlung hinzufügen","Add payment"],"Возобновить повтор":["Відновити повтор","Wiederholung fortsetzen","Resume repeat"],"Удалить платёж":["Видалити платіж","Zahlung löschen","Delete payment"],"Закрыть":["Закрити","Schließen","Close"],"Что платить":["Що сплатити","Wofür","What for"],"Например: аренда":["Наприклад: оренда","Zum Beispiel: Miete","For example: rent"],"Сумма, €":["Сума, €","Betrag, €","Amount, €"],"Повтор":["Повтор","Wiederholung","Repeat"],"Повторять до":["Повторювати до","Wiederholen bis","Repeat until"],"Заметка":["Нотатка","Notiz","Note"],"Кому, номер счёта…":["Кому, номер рахунку…","Empfänger, Kontonummer…","Payee, account number…"],"Введи название платежа":["Введи назву платежу","Gib einen Namen ein","Enter a payment name"],"Укажи сумму":["Вкажи суму","Gib einen Betrag ein","Enter an amount"],"«Повторять до» раньше первой даты":["«Повторювати до» раніше першої дати","„Wiederholen bis“ liegt vor dem ersten Datum","“Repeat until” is before the first date"],"Сохранено":["Збережено","Gespeichert","Saved"],"Платёж добавлен":["Платіж додано","Zahlung hinzugefügt","Payment added"],"Повтор остановлен":["Повтор зупинено","Wiederholung beendet","Repeat stopped"],"Повтор возобновлён":["Повтор відновлено","Wiederholung fortgesetzt","Repeat resumed"],"Остановить, оплаченное оставить":["Зупинити, сплачене залишити","Beenden, Bezahltes behalten","Stop, keep paid ones"],"Удалить вместе с историей":["Видалити разом з історією","Mit Verlauf löschen","Delete with history"],"История":["Історія","Verlauf","History"],"Жду ответа":["Чекаю відповіді","Warte auf","Waiting for"],"Добавить":["Додати","Hinzufügen","Add"],"Снова жду":["Знову чекаю","Warte wieder","Waiting again"],"Ответ получен":["Відповідь отримано","Antwort erhalten","Reply received"],"Удалить":["Видалити","Löschen","Delete"],"От кого":["Від кого","Von wem","From whom"],"Компания, человек, ведомство":["Компанія, людина, установа","Firma, Person, Behörde","Company, person, office"],"Что жду":["Що чекаю","Worauf","What for"],"Письмо, решение, деньги":["Лист, рішення, гроші","Brief, Bescheid, Geld","Letter, decision, money"],"Этап":["Етап","Stand","Stage"],"Документы отправлены":["Документи надіслано","Unterlagen verschickt","Documents sent"],"Жду с":["Чекаю з","Warte seit","Waiting since"],"Укажи, от кого или что ждёшь":["Вкажи, від кого або що чекаєш","Gib an, von wem oder worauf du wartest","Enter who or what you are waiting for"],"Добавлено":["Додано","Hinzugefügt","Added"],"Добавлено:":["Додано:","Hinzugefügt:","Added:"],"Отмечено: ответ получен":["Позначено: відповідь отримано","Markiert: Antwort erhalten","Marked as received"],"Задачи":["Завдання","Aufgaben","Tasks"],"Спорт":["Спорт","Sport","Workouts"],"Платежи":["Платежі","Zahlungen","Payments"],"Заметки":["Нотатки","Notizen","Notes"],"Авто":["Авто","Auto","Car"],"Статистика":["Статистика","Statistik","Statistics"],"Настройки":["Налаштування","Einstellungen","Settings"],"Все":["Усі","Alle","All"],"Дальше":["Далі","Später","Later"],"Готово сегодня":["Готово сьогодні","Heute erledigt","Done today"],"Запланировано":["Заплановано","Geplant","Planned"],"Без срока":["Без терміну","Ohne Termin","No due date"],"Готово":["Готово","Fertig","Done"],"Всё готово":["Усе готово","Alles erledigt","All done"],"Пусто":["Порожньо","Leer","Empty"],"Обновить погоду":["Оновити погоду","Wetter aktualisieren","Refresh weather"],"Прошлая неделя":["Минулий тиждень","Vorige Woche","Previous week"],"Следующая неделя":["Наступний тиждень","Nächste Woche","Next week"],"Готово. Приоритет:":["Готово. Пріоритет:","Erledigt. Priorität:","Done. Priority:"],"подх · разн.":["підх · різн.","Sätze · versch.","sets · mixed"],"Тренировка":["Тренування","Training","Workout"],"Лучше прошлой":["Краще за минуле","Besser als zuletzt","Better than last time"],"Слабее прошлой":["Слабше за минуле","Schwächer als zuletzt","Weaker than last time"],"пред.":["попер.","zuvor","prev."],"всего":["усього","gesamt","total"],"Изменить":["Змінити","Bearbeiten","Edit"],"Прошлый период":["Минулий період","Voriger Zeitraum","Previous period"],"Нед.":["Тиж.","Wo.","Wk"],"Мес.":["Міс.","Mon.","Mo"],"Год":["Рік","Jahr","Year"],"объём":["об’єм","Volumen","volume"],"мышцы":["м’язи","Muskeln","muscles"],"Эта неделя":["Цей тиждень","Diese Woche","This week"],"Тренировок пока нет":["Тренувань поки немає","Noch keine Trainings","No workouts yet"],"Задача":["Завдання","Aufgabe","Task"],"Ремонт":["Ремонт","Reparatur","Repair"],"Замена":["Заміна","Austausch","Replacement"],"обслуживание":["обслуговування","Wartung","service"],"Обслуживание":["Обслуговування","Wartung","Service"],"Задач нет":["Завдань немає","Keine Aufgaben","No tasks"],"История обслуживания":["Історія обслуговування","Wartungsverlauf","Service history"],"Описание":["Опис","Beschreibung","Description"],"Что нужно сделать?":["Що потрібно зробити?","Was ist zu tun?","What needs to be done?"],"Тип":["Тип","Art","Type"],"Приоритет":["Пріоритет","Priorität","Priority"],"Задача по авто":["Завдання по авто","Auto-Aufgabe","Car task"],"Пробег, км":["Пробіг, км","Kilometerstand, km","Mileage, km"],"Выполнено, в историю":["Виконано, в історію","Erledigt, in den Verlauf","Done, move to history"],"Записано в историю":["Записано в історію","Im Verlauf gespeichert","Saved to history"],"Удалить задачу?":["Видалити завдання?","Aufgabe löschen?","Delete task?"],"Удалено":["Видалено","Gelöscht","Deleted"],"Удалено:":["Видалено:","Gelöscht:","Deleted:"],"Новая задача":["Нове завдання","Neue Aufgabe","New task"],"Введи описание":["Введи опис","Gib eine Beschreibung ein","Enter a description"],"Задача добавлена":["Завдання додано","Aufgabe hinzugefügt","Task added"],"Работы":["Роботи","Arbeiten","Work done"],"Удалить запись?":["Видалити запис?","Eintrag löschen?","Delete entry?"],"Неделя":["Тиждень","Woche","Week"],"Месяц":["Місяць","Monat","Month"],"закрыто":["закрито","erledigt","closed"],"выполнено":["виконано","fertig","done"],"добавлено":["додано","neu","added"],"активных":["активних","offen","active"],"ещё не было":["ще не було","noch keine","none yet"],"Назад":["Назад","Zurück","Back"],"Тема":["Тема","Design","Theme"],"Светлая или тёмная":["Світла або темна","Hell oder dunkel","Light or dark"],"Прозрачность":["Прозорість","Transparenz","Transparency"],"Размытие":["Розмиття","Unschärfe","Blur"],"Язык":["Мова","Sprache","Language"],"Резервная копия":["Резервна копія","Sicherungskopie","Backup"],"Копии ещё не было":["Копії ще не було","Noch keine Kopie","No backup yet"],"Последняя:":["Остання:","Letzte:","Last:"],"Напоминать":["Нагадувати","Erinnern","Remind me"],"Раз в 7 дней":["Раз на 7 днів","Alle 7 Tage","Every 7 days"],"Задачи, тренировки, платежи, заметки, авто":["Завдання, тренування, платежі, нотатки, авто","Aufgaben, Trainings, Zahlungen, Notizen, Auto","Tasks, workouts, payments, notes, car"],"Скачать копию":["Завантажити копію","Kopie herunterladen","Download backup"],"Восстановить из файла":["Відновити з файлу","Aus Datei wiederherstellen","Restore from file"],"Старше недели":["Старші за тиждень","Älter als eine Woche","Older than a week"],"Старше месяца":["Старші за місяць","Älter als ein Monat","Older than a month"],"Старше 3 месяцев":["Старші за 3 місяці","Älter als 3 Monate","Older than 3 months"],"Старше полугода":["Старші за пів року","Älter als ein halbes Jahr","Older than 6 months"],"Старше года":["Старші за рік","Älter als ein Jahr","Older than a year"],"Все выполненные":["Усі виконані","Alle erledigten","All completed"],"Выполненные":["Виконані","Erledigte","Completed"],"Удалить {x}":["Видалити {x}","{x} löschen","Delete {x}"],"Удалить {x}?":["Видалити {x}?","{x} löschen?","Delete {x}?"],"Удалять нечего":["Немає що видаляти","Nichts zu löschen","Nothing to delete"],"Нечего удалять":["Немає що видаляти","Nichts zu löschen","Nothing to delete"],"О приложении":["Про застосунок","Über die App","About"],"Версия":["Версія","Version","Version"],"Тренировки":["Тренування","Trainings","Workouts"],"Погода: Open-Meteo":["Погода: Open-Meteo","Wetter: Open-Meteo","Weather: Open-Meteo"],"Лицензии":["Ліцензії","Lizenzen","Licences"],"Уведомления":["Сповіщення","Mitteilungen","Notifications"],"Включены":["Увімкнено","Ein","On"],"Выключены":["Вимкнено","Aus","Off"],"Типы тренировок":["Типи тренувань","Trainingsarten","Workout types"],"Вернуть старую историю":["Повернути стару історію","Alten Verlauf zurückholen","Restore old history"],"Общие":["Загальні","Allgemein","General"],"Данные":["Дані","Daten","Data"],"Вся история уже на месте":["Уся історія вже на місці","Der ganze Verlauf ist schon da","All history is already here"],"Добавить {x} из старых записей? Имеющиеся не изменятся.":["Додати {x} зі старих записів? Наявні не зміняться.","{x} aus alten Einträgen hinzufügen? Vorhandene bleiben unverändert.","Add {x} from old records? Existing ones will not change."],"Изменить задачу":["Змінити завдання","Aufgabe bearbeiten","Edit task"],"срок":["термін","bis","due"],"Срок":["Термін","Termin","Due date"],"Ветка завершена":["Гілку завершено","Zweig erledigt","Branch done"],"Ветка возобновлена":["Гілку відновлено","Zweig wieder offen","Branch reopened"],"Шаг":["Крок","Schritt","Step"],"Связь":["Зв’язок","Link","Link"],"Открыть":["Відкрити","Öffnen","Reopen"],"Шаг привязан":["Крок прив’язано","Schritt verknüpft","Step linked"],"Новый шаг":["Новий крок","Neuer Schritt","New step"],"Что произошло":["Що сталося","Was ist passiert","What happened"],"Введи, что произошло":["Введи, що сталося","Gib ein, was passiert ist","Enter what happened"],"Удалить шаг и всё, что после него ({n})?":["Видалити крок і все, що після нього ({n})?","Schritt und alles danach löschen ({n})?","Delete this step and everything after it ({n})?"],"Удалить шаг?":["Видалити крок?","Schritt löschen?","Delete step?"],"Ветка удалена":["Гілку видалено","Zweig gelöscht","Branch deleted"],"Шаг удалён":["Крок видалено","Schritt gelöscht","Step deleted"],"Задача не найдена":["Завдання не знайдено","Aufgabe nicht gefunden","Task not found"],"Нет":["Немає","Ohne","None"],"Идея":["Ідея","Idee","Idea"],"Идеи":["Ідеї","Ideen","Ideas"],"Возобновить":["Відновити","Wieder öffnen","Reopen"],"Название":["Назва","Titel","Title"],"Напоминание":["Нагадування","Erinnerung","Reminder"],"Введи название задачи":["Введи назву завдання","Gib einen Titel ein","Enter a task title"],"Время напоминания уже прошло":["Час нагадування вже минув","Die Erinnerungszeit ist schon vorbei","The reminder time has already passed"],"Задача удалена":["Завдання видалено","Aufgabe gelöscht","Task deleted"],"Задача возобновлена":["Завдання відновлено","Aufgabe wieder offen","Task reopened"],"Грудь":["Груди","Brust","Chest"],"Спина":["Спина","Rücken","Back"],"Плечи":["Плечі","Schultern","Shoulders"],"Бицепс":["Біцепс","Bizeps","Biceps"],"Трицепс":["Трицепс","Trizeps","Triceps"],"Пресс":["Прес","Bauch","Abs"],"Ноги":["Ноги","Beine","Legs"],"Руки":["Руки","Arme","Arms"],"Кардио":["Кардіо","Cardio","Cardio"],"Другое":["Інше","Sonstiges","Other"],"Грудь / Трицепс":["Груди / Трицепс","Brust / Trizeps","Chest / Triceps"],"Спина / Бицепс":["Спина / Біцепс","Rücken / Bizeps","Back / Biceps"],"Фулл-боди":["Фул-боді","Ganzkörper","Full body"],"Фулл":["Фул","Ganzkörper","Full body"],"Плавание":["Плавання","Schwimmen","Swimming"],"Велосипед":["Велосипед","Rad","Cycling"],"Йога":["Йога","Yoga","Yoga"],"Растяжка":["Розтяжка","Dehnen","Stretching"],"Бокс":["Бокс","Boxen","Boxing"],"Бег":["Біг","Laufen","Running"],"Удалить тип":["Видалити тип","Art löschen","Delete type"],"Новый тип":["Новий тип","Neue Art","New type"],"Введи название":["Введи назву","Gib einen Namen ein","Enter a name"],"Тип добавлен":["Тип додано","Art hinzugefügt","Type added"],"Удалить тип?":["Видалити тип?","Art löschen?","Delete type?"],"Новая тренировка":["Нове тренування","Neues Training","New workout"],"лучший:":["найкращий:","bester:","best:"],"Поиск или новое упражнение":["Пошук або нова вправа","Suche oder neue Übung","Search or new exercise"],"Выбрать":["Вибрати","Auswählen","Select"],"＋ Добавить «":["＋ Додати «","＋ Hinzufügen: «","＋ Add «"],"Нет упражнений":["Немає вправ","Keine Übungen","No exercises"],"уровень":["рівень","Stufe","level"],"Уровень":["Рівень","Stufe","Level"],"Убрать подход":["Прибрати підхід","Satz entfernen","Remove set"],"Минуты":["Хвилини","Minuten","Minutes"],"Повторения":["Повторення","Wdh.","Reps"],"Смена уровня":["Зміна рівня","Stufe wechseln","Change level"],"Подход":["Підхід","Satz","Set"],"Свернуть":["Згорнути","Einklappen","Collapse"],"Упражнение":["Вправа","Übung","Exercise"],"Упражнения":["Вправи","Übungen","Exercises"],"Выше":["Вище","Nach oben","Move up"],"Ниже":["Нижче","Nach unten","Move down"],"Удалить упражнение":["Видалити вправу","Übung löschen","Delete exercise"],"Лесенка":["Драбинка","Leiter","Ladder"],"До скольки повторений":["До скількох повторень","Bis wie viele Wdh.","Up to how many reps"],"Сумма:":["Сума:","Summe:","Total:"],"повторений":["повторень","Wiederholungen","reps"],"Прошлая:":["Минуле:","Letztes:","Last:"],"Подставить прошлую":["Підставити минуле","Letztes übernehmen","Use last workout"],"Удалить тренировку":["Видалити тренування","Training löschen","Delete workout"],"Ошибка открытия формы:":["Помилка відкриття форми:","Fehler beim Öffnen:","Could not open the form:"],"Подставлено из прошлой тренировки":["Підставлено з минулого тренування","Aus dem letzten Training übernommen","Filled in from the last workout"],"не заполнено":["не заповнено","nicht ausgefüllt","not filled in"],"Должно остаться хотя бы одно упражнение":["Має лишитися хоча б одна вправа","Mindestens eine Übung muss bleiben","At least one exercise must remain"],"Добавь упражнение и заполни повторения":["Додай вправу і заповни повторення","Füge eine Übung mit Wiederholungen hinzu","Add an exercise and fill in the reps"],"Тренировка обновлена":["Тренування оновлено","Training aktualisiert","Workout updated"],"Тренировка сохранена":["Тренування збережено","Training gespeichert","Workout saved"],"Тренировка свёрнута":["Тренування згорнуто","Training minimiert","Workout minimised"],"Удалить тренировку?":["Видалити тренування?","Training löschen?","Delete workout?"],"Тренировка удалена":["Тренування видалено","Training gelöscht","Workout deleted"],"Реализовано":["Реалізовано","Umgesetzt","Done ideas"],"Пока пусто":["Поки порожньо","Noch leer","Nothing here yet"],"Новая заметка":["Нова нотатка","Neue Notiz","New note"],"Без даты":["Без дати","Ohne Datum","No date"],"Введи текст заметки":["Введи текст нотатки","Gib einen Text ein","Enter the note text"],"Введи текст":["Введи текст","Gib einen Text ein","Enter some text"],"Заметка добавлена":["Нотатку додано","Notiz hinzugefügt","Note added"],"Заметка сохранена":["Нотатку збережено","Notiz gespeichert","Note saved"],"Удалить заметку":["Видалити нотатку","Notiz löschen","Delete note"],"Удалить заметку?":["Видалити нотатку?","Notiz löschen?","Delete note?"],"Заметка удалена":["Нотатку видалено","Notiz gelöscht","Note deleted"],"Нельзя сохранить пустую заметку":["Не можна зберегти порожню нотатку","Leere Notiz kann nicht gespeichert werden","An empty note cannot be saved"],"Обновлено":["Оновлено","Aktualisiert","Updated"],"задачу":["завдання","Aufgabe","task"],"заметку":["нотатку","Notiz","note"],"задачу по авто":["завдання по авто","Auto-Aufgabe","car task"],"запись истории":["запис історії","Eintrag","history entry"],"тренировку":["тренування","Training","workout"],"платёж":["платіж","Zahlung","payment"],"ожидание":["очікування","Eintrag","waiting item"],"элемент":["елемент","Element","item"],"Уже в этой цепочке":["Уже в цьому ланцюжку","Schon in dieser Kette","Already in this chain"],"Получен":["Отримано","Erhalten","Received"],"Перенесено в цепочку":["Перенесено в ланцюжок","In die Kette verschoben","Moved to the chain"],"Порядок сохранён":["Порядок збережено","Reihenfolge gespeichert","Order saved"],"Копия скачана":["Копію завантажено","Kopie heruntergeladen","Backup downloaded"],"Пора сохранить копию":["Час зберегти копію","Zeit für eine Sicherungskopie","Time for a backup"],"Перейти к копии":["Перейти до копії","Zur Sicherung","Go to backup"],"Позже":["Пізніше","Später","Later"],"Это не файл копии":["Це не файл копії","Das ist keine Sicherungsdatei","This is not a backup file"],"Восстановить данные из копии?\nТекущие данные будут заменены.":["Відновити дані з копії?\nПоточні дані буде замінено.","Daten aus der Kopie wiederherstellen?\nDie aktuellen Daten werden ersetzt.","Restore data from the backup?\nCurrent data will be replaced."],"Данные восстановлены":["Дані відновлено","Daten wiederhergestellt","Data restored"],"Не удалось прочитать файл":["Не вдалося прочитати файл","Datei konnte nicht gelesen werden","Could not read the file"],"Здесь уведомления недоступны":["Тут сповіщення недоступні","Mitteilungen sind hier nicht verfügbar","Notifications are not available here"],"Уведомления уже включены":["Сповіщення вже увімкнено","Mitteilungen sind schon an","Notifications are already on"],"Уведомления включены":["Сповіщення увімкнено","Mitteilungen eingeschaltet","Notifications turned on"],"Уведомления заблокированы. Разреши в настройках браузера":["Сповіщення заблоковано. Дозволь у налаштуваннях браузера","Mitteilungen sind blockiert. Erlaube sie in den Einstellungen","Notifications are blocked. Allow them in settings"],"Нет сети — работаю офлайн, данные сохраняются на телефоне":["Немає мережі — працюю офлайн, дані зберігаються на телефоні","Kein Netz – offline, Daten bleiben auf dem Handy","No connection – working offline, data is saved on the phone"],"Сеть появилась":["Мережа з’явилася","Wieder online","Back online"]},PLR={"подход":[["підхід","підходи","підходів"],["Satz","Sätze"],["set","sets"]],"повтор":[["повтор","повтори","повторів"],["Wdh.","Wdh."],["rep","reps"]],"тренировка":[["тренування","тренування","тренувань"],["Training","Trainings"],["workout","workouts"]],"упражнение":[["вправа","вправи","вправ"],["Übung","Übungen"],["exercise","exercises"]],"день отдыха":[["день відпочинку","дні відпочинку","днів відпочинку"],["Ruhetag","Ruhetage"],["rest day","rest days"]],"день":[["день","дні","днів"],["Tag","Tage"],["day","days"]],"задачу":[["завдання","завдання","завдань"],["Aufgabe","Aufgaben"],["task","tasks"]],"выполненную задачу":[["виконане завдання","виконані завдання","виконаних завдань"],["erledigte Aufgabe","erledigte Aufgaben"],["completed task","completed tasks"]],"тренировку":[["тренування","тренування","тренувань"],["Training","Trainings"],["workout","workouts"]]};/*I18N-END*/
+const LIDX={uk:0,de:1,en:2};
+function langSet(){try{return localStorage.getItem('pln6_lang')||'ru';}catch(e){return 'ru';}}
+const LANG=(()=>{const l=langSet();if(l!=='auto')return l in LIDX?l:'ru';
+  const n=(navigator.languages&&navigator.languages[0]||navigator.language||'').slice(0,2).toLowerCase();return n==='ru'||n in LIDX?n:'en';})();
+const LOC={ru:'ru',uk:'uk',de:'de',en:'en-GB'}[LANG],DSEP=LANG==='de'?'. ':' ';
+function T(k,p){
+  let v=LANG==='ru'?k:(TR[k]&&TR[k][LIDX[LANG]])||k;
+  if(typeof v!=='string')return v;
+  v=v.replace(/#[a-z]+$/,'');
+  if(p)for(const x in p)v=v.replace('{'+x+'}',p[x]);
+  return v;
+}
+// Строчными — только там, где язык это допускает (месяцы и дни в немецком и английском с большой)
+function lc(s){return LANG==='ru'||LANG==='uk'||/^(Heute|Morgen|Gestern|Today|Tomorrow|Yesterday)$/.test(s)?s.toLowerCase():s;}
+function setLang(l){
+  try{localStorage.setItem('pln6_lang',l);localStorage.removeItem('pln6_wx');sessionStorage.setItem('pln6_go','settings');}catch(e){}
+  A.ui.lang=l;saveState();location.reload();
+}
+document.documentElement.lang=LANG;
 const WORKOUT_TYPES=[
   {id:'chest', l:'Грудь / Трицепс', svgId:'chest'},
   {id:'back',  l:'Спина / Бицепс',  svgId:'back'},
@@ -860,20 +883,20 @@ const WORKOUT_TYPES=[
   {id:'full',  l:'Фулл-боди',       svgId:'full'},
 ];
 const PRIOS=[
-  {id:'red',   c:'#ff3b50',bg:'rgba(255,59,80,.15)',  l:'Высокий'},
-  {id:'yellow',c:'#ffaa00',bg:'rgba(255,170,0,.15)',  l:'Средний'},
-  {id:'green', c:'#26d467',bg:'rgba(38,212,103,.15)', l:'Низкий'},
-  {id:'blue',  c:'#1a8fff',bg:'rgba(26,143,255,.15)', l:'Инфо'},
+  {id:'red',   c:'#ff3b50',bg:'rgba(255,59,80,.15)',  l:T('Высокий')},
+  {id:'yellow',c:'#ffaa00',bg:'rgba(255,170,0,.15)',  l:T('Средний')},
+  {id:'green', c:'#26d467',bg:'rgba(38,212,103,.15)', l:T('Низкий')},
+  {id:'blue',  c:'#1a8fff',bg:'rgba(26,143,255,.15)', l:T('Инфо')},
 ];
 const STATS=[
-  {id:'todo',l:'К выполнению',cls:'s0'},{id:'doing',l:'В процессе',cls:'s1'},
-  {id:'wait',l:'Ожидаю ответа',cls:'s2'},{id:'done',l:'Выполнено',cls:'s3'},{id:'over',l:'Просрочено',cls:'s4'},
+  {id:'todo',l:T('К выполнению'),cls:'s0'},{id:'doing',l:T('В процессе'),cls:'s1'},
+  {id:'wait',l:T('Ожидаю ответа'),cls:'s2'},{id:'done',l:T('Выполнено'),cls:'s3'},{id:'over',l:T('Просрочено'),cls:'s4'},
 ];
-const RUD=['Вс','Пн','Вт','Ср','Чт','Пт','Сб'];
-const RUDF=['Воскресенье','Понедельник','Вторник','Среда','Четверг','Пятница','Суббота'];
-const RUM=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
-const RUMF=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
-const RUMS=['Янв','Фев','Мар','Апр','Май','Июн','Июл','Авг','Сен','Окт','Ноя','Дек'];
+const RUD=[T('Вс'),T('Пн'),T('Вт'),T('Ср'),T('Чт'),T('Пт'),T('Сб')];
+const RUDF=[T('Воскресенье'),T('Понедельник'),T('Вторник'),T('Среда'),T('Четверг'),T('Пятница'),T('Суббота')];
+const RUM=[T('января'),T('февраля'),T('марта'),T('апреля'),T('мая'),T('июня'),T('июля'),T('августа'),T('сентября'),T('октября'),T('ноября'),T('декабря')];
+const RUMF=[T('Январь'),T('Февраль'),T('Март'),T('Апрель'),T('Май'),T('Июнь'),T('Июль'),T('Август'),T('Сентябрь'),T('Октябрь'),T('Ноябрь'),T('Декабрь')];
+const RUMS=[T('Янв'),T('Фев'),T('Мар'),T('Апр'),T('Май'),T('Июн'),T('Июл'),T('Авг'),T('Сен'),T('Окт'),T('Ноя'),T('Дек')];
 const PCLS={red:'pr',yellow:'py',green:'pg',blue:'pb'};
 const $=id=>document.getElementById(id);
 // Используем локальную дату — toISOString() даёт UTC и может быть "вчера" ночью
@@ -885,16 +908,18 @@ const addDays=(n,base)=>{const d=base?new Date(base+'T00:00:00'):new Date();d.se
 function fmtD(s){
   if(!s)return'';
   const d=new Date(s+'T00:00:00'),t=today(),tm=tomorrow(),y=addDays(-1);
-  if(s===t)return'Сегодня';if(s===tm)return'Завтра';if(s===y)return'Вчера';
-  return d.getDate()+' '+RUM[d.getMonth()];
+  if(s===t)return T('Сегодня');if(s===tm)return T('Завтра');if(s===y)return T('Вчера');
+  return d.getDate()+DSEP+RUM[d.getMonth()];
 }
-function fmtDFull(s){if(!s)return'';const d=new Date(s+'T00:00:00');return d.getDate()+' '+RUM[d.getMonth()]+' '+d.getFullYear();}
-function fmtDT(ts){if(!ts)return'';const d=new Date(ts);return d.getDate()+' '+RUMS[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
+function fmtDFull(s){if(!s)return'';const d=new Date(s+'T00:00:00');return d.getDate()+DSEP+RUM[d.getMonth()]+' '+d.getFullYear();}
+function fmtDT(ts){if(!ts)return'';const d=new Date(ts);return d.getDate()+DSEP+RUMS[d.getMonth()]+' '+pad(d.getHours())+':'+pad(d.getMinutes());}
 // Время для поля datetime-local — местное, не UTC
 function dtLocal(ts){const d=new Date(ts);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes());}
 function pad(n){return String(n).padStart(2,'0')}
 function isOver(t){return t.dl&&t.s!=='done'&&t.dl<today()}
-function plural(n,a,b,c){if(n%10===1&&n%100!==11)return a;if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return b;return c;}
+function plural(n,a,b,c){
+  if(LANG!=='ru'&&PLR[a]){const f=PLR[a][LIDX[LANG]];if(LANG!=='uk')return f[n===1?0:1];[a,b,c]=f;}
+  if(n%10===1&&n%100!==11)return a;if([2,3,4].includes(n%10)&&![12,13,14].includes(n%100))return b;return c;}
 function getMondayOf(dateStr){
   const d=new Date(dateStr+'T00:00:00'),dow=d.getDay();
   d.setDate(d.getDate()-(dow===0?6:dow-1));
@@ -928,9 +953,9 @@ const BIKE='Велотренажер';
 function isBike(n){return /^\s*вело(сипед|тренаж[её]р)(?![а-яё])/i.test(n||'');}
 function bikeTxt(ex){
   const st=ex.mixedW&&ex.sets?ex.sets:Array.isArray(ex.r)?ex.r.map(r=>({r,w:ex.w})):Array.from({length:ex.s||1},()=>({r:ex.r,w:ex.w}));
-  const lv=w=>w>0?' · ур. '+w:'';
-  if(st.every(x=>(x.w||0)===(st[0].w||0)))return st.map(x=>x.r).join('+')+' мин'+lv(st[0].w);
-  return st.map(x=>x.r+' мин'+lv(x.w)).join(' / ');
+  const lv=w=>w>0?(' · '+T('ур.')+' ')+w:'';
+  if(st.every(x=>(x.w||0)===(st[0].w||0)))return st.map(x=>x.r).join('+')+(' '+T('мин'))+lv(st[0].w);
+  return st.map(x=>x.r+(' '+T('мин'))+lv(x.w)).join(' / ');
 }
 // «Велосипед · 20 мин, ур. 5» и просто «Велосипед» → «Велотренажер» + минуты и уровень в подходе
 function bikeFix(e){
@@ -1071,15 +1096,16 @@ function saveState(){
     autoTasks:A.autoTasks||[],autoService:A.autoService||[],
     workoutTypes:A.workoutTypes||[],memos:A.memos||[],
     payments:A.payments||[],waits:A.waits||[],exMuscle:A.exMuscle||{},exBase:A.exBase||[],ui:A.ui||{...UI0},
-  }));}catch(e){toast('Не сохранилось: на телефоне нет места');}
+  }));}catch(e){toast(T('Не сохранилось: на телефоне нет места'));}
 }
 // ── Темы: четыре цветных фона, две строгие и «Как на телефоне» ──
 const THEMES={
-  w1:{l:'Сумерки',wall:1,bg:'#0e1317',bar:'#173341'},w2:{l:'Море',wall:1,bg:'#0c1319',bar:'#14363f'},
-  w3:{l:'Лес',wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:'Сирень',wall:1,bg:'#121018',bar:'#2a2340'},
-  night:{l:'Тёмная',bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:'Светлая',bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
+  w1:{l:T('Сумерки'),wall:1,bg:'#0e1317',bar:'#173341'},w2:{l:T('Море'),wall:1,bg:'#0c1319',bar:'#14363f'},
+  w3:{l:T('Лес'),wall:1,bg:'#0e1411',bar:'#1a3427'},w4:{l:T('Сирень'),wall:1,bg:'#121018',bar:'#2a2340'},
+  night:{l:T('Тёмная'),bg:'#0d0f12',bar:'#0d0f12',pc:'#2a2f35'},day:{l:T('Светлая'),bg:'#f1f3f4',bar:'#f1f3f4',pc:'#fff'}
 };
-const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 4';
+const LANGS=[['auto',T('Как на телефоне')],['ru','Русский'],['uk','Українська'],['de','Deutsch'],['en','English']];
+const UI0={glass:38,blur:20,v:2},VER='01.01.2027 · 5';
 const _mq=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 // Затемнение под часами только при прокрутке
 document.addEventListener('scroll',e=>{if(e.target.id==='app')document.body.classList.toggle('scr',e.target.scrollTop>6);},{capture:true,passive:true});
@@ -1360,16 +1386,16 @@ function muscleAgg(from,to){
   return m;
 }
 function setStatP(d){A._statP=d;softRender();}
-function fmtNum(n){return Math.round(n).toLocaleString('ru');}
+function fmtNum(n){return Math.round(n).toLocaleString(LOC);}
 function trainStatsHtml(){
   const days=A._statP==null?30:A._statP,to=today(),from=days>0?addDays(-(days-1),to):'0000-00-00';
   const cur=muscleAgg(from,to),prev=days>0?muscleAgg(addDays(-days,from),addDays(-1,from)):null;
   const total=Object.values(cur).reduce((s,x)=>s+x.sets,0)||1,L=Object.entries(cur).sort((a,b)=>b[1].sets-a[1].sets);
   const occ=exOcc();
-  return taskGrp('stmus','body','По мышцам',String(L.length),'',()=>`<div class="sp"><div class="act-seg">${[[7,'7 дн.'],[30,'30 дн.'],[90,'3 мес.'],[0,'Всё']].map(p=>`<button class="act-b${days===p[0]?' on':''}" aria-pressed="${days===p[0]}" onclick="setStatP(${p[0]})">${p[1]}</button>`).join('')}</div>${L.map(([mu,o])=>{
+  return taskGrp('stmus','body',T('По мышцам'),String(L.length),'',()=>`<div class="sp"><div class="act-seg">${[[7,T('7 дн.')],[30,T('30 дн.')],[90,T('3 мес.')],[0,T('Всё')]].map(p=>`<button class="act-b${days===p[0]?' on':''}" aria-pressed="${days===p[0]}" onclick="setStatP(${p[0]})">${p[1]}</button>`).join('')}</div>${L.map(([mu,o])=>{
       const p=Math.round(o.sets/total*100),ps=prev?(prev[mu]||{sets:0}).sets:0,reps=o.reps||!o.min;
-      return `<div class="ms"><div class="ms-h"><b>${mu}</b>${prev?ps?trend(Math.round((o.sets-ps)/ps*100)):'<span style="color:var(--grn)">новое</span>':''}<span>${p}%</span></div><div class="ms-b"><i style="width:${p}%"></i></div><small>${[o.min?fmtNum(o.min)+' мин':'',reps?o.sets+' '+plural(o.sets,'подход','подхода','подходов')+' · '+fmtNum(o.reps)+' '+plural(Math.round(o.reps),'повтор','повтора','повторов'):'',o.ton>0?tonTxt(o.ton):'',o.ex.size+' упр.'].filter(Boolean).join(' · ')}</small></div>`;}).join('')||`<div class="em" style="padding:26px 0 12px">${ic('sport',36)}Тренировок нет</div>`}</div>`,0)
-  +taskGrp('stex','sport','По упражнениям',String(Object.keys(occ).length),'',()=>`<label class="fnd">${ic('find',19)}<input id="exQ2" placeholder="Поиск" value="${escH(A._exQ||'')}" oninput="A._exQ=this.value;exListRefresh()"></label><div id="exStatList">${exStatRows(occ)}</div>`,0);
+      return `<div class="ms"><div class="ms-h"><b>${T(mu)}</b>${prev?ps?trend(Math.round((o.sets-ps)/ps*100)):('<span style="color:var(--grn)">'+T('новое')+'</span>'):''}<span>${p}%</span></div><div class="ms-b"><i style="width:${p}%"></i></div><small>${[o.min?fmtNum(o.min)+(' '+T('мин')):'',reps?o.sets+' '+plural(o.sets,'подход','подхода','подходов')+' · '+fmtNum(o.reps)+' '+plural(Math.round(o.reps),'повтор','повтора','повторов'):'',o.ton>0?tonTxt(o.ton):'',o.ex.size+(' '+T('упр.'))].filter(Boolean).join(' · ')}</small></div>`;}).join('')||`<div class="em" style="padding:26px 0 12px">${ic('sport',36)}${T('Тренировок нет')}</div>`}</div>`,0)
+  +taskGrp('stex','sport',T('По упражнениям'),String(Object.keys(occ).length),'',()=>`<label class="fnd">${ic('find',19)}<input id="exQ2" placeholder="${T('Поиск')}" value="${escH(A._exQ||'')}" oninput="A._exQ=this.value;exListRefresh()"></label><div id="exStatList">${exStatRows(occ)}</div>`,0);
 }
 function trend(d){return !d?'':`<span class="trn" style="color:var(--${d>0?'grn':d<0?'red':'t2'})">${d?ic(d>0?'inc':'dec',14):''}${Math.abs(d)}%</span>`;}
 function exOcc(){
@@ -1386,17 +1412,17 @@ function toggleExOpen(el){
 }
 function exStatRows(occ){
   const q=exKey(A._exQ||''),names=Object.keys(occ).filter(n=>!q||exKey(n).includes(q)).sort((a,b)=>occ[b][0].date.localeCompare(occ[a][0].date));
-  if(!names.length)return `<div class="em" style="padding:20px 0 26px">Не найдено</div>`;
+  if(!names.length)return `<div class="em" style="padding:20px 0 26px">${T('Не найдено')}</div>`;
   if(!A._exOpen)A._exOpen=new Set();
-  const txt=e=>wkTxt(isBike(e.n)?bikeTxt(e):fmtEx(e)+(!e.ladder&&!e.mixedW&&e.w>0?' · '+e.w+'кг':'')),day=d=>d===today()?'сегодня':wkShort(d);
+  const txt=e=>wkTxt(isBike(e.n)?bikeTxt(e):fmtEx(e)+(!e.ladder&&!e.mixedW&&e.w>0?' · '+e.w+T('кг'):'')),day=d=>d===today()?T('сегодня'):wkShort(d);
   return names.map(n=>{
     const o=occ[n],mu=muscleOf(n),open=A._exOpen.has(n),a=exVol(o[0].ex),b=o[1]?exVol(o[1].ex):0;
-    return `<div class="xr"><button class="xh" data-n="${escH(n)}" aria-expanded="${open}" onclick="toggleExOpen(this)"><span class="sr-t">${escH(n)}<small>${mu} · ${day(o[0].date)} · ${txt(o[0].ex)}</small></span>${o[1]?trend(b>0?Math.round((a-b)/b*100):0):''}<span class="cv">${ic('down',15)}</span></button>${open?`<div class="xb">${o.slice(0,10).map(x=>`<div><span>${day(x.date)}</span><span>${txt(x.ex)}${isBike(n)?'':' · '+fmtNum(totalReps(x.ex))+' повт.'}</span></div>`).join('')}
-      <label><span>Мышца</span><select onchange="setExMuscle(this.getAttribute('data-n'),this.value)" data-n="${escH(n)}">${MUSCLES.map(m=>`<option${m===mu?' selected':''}>${m}</option>`).join('')}</select></label></div>`:''}</div>`;
+    return `<div class="xr"><button class="xh" data-n="${escH(n)}" aria-expanded="${open}" onclick="toggleExOpen(this)"><span class="sr-t">${escH(n)}<small>${T(mu)} · ${day(o[0].date)} · ${txt(o[0].ex)}</small></span>${o[1]?trend(b>0?Math.round((a-b)/b*100):0):''}<span class="cv">${ic('down',15)}</span></button>${open?`<div class="xb">${o.slice(0,10).map(x=>`<div><span>${day(x.date)}</span><span>${txt(x.ex)}${isBike(n)?'':' · '+fmtNum(totalReps(x.ex))+(' '+T('повт.'))}</span></div>`).join('')}
+      <label><span>${T('Мышца')}</span><select onchange="setExMuscle(this.getAttribute('data-n'),this.value)" data-n="${escH(n)}">${MUSCLES.map(m=>`<option value="${m}"${m===mu?' selected':''}>${T(m)}</option>`).join('')}</select></label></div>`:''}</div>`;
   }).join('');
 }
 // ══════════ ПЛАТЕЖИ ══════════
-function fmtMoney(n){return (Math.round((+n||0)*100)/100).toLocaleString('ru',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
+function fmtMoney(n){return (Math.round((+n||0)*100)/100).toLocaleString(LOC,{minimumFractionDigits:2,maximumFractionDigits:2})+' €';}
 function payDate(p,k){
   const s=new Date(p.date+'T00:00:00');
   let u=p.rep,n=1;
@@ -1413,9 +1439,9 @@ function payDate(p,k){
 }
 function payRepTxt(p){
   if(!p.rep||p.rep==='none')return '';
-  if(p.rep!=='custom')return ({day:'ежедневно',week:'еженедельно',month:'ежемесячно',year:'ежегодно'})[p.rep]||'';
+  if(p.rep!=='custom')return ({day:T('ежедневно'),week:T('еженедельно'),month:T('ежемесячно'),year:T('ежегодно')})[p.rep]||'';
   const n=Math.max(1,parseInt(p.rn)||1),u=p.ru||'month';
-  return 'каждые '+n+' '+({day:'дн.',week:'нед.',month:'мес.',year:'г.'})[u];
+  return (T('каждые')+' ')+n+' '+({day:T('дн.'),week:T('нед.'),month:T('мес.'),year:T('г.')})[u];
 }
 // Отметка об оплате: paid[дата] = сумма, заплаченная в тот раз (true — старые записи, сумма берётся из платежа)
 function payIs(p,d){return !!(p.paid&&(p.paid[d]===true||typeof p.paid[d]==='number'));}
@@ -1531,20 +1557,20 @@ function payPanel(){
   let cal='<i></i>'.repeat((first.getDay()+6)%7);
   for(let d=1;d<=dim;d++){
     const ds=r.from.slice(0,8)+pad(d),l=by[ds]||[],left=open(l),c=!l.length?'':left.length?(ds<tod?' late':' has')+(left.length<l.length?' mix':''):' ok',v=sum(left.length?left:l),pv=left.length&&left.length<l.length?sum(l.filter(paid)):0;
-    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d} ${RUM[first.getMonth()]}${l.length?', '+(left.length?ds<tod?'просрочено ':'к оплате ':'оплачено ')+fmtMoney(v)+(pv?', оплачено '+fmtMoney(pv):''):''}" onclick="payPickDay('${ds}')">${pv?`<small class="g">${cell(pv)}</small>`:''}<small>${l.length?cell(v):''}</small><b>${d}</b></button>`;
+    cal+=`<button class="pd${c}${ds===tod?' tod':''}${ds===st.sel?' sel':''}" aria-pressed="${ds===st.sel}" aria-label="${d}${DSEP}${RUM[first.getMonth()]}${l.length?', '+(left.length?ds<tod?(T('просрочено')+' '):(T('к оплате')+' '):(T('оплачено')+' '))+fmtMoney(v)+(pv?(', '+T('оплачено')+' ')+fmtMoney(pv):''):''}" onclick="payPickDay('${ds}')">${pv?`<small class="g">${cell(pv)}</small>`:''}<small>${l.length?cell(v):''}</small><b>${d}</b></button>`;
   }
   const tot=(i,l,v,c,go)=>`<${go?'button onclick="'+go+'"':'div'} class="pt"><span style="color:${c}">${ic(i,18)}</span><small>${l}</small><b>${v}</b></${go?'button':'div'}>`;
-  let h=`<div class="hc"><div class="hc-t"><div class="pm"><button onclick="payGo(-1)" aria-label="Прошлый месяц">${ic('left',19)}</button><span class="hc-d">${RUMF[first.getMonth()]}${y!==+tod.slice(0,4)?' '+y:''}</span><button onclick="payGo(1)" aria-label="Следующий месяц">${ic('right',19)}</button></div><button class="pn" onclick="payToday()">Сегодня</button></div>
-    <div class="pts">${tot('wait','к оплате',fmtMoney(sum(due)),'var(--act)')}${tot('late','просрочено',late.length?fmtMoney(sum(late)):'—',late.length?'var(--red)':'var(--t2)',late.length?`payOn('${late[0].date}')`:'')}${tot('ok','оплачено',fmtMoney(sum(done)),'var(--grn)')}</div>
-    <div class="pg7 pw">${['пн','вт','ср','чт','пт','сб','вс'].map(x=>`<span>${x}</span>`).join('')}</div><div class="pg7">${cal}</div></div>`;
-  if(!occ.length)return h+`<div class="em">${ic('pay',44)}Платежей нет</div>`;
+  let h=`<div class="hc"><div class="hc-t"><div class="pm"><button onclick="payGo(-1)" aria-label="${T('Прошлый месяц')}">${ic('left',19)}</button><span class="hc-d">${RUMF[first.getMonth()]}${y!==+tod.slice(0,4)?' '+y:''}</span><button onclick="payGo(1)" aria-label="${T('Следующий месяц')}">${ic('right',19)}</button></div><button class="pn" onclick="payToday()">${T('Сегодня')}</button></div>
+    <div class="pts">${tot('wait',T('к оплате'),fmtMoney(sum(due)),'var(--act)')}${tot('late',T('просрочено'),late.length?fmtMoney(sum(late)):'—',late.length?'var(--red)':'var(--t2)',late.length?`payOn('${late[0].date}')`:'')}${tot('ok',T('оплачено'),fmtMoney(sum(done)),'var(--grn)')}</div>
+    <div class="pg7 pw">${[T('пн'),T('вт'),T('ср'),T('чт'),T('пт'),T('сб'),T('вс')].map(x=>`<span>${x}</span>`).join('')}</div><div class="pg7">${cal}</div></div>`;
+  if(!occ.length)return h+`<div class="em">${ic('pay',44)}${T('Платежей нет')}</div>`;
   const days=[...new Set(occ.map(o=>o.date))];
   return h+days.map(ds=>{
     const l=occ.filter(o=>o.date===ds),d=new Date(ds+'T00:00:00'),left=open(l);
-    return `<div class="gl"${ds===tod?' style="color:var(--act)"':''}><span>${ds===tod?'Сегодня':RUD[d.getDay()].toLowerCase()}, ${d.getDate()} ${RUM[d.getMonth()]}</span><span class="gl-n">${left.length&&left.length<l.length?fmtMoney(sum(left))+' из ':''}${fmtMoney(sum(l))}</span></div><div class="gc">${l.map(o=>{
+    return `<div class="gl"${ds===tod?' style="color:var(--act)"':''}><span>${ds===tod?T('Сегодня'):lc(RUD[d.getDay()])}, ${d.getDate()}${DSEP}${RUM[d.getMonth()]}</span><span class="gl-n">${left.length&&left.length<l.length?fmtMoney(sum(left))+(' '+T('из')+' '):''}${fmtMoney(sum(l))}</span></div><div class="gc">${l.map(o=>{
       const p=o.p,pd=paid(o),ov=!pd&&ds<tod,col=pd?'var(--t2)':ov?'var(--red)':'var(--act)',rep=payRepTxt(p);
-      return `<div class="tc" data-del="pay:${p.id}" data-grp="pay" data-date="${ds}" onclick="openPay('${p.id}','${ds}')"><div class="tc-chk${pd?' on':''}" style="--pc:${col}" role="checkbox" aria-checked="${pd}" aria-label="Оплачено" onclick="event.stopPropagation();togglePaid('${p.id}','${ds}')"></div>
-        <div class="tc-body"><div class="tc-title"${pd?' style="color:var(--t2)"':''}>${escH(p.title)}</div>${ov?tSub('late','просрочено'):''}${p.off?tSub('rep','повтор остановлен'):rep?tSub('rep',rep+(p.end?' до '+wkShort(p.end):'')):''}${tSub('note',p.note)}</div><span class="tv" style="color:${col}">${fmtMoney(payAmt(p,ds))}</span></div>`;}).join('')}</div>`;}).join('');
+      return `<div class="tc" data-del="pay:${p.id}" data-grp="pay" data-date="${ds}" onclick="openPay('${p.id}','${ds}')"><div class="tc-chk${pd?' on':''}" style="--pc:${col}" role="checkbox" aria-checked="${pd}" aria-label="${T('Оплачено')}" onclick="event.stopPropagation();togglePaid('${p.id}','${ds}')"></div>
+        <div class="tc-body"><div class="tc-title"${pd?' style="color:var(--t2)"':''}>${escH(p.title)}</div>${ov?tSub('late',T('просрочено')):''}${p.off?tSub('rep',T('повтор остановлен')):rep?tSub('rep',rep+(p.end?(' '+T('до')+' ')+wkShort(p.end):'')):''}${tSub('note',p.note)}</div><span class="tv" style="color:${col}">${fmtMoney(payAmt(p,ds))}</span></div>`;}).join('')}</div>`;}).join('');
 }
 function pgPay(){
   if(!A.payments)A.payments=[];
@@ -1565,7 +1591,7 @@ function togglePaid(id,date){
   if(!p.paid)p.paid={};
   if(payIs(p,date)){
     const v=p.paid[date];delete p.paid[date];
-    if(!payDates(p,date,date).length&&!confirm('Повтор уже остановлен или перенесён. Убрать этот платёж из истории?')){p.paid[date]=v;return;}
+    if(!payDates(p,date,date).length&&!confirm(T('Повтор уже остановлен или перенесён. Убрать этот платёж из истории?'))){p.paid[date]=v;return;}
   }else p.paid[date]=Math.round((+p.amount||0)*100)/100;
   saveState();softRender();
 }
@@ -1576,31 +1602,31 @@ function openNewPay(){
 function openPay(id,date){
   const p=id?(A.payments||[]).find(x=>String(x.id)===String(id)):null;
   A._payEd=p&&date&&payIs(p,date)?{d:date,a:payAmt(p,date)}:null; // открыт уже оплаченный раз
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${p?'Платёж':'Новый платёж'}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss"><div class="sl">Что платить</div><input class="si" id="payT" placeholder="Например: аренда" value="${p?escH(p.title):''}"></div>
-    <div class="ss" style="display:flex;gap:8px"><div style="flex:1"><div class="sl">Сумма, €</div><input class="si" id="payA" type="number" inputmode="decimal" step="any" placeholder="0" value="${p?(A._payEd?A._payEd.a:p.amount):''}"></div>
-      <div style="flex:1"><div class="sl" id="payDL">${p&&payRep(p)?'Первый раз':'Дата'}</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
-    <div class="ss"><div class="sl">Повтор</div><select class="si" id="payR" onchange="payRepUi()">${[['none','Один раз'],['day','Каждый день'],['week','Каждую неделю'],['month','Каждый месяц'],['year','Каждый год'],['custom','Свой период…']].map(o=>`<option value="${o[0]}"${(p&&p.rep||'none')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
-    <div class="ss" id="payCust" style="display:${p&&p.rep==='custom'?'flex':'none'};gap:8px;align-items:center"><span style="color:var(--t2);font-size:14px">Каждые</span><input class="si" id="payRN" type="number" inputmode="numeric" min="1" step="1" style="flex:1" value="${p&&p.rep==='custom'?(p.rn||1):2}"><select class="si" id="payRU" style="flex:1">${[['day','дн.'],['week','нед.'],['month','мес.'],['year','г.']].map(o=>`<option value="${o[0]}"${(p&&p.ru||'month')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
-    <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">Повторять до</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
-    <div class="ss"><div class="sl">Заметка</div><input class="si" id="payN" placeholder="Кому, номер счёта…" value="${p?escH(p.note||''):''}"></div>
-    <button class="btn-s" onclick="savePay('${p?p.id:''}')">${p?'Сохранить':'Добавить платёж'}</button>
-    ${p?`${p.off?`<button class="btn-sec bi" onclick="payOff('${p.id}',0)">${ic('undo',21)}Возобновить повтор</button>`:''}<button class="wk-del-link" onclick="payDel('${p.id}')">${ic("trash",20)}Удалить платёж</button>`:''}`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${p?T('Платёж'):T('Новый платёж')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss"><div class="sl">${T('Что платить')}</div><input class="si" id="payT" placeholder="${T('Например: аренда')}" value="${p?escH(p.title):''}"></div>
+    <div class="ss" style="display:flex;gap:8px"><div style="flex:1"><div class="sl">${T('Сумма, €')}</div><input class="si" id="payA" type="number" inputmode="decimal" step="any" placeholder="0" value="${p?(A._payEd?A._payEd.a:p.amount):''}"></div>
+      <div style="flex:1"><div class="sl" id="payDL">${p&&payRep(p)?T('Первый раз'):T('Дата')}</div><input class="si" id="payD" type="date" value="${p?p.date:(date||today())}"></div></div>
+    <div class="ss"><div class="sl">${T('Повтор')}</div><select class="si" id="payR" onchange="payRepUi()">${[['none',T('Один раз')],['day',T('Каждый день')],['week',T('Каждую неделю')],['month',T('Каждый месяц')],['year',T('Каждый год')],['custom',T('Свой период…')]].map(o=>`<option value="${o[0]}"${(p&&p.rep||'none')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="ss" id="payCust" style="display:${p&&p.rep==='custom'?'flex':'none'};gap:8px;align-items:center"><span style="color:var(--t2);font-size:14px">${T('Каждые')}</span><input class="si" id="payRN" type="number" inputmode="numeric" min="1" step="1" style="flex:1" value="${p&&p.rep==='custom'?(p.rn||1):2}"><select class="si" id="payRU" style="flex:1">${[['day',T('дн.')],['week',T('нед.')],['month',T('мес.')],['year',T('г.')]].map(o=>`<option value="${o[0]}"${(p&&p.ru||'month')===o[0]?' selected':''}>${o[1]}</option>`).join('')}</select></div>
+    <div class="ss" id="payEndW" style="display:${p&&p.rep&&p.rep!=='none'?'block':'none'}"><div class="sl">${T('Повторять до')}</div><input class="si" id="payE" type="date" value="${p&&p.end||''}"></div>
+    <div class="ss"><div class="sl">${T('Заметка')}</div><input class="si" id="payN" placeholder="${T('Кому, номер счёта…')}" value="${p?escH(p.note||''):''}"></div>
+    <button class="btn-s" onclick="savePay('${p?p.id:''}')">${p?T('Сохранить'):T('Добавить платёж')}</button>
+    ${p?`${p.off?`<button class="btn-sec bi" onclick="payOff('${p.id}',0)">${ic('undo',21)}${T('Возобновить повтор')}</button>`:''}<button class="wk-del-link" onclick="payDel('${p.id}')">${ic("trash",20)}${T('Удалить платёж')}</button>`:''}`);
 }
-function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';const l=$('payDL');if(l)l.textContent=v==='none'?'Дата':'Первый раз';}
+function payRepUi(){const c=$('payCust');const v=$('payR').value;if(c)c.style.display=v==='custom'?'flex':'none';const e=$('payEndW');if(e)e.style.display=v==='none'?'none':'block';const l=$('payDL');if(l)l.textContent=v==='none'?T('Дата'):T('Первый раз');}
 function savePay(id){
   const title=($('payT')?.value||'').trim();
   const amount=Math.round((parseFloat(String($('payA')?.value||'').replace(',','.'))||0)*100)/100;
   const date=$('payD')?.value||today();
-  if(!title){toast('Введи название платежа');return;}
-  if(!(amount>0)){toast('Укажи сумму');return;}
+  if(!title){toast(T('Введи название платежа'));return;}
+  if(!(amount>0)){toast(T('Укажи сумму'));return;}
   if(!A.payments)A.payments=[];
   const rep=$('payR')?.value||'none';
   const o={title,amount,date,rep,rn:rep==='custom'?Math.max(1,parseInt($('payRN')?.value)||1):undefined,ru:rep==='custom'?($('payRU')?.value||'month'):undefined,end:rep!=='none'?($('payE')?.value||undefined):undefined,note:($('payN')?.value||'').trim()};
-  if(o.end&&o.end<date){toast('«Повторять до» раньше первой даты');return;}
+  if(o.end&&o.end<date){toast(T('«Повторять до» раньше первой даты'));return;}
   if(id){const p=A.payments.find(x=>String(x.id)===String(id));if(p)payEdit(p,o);}
   else A.payments.push({id:Date.now(),paid:{},...o});
-  saveState();closeSheet();render();toast(id?'Сохранено':'Платёж добавлен');
+  saveState();closeSheet();render();toast(id?T('Сохранено'):T('Платёж добавлен'));
 }
 // Правка платежа: оплаченное не пересчитывается задним числом
 function payEdit(p,o){
@@ -1621,33 +1647,33 @@ function payEdit(p,o){
     }
   }
 }
-function payOff(id,v){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;payFreeze(p);if(v)p.off=1;else delete p.off;saveState();closeSheet();render();toast(v?'Повтор остановлен':'Повтор возобновлён');}
+function payOff(id,v){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;payFreeze(p);if(v)p.off=1;else delete p.off;saveState();closeSheet();render();toast(v?T('Повтор остановлен'):T('Повтор возобновлён'));}
 // Удаление: у повторяющегося с историей можно оставить оплаченное
 function payDel(id){
   const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(!p)return;
   if(!payRep(p)||p.off||!Object.keys(p.paid||{}).some(d=>payIs(p,d)&&payDates(p,d,d).length)){lpDelete('pay',id,1);closeSheet();return;}
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${escH(p.title)}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <button class="btn-s" onclick="payOff('${p.id}',1)">Остановить, оплаченное оставить</button>
-    <button class="wk-del-link" onclick="lpDelete('pay','${p.id}',1);closeSheet()">${ic("trash",20)}Удалить вместе с историей</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${escH(p.title)}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <button class="btn-s" onclick="payOff('${p.id}',1)">${T('Остановить, оплаченное оставить')}</button>
+    <button class="wk-del-link" onclick="lpDelete('pay','${p.id}',1);closeSheet()">${ic("trash",20)}${T('Удалить вместе с историей')}</button>`);
 }
 // ══════════ ЖДУ ОТВЕТА ══════════
 function waitDays(w){return Math.max(0,Math.round((new Date(today()+'T00:00:00')-new Date((w.since||today())+'T00:00:00'))/86400000));}
 function openWait(id,pre){
   const w=id?(A.waits||[]).find(x=>String(x.id)===String(id)):null,v=w||pre||{};
-  const log=w&&w.log&&w.log.length?`<div class="ss"><div class="sl">История</div><div class="hs-l">${w.log.slice().reverse().map(l=>`<div>${ic('hist',18)}<span>${escH(l.s)}</span><time>${fmtD(l.d).toLowerCase()}</time></div>`).join('')}</div></div>`:'';
-  openSheet(`<div class="sht-hdr">${w?'<span class="sht-ttl">Жду ответа</span>':kindSeg('wait')}<button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss"><div class="sl">От кого</div><input class="si" id="wtWho" placeholder="Компания, человек, ведомство" value="${escH(v.who||'')}"></div>
-    <div class="ss"><div class="sl">Что жду</div><input class="si" id="wtWhat" placeholder="Письмо, решение, деньги" value="${escH(v.what||'')}"></div>
-    <div class="ss"><div class="sl">Этап</div><input class="si" id="wtStage" placeholder="Документы отправлены" value="${escH(v.stage||'')}"></div>
-    <div class="ss"><div class="sl">Жду с</div><input class="si" id="wtSince" type="date" value="${v.since||today()}"></div>
+  const log=w&&w.log&&w.log.length?`<div class="ss"><div class="sl">${T('История')}</div><div class="hs-l">${w.log.slice().reverse().map(l=>`<div>${ic('hist',18)}<span>${escH(l.s)}</span><time>${lc(fmtD(l.d))}</time></div>`).join('')}</div></div>`:'';
+  openSheet(`<div class="sht-hdr">${w?('<span class="sht-ttl">'+T('Жду ответа')+'</span>'):kindSeg('wait')}<button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss"><div class="sl">${T('От кого')}</div><input class="si" id="wtWho" placeholder="${T('Компания, человек, ведомство')}" value="${escH(v.who||'')}"></div>
+    <div class="ss"><div class="sl">${T('Что жду')}</div><input class="si" id="wtWhat" placeholder="${T('Письмо, решение, деньги')}" value="${escH(v.what||'')}"></div>
+    <div class="ss"><div class="sl">${T('Этап')}</div><input class="si" id="wtStage" placeholder="${T('Документы отправлены')}" value="${escH(v.stage||'')}"></div>
+    <div class="ss"><div class="sl">${T('Жду с')}</div><input class="si" id="wtSince" type="date" value="${v.since||today()}"></div>
     ${log}
-    <button class="btn-s" onclick="saveWait('${w?w.id:''}')">${w?'Сохранить':'Добавить'}</button>
-    ${w?(w.done?`<button class="btn-sec bi" onclick="reopenWait('${w.id}')">${ic('undo',21)}Снова жду</button>`:`<button class="btn-sec bi ok" onclick="doneWait('${w.id}')">${ic('ok',22)}Ответ получен</button>`):''}
-    ${w?`<button class="wk-del-link" onclick="lpDelete('wait','${w.id}');closeSheet()">${ic("trash",20)}Удалить</button>`:''}`);
+    <button class="btn-s" onclick="saveWait('${w?w.id:''}')">${w?T('Сохранить'):T('Добавить')}</button>
+    ${w?(w.done?`<button class="btn-sec bi" onclick="reopenWait('${w.id}')">${ic('undo',21)}${T('Снова жду')}</button>`:`<button class="btn-sec bi ok" onclick="doneWait('${w.id}')">${ic('ok',22)}${T('Ответ получен')}</button>`):''}
+    ${w?`<button class="wk-del-link" onclick="lpDelete('wait','${w.id}');closeSheet()">${ic("trash",20)}${T('Удалить')}</button>`:''}`);
 }
 function saveWait(id){
   const who=($('wtWho')?.value||'').trim(),what=($('wtWhat')?.value||'').trim();
-  if(!who&&!what){toast('Укажи, от кого или что ждёшь');return;}
+  if(!who&&!what){toast(T('Укажи, от кого или что ждёшь'));return;}
   const stage=($('wtStage')?.value||'').trim(),since=$('wtSince')?.value||today();
   if(!A.waits)A.waits=[];
   if(id){
@@ -1658,9 +1684,9 @@ function saveWait(id){
     if(stage)w.log.push({d:today(),s:stage});
     A.waits.push(w);
   }
-  saveState();closeSheet();render();toast(id?'Сохранено':'Добавлено');
+  saveState();closeSheet();render();toast(id?T('Сохранено'):T('Добавлено'));
 }
-function doneWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=true;w.doneAt=today();wtToSteps(w);saveState();closeSheet();render();toast('Отмечено: ответ получен');}
+function doneWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=true;w.doneAt=today();wtToSteps(w);saveState();closeSheet();render();toast(T('Отмечено: ответ получен'));}
 function reopenWait(id){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(!w)return;w.done=false;delete w.doneAt;wtToSteps(w);saveState();closeSheet();render();}
 // ══════════ ПРОЗРАЧНОСТЬ ИНТЕРФЕЙСА ══════════
 function applyGlass(){
@@ -1841,7 +1867,8 @@ const IC={
   wrench:[256,`<path fill="currentColor" d="M226.76 69a8 8 0 0 0-12.84-2.88l-40.3 37.19l-17.23-3.7l-3.7-17.23l37.19-40.3A8 8 0 0 0 187 29.24A72 72 0 0 0 88 96a72.3 72.3 0 0 0 6 28.94L33.79 177c-.15.12-.29.26-.43.39a32 32 0 0 0 45.26 45.26c.13-.13.27-.28.39-.42L131.06 162A72 72 0 0 0 232 96a71.6 71.6 0 0 0-5.24-27M160 152a56.14 56.14 0 0 1-27.07-7a8 8 0 0 0-9.92 1.77l-55.9 64.74a16 16 0 0 1-22.62-22.62L109.18 133a8 8 0 0 0 1.77-9.93a56 56 0 0 1 58.36-82.31l-31.2 33.81a8 8 0 0 0-1.94 7.1l5.66 26.33a8 8 0 0 0 6.14 6.14l26.35 5.66a8 8 0 0 0 7.1-1.94l33.81-31.2A56.06 56.06 0 0 1 160 152"/>`],
   swap:[256,`<path fill="currentColor" d="M224 48v48a8 8 0 0 1-8 8h-48a8 8 0 0 1 0-16h28.69l-14.63-14.63a79.56 79.56 0 0 0-56.13-23.43h-.45a79.52 79.52 0 0 0-55.89 22.77a8 8 0 0 1-11.18-11.44a96 96 0 0 1 135 .79L208 76.69V48a8 8 0 0 1 16 0m-37.59 135.29a80 80 0 0 1-112.47-.66L59.31 168H88a8 8 0 0 0 0-16H40a8 8 0 0 0-8 8v48a8 8 0 0 0 16 0v-28.69l14.63 14.63A95.43 95.43 0 0 0 130 222.06h.53a95.36 95.36 0 0 0 67.07-27.33a8 8 0 0 0-11.18-11.44Z"/>`],
   link:[256,`<path fill="currentColor" d="M165.66 90.34a8 8 0 0 1 0 11.32l-64 64a8 8 0 0 1-11.32-11.32l64-64a8 8 0 0 1 11.32 0M215.6 40.4a56 56 0 0 0-79.2 0l-30.06 30.05a8 8 0 0 0 11.32 11.32l30.06-30a40 40 0 0 1 56.57 56.56l-30.07 30.06a8 8 0 0 0 11.31 11.32l30.07-30.11a56 56 0 0 0 0-79.2m-77.26 133.82l-30.06 30.06a40 40 0 1 1-56.56-56.57l30.05-30.05a8 8 0 0 0-11.32-11.32L40.4 136.4a56 56 0 0 0 79.2 79.2l30.06-30.07a8 8 0 0 0-11.32-11.31"/>`],
-  undo:[256,`<path fill="currentColor" d="M224 128a96 96 0 0 1-94.71 96H128a95.38 95.38 0 0 1-65.9-26.2a8 8 0 0 1 11-11.63a80 80 0 1 0-1.67-114.78a3 3 0 0 1-.26.25L44.59 96H72a8 8 0 0 1 0 16H24a8 8 0 0 1-8-8V56a8 8 0 0 1 16 0v29.8L60.25 60A96 96 0 0 1 224 128"/>`]
+  undo:[256,`<path fill="currentColor" d="M224 128a96 96 0 0 1-94.71 96H128a95.38 95.38 0 0 1-65.9-26.2a8 8 0 0 1 11-11.63a80 80 0 1 0-1.67-114.78a3 3 0 0 1-.26.25L44.59 96H72a8 8 0 0 1 0 16H24a8 8 0 0 1-8-8V56a8 8 0 0 1 16 0v29.8L60.25 60A96 96 0 0 1 224 128"/>`],
+  globe:[256,`<path fill="currentColor" d="M128 24a104 104 0 1 0 104 104A104.12 104.12 0 0 0 128 24m88 104a87.6 87.6 0 0 1-3.33 24h-38.51a157.4 157.4 0 0 0 0-48h38.51a87.6 87.6 0 0 1 3.33 24m-114 40h52a115.1 115.1 0 0 1-26 45a115.3 115.3 0 0 1-26-45m-3.9-16a140.8 140.8 0 0 1 0-48h59.88a140.8 140.8 0 0 1 0 48ZM40 128a87.6 87.6 0 0 1 3.33-24h38.51a157.4 157.4 0 0 0 0 48H43.33A87.6 87.6 0 0 1 40 128m114-40h-52a115.1 115.1 0 0 1 26-45a115.3 115.3 0 0 1 26 45m52.33 0h-35.62a135.3 135.3 0 0 0-22.3-45.6A88.29 88.29 0 0 1 206.37 88Zm-98.74-45.6A135.3 135.3 0 0 0 85.29 88H49.63a88.29 88.29 0 0 1 57.96-45.6M49.63 168h35.66a135.3 135.3 0 0 0 22.3 45.6A88.29 88.29 0 0 1 49.63 168m98.78 45.6a135.3 135.3 0 0 0 22.3-45.6h35.66a88.29 88.29 0 0 1-57.96 45.6"/>`]
 };
 function ic(id,z){const i=IC[id];return `<svg width="${z}" height="${z}" viewBox="0 0 ${i[0]} ${i[0]}" fill="none" aria-hidden="true" style="flex-shrink:0">${i[1]}</svg>`;}
 
@@ -1883,7 +1910,7 @@ function svgIcon(id,size){
   return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+inner+'</svg>';
 }
 
-const NAV=[['tasks','tasks','Задачи'],['workouts','sport','Спорт'],['pay','pay','Платежи'],['memos','notes','Заметки'],['auto','auto','Авто'],['report','stats','Статистика'],['settings','settings','Настройки']];
+const NAV=[['tasks','tasks',T('Задачи')],['workouts','sport',T('Спорт')],['pay','pay',T('Платежи')],['memos','notes',T('Заметки')],['auto','auto',T('Авто')],['report','stats',T('Статистика')],['settings','settings',T('Настройки')]];
 function renderNav(){
   $('nav').innerHTML=NAV.map(([id,k,l])=>{const on=A.nav===id;
     return `<button class="nvi${on?' on':''}" onclick="setNav('${id}')" aria-label="${l}"${on?' aria-current="page"':''}>${ic(on?k+'F':k,24)}</button>`;}).join('');
@@ -1905,7 +1932,7 @@ function pgTasks(){
   const strip=getWeekDates(A.weekOffset).map(ds=>{
     const d=new Date(ds+'T00:00:00');
     const ts=A.tasks.filter(t=>t.s!=='done'&&(t.dl===ds||(t.dd===ds&&!t.dl)));
-    return `<button class="wd${ds===sel?' sel':''}${ds===today()?' tod':''}${ts.length?(ts.some(isOver)?' ovd':' has'):''}" data-dt="${ds}" aria-label="${d.getDate()} ${RUM[d.getMonth()]}">${RUD[d.getDay()].toLowerCase()}<b>${d.getDate()}</b><i></i></button>`;
+    return `<button class="wd${ds===sel?' sel':''}${ds===today()?' tod':''}${ts.length?(ts.some(isOver)?' ovd':' has'):''}" data-dt="${ds}" aria-label="${d.getDate()}${DSEP}${RUM[d.getMonth()]}">${lc(RUD[d.getDay()])}<b>${d.getDate()}</b><i></i></button>`;
   }).join('');
   const base=taskBase(),waits=(A.waits||[]).filter(w=>!w.done),got=(A.waits||[]).filter(w=>w.done).sort((a,b)=>(b.doneAt||'').localeCompare(a.doneAt||''));
   const hasCh=t=>(t.ch||[]).length>0;
@@ -1913,25 +1940,25 @@ function pgTasks(){
   const next=base.filter(t=>!hasCh(t)&&!isOver(t)&&t.dl!==today());
   const doneOn=ds=>A.tasks.filter(t=>t.s==='done'&&t.cat!=='ideas'&&t.cat!=='auto'&&(t.doneAt||t.dd)===ds);
   const dn=doneOn(today());
-  const chips=[['all','all','Все',base.length+waits.length],['late','late','Просрочено',late.length],['today','today','Сегодня',tod.length],['next','next','Дальше',next.length],['chain','chain','В процессе',chain.length],['wait','wait','Жду ответа',waits.length],['ok','ok','Готово сегодня',dn.length]]
+  const chips=[['all','all',T('Все'),base.length+waits.length],['late','late',T('Просрочено'),late.length],['today','today',T('Сегодня'),tod.length],['next','next',T('Дальше'),next.length],['chain','chain',T('В процессе'),chain.length],['wait','wait',T('Жду ответа'),waits.length],['ok','ok',T('Готово сегодня'),dn.length]]
     .map(([k,i,l,n])=>`<button class="${flt===k?'on':!n?'z':k==='late'?'r':''}" onclick="setFlt('${k}')" aria-label="${l}: ${n}" aria-pressed="${flt===k}">${ic(i,23)}${n}</button>`).join('');
   const cards=(l,g)=>()=>l.map(t=>card(t,g)).join('');
   const G={
-    ovd:l=>taskGrp('ovd','late','Просрочено',l.length,'var(--red)',cards(l,'ovd'),0),
-    tod:l=>taskGrp('tod','today','Сегодня',l.length,'',cards(l,'tod'),0),
-    tmr:l=>taskGrp('tmr','next','Завтра',l.length,'',cards(l,'tmr'),0),
-    prc:l=>taskGrp('prc','chain','В процессе',l.length,'',cards(l,'prc'),0),
-    wait:()=>taskGrp('wait','wait','Жду ответа',waits.length,'',()=>waits.map(w=>waitRow(w)).join(''),0),
-    lat:l=>taskGrp('lat','next','Запланировано',l.length,'',cards(l,'lat'),0),
-    nod:l=>taskGrp('nod','list','Без срока',l.length,'',cards(l,'nod'),0),
-    got:d=>taskGrp(d?'waitdone':'waitgot','ok','Ответ получен',got.length,'var(--grn)',()=>got.map(w=>waitRow(w)).join(''),d),
-    don:l=>taskGrp('don','ok','Готово',l.length,'var(--grn)',cards(l,'don'),0)
+    ovd:l=>taskGrp('ovd','late',T('Просрочено'),l.length,'var(--red)',cards(l,'ovd'),0),
+    tod:l=>taskGrp('tod','today',T('Сегодня'),l.length,'',cards(l,'tod'),0),
+    tmr:l=>taskGrp('tmr','next',T('Завтра'),l.length,'',cards(l,'tmr'),0),
+    prc:l=>taskGrp('prc','chain',T('В процессе'),l.length,'',cards(l,'prc'),0),
+    wait:()=>taskGrp('wait','wait',T('Жду ответа'),waits.length,'',()=>waits.map(w=>waitRow(w)).join(''),0),
+    lat:l=>taskGrp('lat','next',T('Запланировано'),l.length,'',cards(l,'lat'),0),
+    nod:l=>taskGrp('nod','list',T('Без срока'),l.length,'',cards(l,'nod'),0),
+    got:d=>taskGrp(d?'waitdone':'waitgot','ok',T('Ответ получен'),got.length,'var(--grn)',()=>got.map(w=>waitRow(w)).join(''),d),
+    don:l=>taskGrp('don','ok',T('Готово'),l.length,'var(--grn)',cards(l,'don'),0)
   };
   const r=base.filter(t=>!hasCh(t)),nx=()=>G.tmr(next.filter(t=>t.dl===tomorrow())),lt=()=>G.lat(next.filter(t=>t.dl&&t.dl!==tomorrow()))+G.nod(next.filter(t=>!t.dl));
   let h='';
   if(!isToday){
     const l=base.filter(t=>t.dl===sel||(t.dd===sel&&!t.dl));
-    h=taskGrp('day','today',sd.getDate()+' '+RUM[sd.getMonth()],l.length,'',cards(l,'day'),0)+G.don(doneOn(sel));
+    h=taskGrp('day','today',sd.getDate()+DSEP+RUM[sd.getMonth()],l.length,'',cards(l,'day'),0)+G.don(doneOn(sel));
   }
   else if(flt==='late')h=G.ovd(late);
   else if(flt==='today')h=G.tod(tod);
@@ -1940,18 +1967,18 @@ function pgTasks(){
   else if(flt==='wait')h=G.wait()+G.got(0);
   else if(flt==='ok')h=G.don(dn);
   else h=G.ovd(r.filter(isOver))+G.tod(r.filter(t=>t.dl===today()))+nx()+G.prc(chain)+G.wait()+lt()+G.got(1);
-  if(!h||(flt==='all'&&!base.length&&!waits.length))h=`<div class="em">${ic('ok',44)}${flt==='all'?'Всё готово':'Пусто'}</div>`+h;
+  if(!h||(flt==='all'&&!base.length&&!waits.length))h=`<div class="em">${ic('ok',44)}${flt==='all'?T('Всё готово'):T('Пусто')}</div>`+h;
   const city=wx&&wx.city?String(wx.city).split(',')[0]:'';
   return `<div class="tk"><div class="hc"><div class="hc-t">
-      <button class="hc-d" onclick="A.selDate=today();A.weekOffset=0;render()">${sd.getDate()} ${RUM[sd.getMonth()]}</button>
-      <button class="hc-w" onclick="fetchWeather(true)" aria-label="Обновить погоду">${city?`<span>${escH(city)}</span>`:''}${wx&&wx.temp!=null?ic(WXI[wx.icon]||'wtmp',22)+wx.temp+'°':city?'':ic('wcs',22)}</button>
-    </div><div class="wk"><button onclick="shiftWeek(-1)" aria-label="Прошлая неделя">${ic('left',18)}</button>${strip}<button onclick="shiftWeek(1)" aria-label="Следующая неделя">${ic('right',18)}</button></div></div>
+      <button class="hc-d" onclick="A.selDate=today();A.weekOffset=0;render()">${sd.getDate()}${DSEP}${RUM[sd.getMonth()]}</button>
+      <button class="hc-w" onclick="fetchWeather(true)" aria-label="${T('Обновить погоду')}">${city?`<span>${escH(city)}</span>`:''}${wx&&wx.temp!=null?ic(WXI[wx.icon]||'wtmp',22)+wx.temp+'°':city?'':ic('wcs',22)}</button>
+    </div><div class="wk"><button onclick="shiftWeek(-1)" aria-label="${T('Прошлая неделя')}">${ic('left',18)}</button>${strip}<button onclick="shiftWeek(1)" aria-label="${T('Следующая неделя')}">${ic('right',18)}</button></div></div>
     <div class="fl">${chips}</div></div><div class="pg tl">${h}</div>`;
 }
 function waitRow(w){
   if(w.done)return `<div class="tc" data-del="wait:${w.id}" data-grp="waitdone" onclick="openWait('${w.id}')"><span class="lpi" style="color:var(--grn)">${ic('ok',22)}</span><div class="tc-body"><div class="tc-title" style="color:var(--t2)">${escH(w.who||'—')}</div>${tSub('',w.what)}</div><span class="tv">${fmtD(w.doneAt)}</span></div>`;
   const d=waitDays(w),col=d>=14?'var(--red)':d>=7?'var(--act)':'var(--t2)';
-  return `<div class="tc" data-del="wait:${w.id}" data-grp="wait" onclick="openWait('${w.id}')"><span class="lpi" style="color:${col}">${ic('wait',22)}</span><div class="tc-body"><div class="tc-title">${escH(w.who||'—')}</div>${tSub('',w.what)}${tSub('note',w.stage)}</div><span class="tv" style="color:${col}">${d===0?'сегодня':d+' '+plural(d,'день','дня','дней')}</span></div>`;
+  return `<div class="tc" data-del="wait:${w.id}" data-grp="wait" onclick="openWait('${w.id}')"><span class="lpi" style="color:${col}">${ic('wait',22)}</span><div class="tc-body"><div class="tc-title">${escH(w.who||'—')}</div>${tSub('',w.what)}${tSub('note',w.stage)}</div><span class="tv" style="color:${col}">${d===0?T('сегодня'):d+' '+plural(d,'день','дня','дней')}</span></div>`;
 }
 function tSub(i,x){return x?`<div class="ts">${i?ic(i,15):''}<span>${escH(x)}</span></div>`:'';}
 function shiftWeek(d){
@@ -1972,13 +1999,13 @@ function card(t,grp){
   let right='',col='';
   if(isDone)right=t.doneAt?fmtD(t.doneAt):'';
   else if(ovd){const n=Math.round((new Date(today()+'T00:00:00')-new Date(t.dl+'T00:00:00'))/864e5);right=n+' '+plural(n,'день','дня','дней');col='var(--red)';}
-  else if(st.length)right=st.filter(s=>s.f).length+' из '+st.length;
+  else if(st.length)right=st.filter(s=>s.f).length+(' '+T('из')+' ')+st.length;
   else if(t.dl&&(grp==='lat'||t.cat==='ideas'))right=fmtD(t.dl);
   const step=st.find(s=>!s.f&&!st.some(k=>k.p===s.id));
   const pr=getPrio(t.p);
   return `<div class="tc" data-del="task:${t.id}" data-grp="${grp||'x'}" onclick="openChain(${t.id})">
-    <div class="tc-chk${isDone?' on':''}" style="--pc:var(--p-${pr.id})" role="checkbox" aria-checked="${isDone}" aria-label="Готово. Приоритет: ${pr.l}" onclick="toggleDone(event,${t.id})"></div>
-    <div class="tc-body"><div class="tc-title${isDone?' done':''}">${escH(t.title)}</div>${step?tSub('chain',step.x):''}${st.length&&t.dl&&!ovd&&!isDone?tSub('next',fmtD(t.dl)):''}${st.length&&ovd?tSub('ok',st.filter(s=>s.f).length+' из '+st.length):''}${rem?tSub('bell',fmtDT(rem)):''}${tSub('note',t.note)}</div>
+    <div class="tc-chk${isDone?' on':''}" style="--pc:var(--p-${pr.id})" role="checkbox" aria-checked="${isDone}" aria-label="${T('Готово. Приоритет:')} ${pr.l}" onclick="toggleDone(event,${t.id})"></div>
+    <div class="tc-body"><div class="tc-title${isDone?' done':''}">${escH(t.title)}</div>${step?tSub('chain',step.x):''}${st.length&&t.dl&&!ovd&&!isDone?tSub('next',fmtD(t.dl)):''}${st.length&&ovd?tSub('ok',st.filter(s=>s.f).length+(' '+T('из')+' ')+st.length):''}${rem?tSub('bell',fmtDT(rem)):''}${tSub('note',t.note)}</div>
     ${right?`<span class="tv" style="color:${col||'var(--t2)'}">${right}</span>`:''}
   </div>`;
 }
@@ -2073,10 +2100,10 @@ function totalReps(ex){
 function fmtEx(ex){
   if(isBike(ex.n))return bikeTxt(ex);
   if(ex.ladder){
-    return 'до '+ex.ladder+' · '+totalReps(ex);
+    return (T('до#n')+' ')+ex.ladder+' · '+totalReps(ex);
   }
   if(ex.mixedW&&ex.sets){
-    return ex.sets.map(s=>s.r+'×'+s.w).join('/')+'кг';
+    return ex.sets.map(s=>s.r+'×'+s.w).join('/')+T('кг');
   }
   if(ex.mixed&&Array.isArray(ex.r)){
     return ex.s+'×'+ex.r.join('/');
@@ -2087,42 +2114,42 @@ function fmtEx(ex){
 function fmtExPrev(ex){
   if(isBike(ex.n))return bikeTxt(ex);
   if(ex.ladder){
-    return 'до '+ex.ladder+' · '+totalReps(ex);
+    return (T('до#n')+' ')+ex.ladder+' · '+totalReps(ex);
   }
   if(ex.mixedW&&ex.sets){
     // Компактно: если все r одинаковые — Nx R (W1/W2кг), иначе просто Nx подх
     const ws=ex.sets.map(s=>s.w);
     const rs=ex.sets.map(s=>s.r);
     const allSameR=rs.every(r=>r===rs[0]);
-    if(allSameR) return ex.s+'×'+rs[0]+' ('+[...new Set(ws)].join('/')+'кг)';
-    return ex.s+' подх · разн.';
+    if(allSameR) return ex.s+'×'+rs[0]+' ('+[...new Set(ws)].join('/')+(T('кг')+')');
+    return ex.s+(' '+T('подх · разн.'));
   }
-  if(ex.mixed&&Array.isArray(ex.r)) return ex.s+'×'+ex.r.join('/')+(ex.w>0?' · '+ex.w+'кг':'');
-  return ex.s+'×'+ex.r+(ex.w>0?' · '+ex.w+'кг':'');
+  if(ex.mixed&&Array.isArray(ex.r)) return ex.s+'×'+ex.r.join('/')+(ex.w>0?' · '+ex.w+T('кг'):'');
+  return ex.s+'×'+ex.r+(ex.w>0?' · '+ex.w+T('кг'):'');
 }
 
   
 // ── WHOOP-подобные компоненты: кольцо и строка метрики ──
-function fmtNum(n){return Math.round(n*10)/10===Math.round(n)?String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(Math.round(n*10)/10).replace('.',',');}
+function fmtNum(n){return Math.round(n*10)/10===Math.round(n)?String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0'):String(Math.round(n*10)/10).replace('.',LANG==='en'?'.':',');}
 function wkStats(list){
   let ex=0,sets=0,reps=0,ton=0;
   list.forEach(w=>{ex+=groupExs(w.exs).length;w.exs.forEach(e=>{if(!isBike(e.n))ton+=exVol(e);sets+=e.ladder?1:(e.s||(e.sets?e.sets.length:1));if(!isBike(e.n))reps+=totalReps(e)||0;});});
   return{n:list.length,ex,sets,reps,ton};
 }
 // «12×25/12×30кг» → «12×25 / 12×30 кг», дробь через запятую
-function wkTxt(t){return escH(String(t).replace(/\//g,' / ').replace(/(\d)\.(\d)/g,'$1,$2').replace(/(\d)кг/g,'$1 кг'));}
+function wkTxt(t){return escH(String(t).replace(/\//g,' / ').replace(/(\d)\.(\d)/g,LANG==='en'?'$1.$2':'$1,$2').replace(/(\d)(кг|kg)/g,'$1 $2'));}
 function wkType(id){
   const t=(A.workoutTypes||[]).find(x=>x.id===id)||WORKOUT_TYPES.find(x=>x.id===id);
-  return{icon:t?t.svgId||t.id:'workout',l:t?t.l:'Тренировка'};
+  return{icon:t?t.svgId||t.id:'workout',l:t?T(t.l):T('Тренировка')};
 }
-function wkShort(ds){const d=new Date(ds+'T00:00:00'),M=['янв.','февр.','мар.','апр.','мая','июня','июля','авг.','сент.','окт.','нояб.','дек.'];
-  return d.getDate()+' '+M[d.getMonth()]+(ds.slice(0,4)!==today().slice(0,4)?' '+ds.slice(0,4):'');}
+function wkShort(ds){const d=new Date(ds+'T00:00:00'),M=[T('янв.'),T('февр.'),T('мар.'),T('апр.'),T('мая'),T('июня'),T('июля'),T('авг.'),T('сент.'),T('окт.'),T('нояб.'),T('дек.')];
+  return d.getDate()+DSEP+M[d.getMonth()]+(ds.slice(0,4)!==today().slice(0,4)?' '+ds.slice(0,4):'');}
 // Стрелка к прошлой тренировке того же типа: сравниваем только общие упражнения
 function wkArrow(w,prev){
   if(!prev)return '';
   const names=new Set(prev.exs.map(e=>e.n)),common=new Set(w.exs.map(e=>e.n).filter(n=>names.has(n)));
   const a=common.size?volSum(w.exs.filter(e=>common.has(e.n))):wVol(w),b=common.size?volSum(prev.exs.filter(e=>common.has(e.n))):wVol(prev);
-  return a>b?`<span style="color:var(--grn);display:flex" role="img" aria-label="Лучше прошлой">${ic('inc',19)}</span>`:a<b?`<span style="color:var(--red);display:flex" role="img" aria-label="Слабее прошлой">${ic('dec',19)}</span>`:'';
+  return a>b?`<span style="color:var(--grn);display:flex" role="img" aria-label="${T('Лучше прошлой')}">${ic('inc',19)}</span>`:a<b?`<span style="color:var(--red);display:flex" role="img" aria-label="${T('Слабее прошлой')}">${ic('dec',19)}</span>`:'';
 }
 function wkCard(w,def){
   if(!A._wkOpen)A._wkOpen={};
@@ -2131,9 +2158,9 @@ function wkCard(w,def){
   const exs=groupExs(w.exs),pg=prev?groupExs(prev.exs):[];
   const body=!open?'':`<div class="wb">${exs.map(ex=>{
     const pe=pg.find(e=>e.n===ex.n),a=exVol(ex),b=pe?exVol(pe):0,bike=isBike(ex.n),c=!pe||a===b?'':a>b?'inc':'dec';
-    return `<div class="we"><div class="we-l"><b>${escH(ex.n)}</b>${pe?`<small>пред. ${wkTxt(fmtExPrev(pe))}</small>`:''}</div><div class="we-r"${c?` style="color:var(--${c==='inc'?'grn':'red'})"`:''}><b><span>${c?ic(c,15):''}${wkTxt(fmtEx(ex)+(!ex.ladder&&!ex.mixedW&&ex.w>0&&!bike?' · '+ex.w+'кг':''))}</span></b><small>всего ${fmtNum(totalReps(ex))}${bike?' мин':''}</small></div></div>`;}).join('')}
-    <button class="sb" onclick="openEditWorkout('${w.id}')">${ic('edit',19)}Изменить</button></div>`;
-  return `<div class="wk-card" data-del="wk:${w.id}" data-grp="wk"><button class="wh" aria-expanded="${open}" onclick="A._wkOpen['${w.id}']=${!open};softRender()"><span class="lpi">${svgIcon(t.icon,23)}</span><span class="sr-t">${escH(w.name||t.l)}<small>${wkShort(w.date)} · ${exs.length} упр.</small></span>${wkArrow(w,prev)}</button>${body}</div>`;
+    return `<div class="we"><div class="we-l"><b>${escH(ex.n)}</b>${pe?`<small>${T('пред.')} ${wkTxt(fmtExPrev(pe))}</small>`:''}</div><div class="we-r"${c?` style="color:var(--${c==='inc'?'grn':'red'})"`:''}><b><span>${c?ic(c,15):''}${wkTxt(fmtEx(ex)+(!ex.ladder&&!ex.mixedW&&ex.w>0&&!bike?' · '+ex.w+T('кг'):''))}</span></b><small>${T('всего')} ${fmtNum(totalReps(ex))}${bike?(' '+T('мин')):''}</small></div></div>`;}).join('')}
+    <button class="sb" onclick="openEditWorkout('${w.id}')">${ic('edit',19)}${T('Изменить')}</button></div>`;
+  return `<div class="wk-card" data-del="wk:${w.id}" data-grp="wk"><button class="wh" aria-expanded="${open}" onclick="A._wkOpen['${w.id}']=${!open};softRender()"><span class="lpi">${svgIcon(t.icon,23)}</span><span class="sr-t">${escH(w.name||t.l)}<small>${wkShort(w.date)} · ${exs.length} ${T('упр.')}</small></span>${wkArrow(w,prev)}</button>${body}</div>`;
 }
 // Один большой круг из трёх колец: тренировки, объём, мышцы
 function tripleRing(p,val,cols){
@@ -2144,9 +2171,9 @@ function tripleRing(p,val,cols){
 // Показатель с прошлым периодом: зелёная вверх, янтарная вниз
 function mt(icon,val,lbl,cur,prev,ptxt,col){
   const d=prev==null?'':cur>prev?'inc':cur<prev?'dec':'eq';
-  return `<div class="mt"><span style="display:flex;color:${col||'var(--t2)'}">${ic(icon,23)}</span><span class="mt-v"><b>${val}</b><small>${lbl}</small></span>${d?`<span class="mt-p" style="color:var(--${d==='inc'?'grn':d==='dec'?'act':'t2'})" title="Прошлый период">${ptxt}${d==='eq'?' =':ic(d,14)}</span>`:''}</div>`;
+  return `<div class="mt"><span style="display:flex;color:${col||'var(--t2)'}">${ic(icon,23)}</span><span class="mt-v"><b>${val}</b><small>${lbl}</small></span>${d?`<span class="mt-p" style="color:var(--${d==='inc'?'grn':d==='dec'?'act':'t2'})" title="${T('Прошлый период')}">${ptxt}${d==='eq'?' =':ic(d,14)}</span>`:''}</div>`;
 }
-function tonTxt(n){return n>=1000?fmtNum(Math.round(n/100)/10)+' т':fmtNum(Math.round(n))+' кг';}
+function tonTxt(n){return n>=1000?fmtNum(Math.round(n/100)/10)+(' '+T('т')):fmtNum(Math.round(n))+(' '+T('кг'));}
 function pgWorkouts(){
   const t0=today(),y0=+t0.slice(0,4),m0=+t0.slice(5,7),mon=getMondayOf(t0);
   const sorted=[...A.workouts].sort((a,b)=>b.date.localeCompare(a.date));
@@ -2161,13 +2188,13 @@ function pgWorkouts(){
   const hit=hits(inP),past=sorted.find(w=>w.date<=t0);
   const rest=past?Math.round((new Date(t0+'T00:00:00')-new Date(past.date+'T00:00:00'))/864e5):null;
   const pl=(n,a,b,d)=>plural(n,a,b,d);
-  let h=`<div class="tk"><div class="hc hs"><div class="act-seg">${[['w','Нед.'],['m','Мес.'],['q','3 мес.'],['y','Год'],['a','Всё']].map(x=>`<button class="act-b${x[0]===per?' on':''}" aria-pressed="${x[0]===per}" onclick="setWkPer('${x[0]}')">${x[1]}</button>`).join('')}</div>
-    <div class="hr">${tripleRing([c.n/mx(c.n,P('n')),c.ton/mx(c.ton,P('ton')),hit/GR.length],tonTxt(c.ton))}<div class="hl">${mt('sport',c.n,pl(c.n,'тренировка','тренировки','тренировок'),c.n,P('n'),P('n'),'var(--rg1)')}${mt('ton',tonTxt(c.ton),'объём',c.ton,P('ton'),p?tonTxt(p.ton):'','var(--rg2)')}${mt('body',hit+' из '+GR.length,'мышцы',hit,p?hits(pP):null,p?hits(pP):'','var(--rg3)')}</div></div></div>
+  let h=`<div class="tk"><div class="hc hs"><div class="act-seg">${[['w',T('Нед.')],['m',T('Мес.')],['q',T('3 мес.')],['y',T('Год')],['a',T('Всё')]].map(x=>`<button class="act-b${x[0]===per?' on':''}" aria-pressed="${x[0]===per}" onclick="setWkPer('${x[0]}')">${x[1]}</button>`).join('')}</div>
+    <div class="hr">${tripleRing([c.n/mx(c.n,P('n')),c.ton/mx(c.ton,P('ton')),hit/GR.length],tonTxt(c.ton))}<div class="hl">${mt('sport',c.n,pl(c.n,'тренировка','тренировки','тренировок'),c.n,P('n'),P('n'),'var(--rg1)')}${mt('ton',tonTxt(c.ton),T('объём'),c.ton,P('ton'),p?tonTxt(p.ton):'','var(--rg2)')}${mt('body',hit+(' '+T('из')+' ')+GR.length,T('мышцы'),hit,p?hits(pP):null,p?hits(pP):'','var(--rg3)')}</div></div></div>
     <div class="sg mg">${mt('list',c.ex,pl(c.ex,'упражнение','упражнения','упражнений'),c.ex,P('ex'),p?fmtNum(p.ex):'')}${mt('sets',fmtNum(c.sets),pl(c.sets,'подход','подхода','подходов'),c.sets,P('sets'),p?fmtNum(p.sets):'')}${mt('rep',fmtNum(c.reps),pl(c.reps,'повтор','повтора','повторов'),c.reps,P('reps'),p?fmtNum(p.reps):'')}${rest!=null?mt('rest',rest,pl(rest,'день отдыха','дня отдыха','дней отдыха')):''}</div></div><div class="pg tl">`;
-  h+=taskGrp('wkw','today','Эта неделя',week.length,'',()=>week.map((w,i)=>wkCard(w,i===0)).join(''),0);
+  h+=taskGrp('wkw','today',T('Эта неделя'),week.length,'',()=>week.map((w,i)=>wkCard(w,i===0)).join(''),0);
   const M={};old.forEach(w=>{(M[w.date.slice(0,7)]=M[w.date.slice(0,7)]||[]).push(w);});
   Object.keys(M).sort().reverse().forEach((k,i)=>{h+=taskGrp('wk'+k,'hist',RUMF[+k.slice(5)-1]+(+k.slice(0,4)!==y0?' '+k.slice(0,4):''),M[k].length,'',()=>M[k].map(w=>wkCard(w,0)).join(''),i?1:0);});
-  if(!sorted.length)h+=`<div class="em">${ic('sport',44)}Тренировок пока нет</div>`;
+  if(!sorted.length)h+=`<div class="em">${ic('sport',44)}${T('Тренировок пока нет')}</div>`;
   return h+'</div>';
 }
 
@@ -2177,8 +2204,8 @@ function setWkPer(k){A._wkPer=k;softRender();}
 // PAGE: AUTO
 // ═══════════════════════════════════════════════════════════
 // ══════════ АВТО ══════════
-const AUTO_T={task:['tasks','Задача'],repair:['wrench','Ремонт'],replace:['swap','Замена']};
-function kmTxt(k){const n=Number(k);return k===''||k==null||isNaN(n)?'':n.toLocaleString('ru')+' км';}
+const AUTO_T={task:['tasks',T('Задача')],repair:['wrench',T('Ремонт')],replace:['swap',T('Замена')]};
+function kmTxt(k){const n=Number(k);return k===''||k==null||isNaN(n)?'':n.toLocaleString(LOC)+(' '+T('км'));}
 // В истории тип работы хранится значком в начале строки — показываем иконкой
 function svcItem(x){
   const s=String(x),r=s.startsWith('🔧')?'wrench':s.startsWith('🔄')?'swap':'check';
@@ -2189,9 +2216,9 @@ function pgAuto(){
   if(!A.autoService) A.autoService=seedAutoService();
   const act=A.autoTasks.filter(t=>t.s!=='done'),svc=[...A.autoService].sort((a,b)=>b.date.localeCompare(a.date));
   const last=svc.find(s=>kmTxt(s.km));
-  return `<div class="tk"><div class="hc ah"><div><b>${last?kmTxt(last.km):'Авто'}</b>${svc.length?`<small>обслуживание ${wkShort(svc[0].date)}</small>`:''}</div>${ic('auto',38)}</div></div><div class="pg tl">
-    ${taskGrp('auto','wrench','Задачи',act.length,'',()=>act.map(t=>`<div class="tc" data-del="atask:${t.id}" data-grp="atask" onclick="openAutoEdit('${t.id}')"><span class="lpi" style="color:var(--p-${t.p||'yellow'})">${ic((AUTO_T[t.type]||AUTO_T.task)[0],22)}</span><div class="tc-body"><div class="tc-title">${escH(t.title)}</div>${tSub('note',t.note)}</div></div>`).join(''),0)||`<div class="em">${ic('ok',44)}Задач нет</div>`}
-    ${taskGrp('svc','hist','История обслуживания',svc.length,'',()=>svc.map(s=>`<div class="tc sv" data-del="svc:${s.id}" data-grp="svc" onclick="openServiceEdit('${s.id}')"><div class="tc-body"><div class="sv-h"><b>${fmtDFull(s.date)}</b><span>${kmTxt(s.km)}</span></div>${(s.items||[]).map(svcItem).join('')}${tSub('note',s.note)}</div></div>`).join(''),0)}</div>`;
+  return `<div class="tk"><div class="hc ah"><div><b>${last?kmTxt(last.km):T('Авто')}</b>${svc.length?`<small>${T('обслуживание')} ${wkShort(svc[0].date)}</small>`:''}</div>${ic('auto',38)}</div></div><div class="pg tl">
+    ${taskGrp('auto','wrench',T('Задачи'),act.length,'',()=>act.map(t=>`<div class="tc" data-del="atask:${t.id}" data-grp="atask" onclick="openAutoEdit('${t.id}')"><span class="lpi" style="color:var(--p-${t.p||'yellow'})">${ic((AUTO_T[t.type]||AUTO_T.task)[0],22)}</span><div class="tc-body"><div class="tc-title">${escH(t.title)}</div>${tSub('note',t.note)}</div></div>`).join(''),0)||`<div class="em">${ic('ok',44)}${T('Задач нет')}</div>`}
+    ${taskGrp('svc','hist',T('История обслуживания'),svc.length,'',()=>svc.map(s=>`<div class="tc sv" data-del="svc:${s.id}" data-grp="svc" onclick="openServiceEdit('${s.id}')"><div class="tc-body"><div class="sv-h"><b>${fmtDFull(s.date)}</b><span>${kmTxt(s.km)}</span></div>${(s.items||[]).map(svcItem).join('')}${tSub('note',s.note)}</div></div>`).join(''),0)}</div>`;
 }
 function seedAutoTasks(){
   return[
@@ -2216,18 +2243,18 @@ function segPick(id,opts,val){
 }
 function segSet(id,v){$(id).value=v;$(id+'_s').querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});}
 function autoFields(t){
-  return `<div class="ss"><div class="sl">Описание</div><textarea class="si" id="aeT" rows="2" placeholder="Что нужно сделать?">${escH(t.title||'')}</textarea></div>
-    <div class="ss"><div class="sl">Тип</div>${segPick('aeType',Object.entries(AUTO_T).map(([k,x])=>[k,x[0],x[1]]),AUTO_T[t.type]?t.type:'task')}</div>
-    <div class="ss"><div class="sl">Приоритет</div><div class="pr-r" id="aeP_s">${PRIOS.map(p=>`<button class="pbtn${(t.p||'yellow')===p.id?' on':''}" data-v="${p.id}" aria-label="${p.l}" onclick="segSet('aeP','${p.id}')"><span class="psq" style="background:var(--p-${p.id})"></span></button>`).join('')}</div><input type="hidden" id="aeP" value="${t.p||'yellow'}"></div>
-    <div class="ss"><div class="sl">Заметка</div><textarea class="si" id="aeN" rows="2">${escH(t.note||'')}</textarea></div>`;
+  return `<div class="ss"><div class="sl">${T('Описание')}</div><textarea class="si" id="aeT" rows="2" placeholder="${T('Что нужно сделать?')}">${escH(t.title||'')}</textarea></div>
+    <div class="ss"><div class="sl">${T('Тип')}</div>${segPick('aeType',Object.entries(AUTO_T).map(([k,x])=>[k,x[0],x[1]]),AUTO_T[t.type]?t.type:'task')}</div>
+    <div class="ss"><div class="sl">${T('Приоритет')}</div><div class="pr-r" id="aeP_s">${PRIOS.map(p=>`<button class="pbtn${(t.p||'yellow')===p.id?' on':''}" data-v="${p.id}" aria-label="${p.l}" onclick="segSet('aeP','${p.id}')"><span class="psq" style="background:var(--p-${p.id})"></span></button>`).join('')}</div><input type="hidden" id="aeP" value="${t.p||'yellow'}"></div>
+    <div class="ss"><div class="sl">${T('Заметка')}</div><textarea class="si" id="aeN" rows="2">${escH(t.note||'')}</textarea></div>`;
 }
 function openAutoEdit(id){
   const t=(A.autoTasks||[]).find(x=>x.id===id);if(!t)return;
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Задача по авто</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>${autoFields(t)}
-    <div class="ss two"><div><div class="sl">Пробег, км</div><input class="si" id="aeKm" type="number" inputmode="numeric" value="${escH(t.km||'')}"></div><div><div class="sl">Дата</div><input type="date" class="si" id="aeDl" value="${t.dl||today()}"></div></div>
-    <button class="btn-s" onclick="completeAutoTask('${id}')">Выполнено, в историю</button>
-    <button class="btn-sec" onclick="saveAutoEdit('${id}')">Сохранить</button>
-    <button class="wk-del-link" onclick="delAutoTask('${id}')">${ic("trash",20)}Удалить</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Задача по авто')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>${autoFields(t)}
+    <div class="ss two"><div><div class="sl">${T('Пробег, км')}</div><input class="si" id="aeKm" type="number" inputmode="numeric" value="${escH(t.km||'')}"></div><div><div class="sl">${T('Дата')}</div><input type="date" class="si" id="aeDl" value="${t.dl||today()}"></div></div>
+    <button class="btn-s" onclick="completeAutoTask('${id}')">${T('Выполнено, в историю')}</button>
+    <button class="btn-sec" onclick="saveAutoEdit('${id}')">${T('Сохранить')}</button>
+    <button class="wk-del-link" onclick="delAutoTask('${id}')">${ic("trash",20)}${T('Удалить')}</button>`);
 }
 function autoRead(t){
   t.title=($('aeT')?.value||'').trim()||t.title;t.note=($('aeN')?.value||'').trim();
@@ -2236,7 +2263,7 @@ function autoRead(t){
 function saveAutoEdit(id){
   const t=(A.autoTasks||[]).find(x=>x.id===id);if(!t)return;
   autoRead(t);t.km=$('aeKm')?.value||'';t.dl=$('aeDl')?.value||'';
-  saveState();closeSheet();softRender();toast('Сохранено');
+  saveState();closeSheet();softRender();toast(T('Сохранено'));
 }
 function completeAutoTask(id){
   if(!A.autoTasks||!A.autoService) return;
@@ -2249,31 +2276,31 @@ function completeAutoTask(id){
   if(ex){ex.items.push(label);if(t.note)ex.note=[ex.note,t.note].filter(Boolean).join('\n');}
   else A.autoService.push({id:'s'+Date.now(),date,km,items:[label],note:t.note});
   A.autoTasks=A.autoTasks.filter(x=>x.id!==id);
-  saveState();closeSheet();softRender();toast('Записано в историю');
+  saveState();closeSheet();softRender();toast(T('Записано в историю'));
 }
 function delAutoTask(id){
-  if(!confirm('Удалить задачу?'))return;
+  if(!confirm(T('Удалить задачу?')))return;
   A.autoTasks=(A.autoTasks||[]).filter(x=>x.id!==id);
-  saveState();closeSheet();softRender();toast('Удалено');
+  saveState();closeSheet();softRender();toast(T('Удалено'));
 }
 function openAutoTask(){
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Новая задача</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>${autoFields({})}
-    <button class="btn-s" onclick="saveAutoTask()">Добавить</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Новая задача')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>${autoFields({})}
+    <button class="btn-s" onclick="saveAutoTask()">${T('Добавить')}</button>`);
 }
 function saveAutoTask(){
-  if(!($('aeT')?.value||'').trim()){toast('Введи описание');return;}
+  if(!($('aeT')?.value||'').trim()){toast(T('Введи описание'));return;}
   const t={id:'a'+Date.now(),title:'',p:'yellow',s:'todo',note:''};autoRead(t);
   (A.autoTasks=A.autoTasks||[]).unshift(t);
-  saveState();closeSheet();softRender();toast('Задача добавлена');
+  saveState();closeSheet();softRender();toast(T('Задача добавлена'));
 }
 function openServiceEdit(id){
   const s=(A.autoService||[]).find(x=>x.id===id);if(!s)return;
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Обслуживание</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss two"><div><div class="sl">Пробег, км</div><input class="si" id="seKm" type="number" inputmode="numeric" value="${kmTxt(s.km)?escH(s.km):''}"></div><div><div class="sl">Дата</div><input type="date" class="si" id="seDl" value="${s.date}"></div></div>
-    <div class="ss"><div class="sl">Работы</div><textarea class="si" id="seItems" rows="5">${escH((s.items||[]).join('\n'))}</textarea></div>
-    <div class="ss"><div class="sl">Заметка</div><textarea class="si" id="seNote" rows="2">${escH(s.note||'')}</textarea></div>
-    <button class="btn-s" onclick="saveServiceEdit('${id}')">Сохранить</button>
-    <button class="wk-del-link" onclick="delService('${id}')">${ic("trash",20)}Удалить</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Обслуживание')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss two"><div><div class="sl">${T('Пробег, км')}</div><input class="si" id="seKm" type="number" inputmode="numeric" value="${kmTxt(s.km)?escH(s.km):''}"></div><div><div class="sl">${T('Дата')}</div><input type="date" class="si" id="seDl" value="${s.date}"></div></div>
+    <div class="ss"><div class="sl">${T('Работы')}</div><textarea class="si" id="seItems" rows="5">${escH((s.items||[]).join('\n'))}</textarea></div>
+    <div class="ss"><div class="sl">${T('Заметка')}</div><textarea class="si" id="seNote" rows="2">${escH(s.note||'')}</textarea></div>
+    <button class="btn-s" onclick="saveServiceEdit('${id}')">${T('Сохранить')}</button>
+    <button class="wk-del-link" onclick="delService('${id}')">${ic("trash",20)}${T('Удалить')}</button>`);
 }
 function saveServiceEdit(id){
   const s=A.autoService.find(x=>x.id===id);if(!s)return;
@@ -2281,12 +2308,12 @@ function saveServiceEdit(id){
   s.km=($('seKm')?.value||'').trim()||'—';
   s.items=($('seItems')?.value||'').split('\n').map(x=>x.trim()).filter(Boolean);
   s.note=($('seNote')?.value||'').trim();
-  saveState();closeSheet();softRender();toast('Сохранено');
+  saveState();closeSheet();softRender();toast(T('Сохранено'));
 }
 function delService(id){
-  if(!confirm('Удалить запись?'))return;
+  if(!confirm(T('Удалить запись?')))return;
   A.autoService=A.autoService.filter(x=>x.id!==id);
-  saveState();closeSheet();softRender();toast('Удалено');
+  saveState();closeSheet();softRender();toast(T('Удалено'));
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2301,10 +2328,10 @@ function pgReport(){
   const cnt=(f,t)=>({d:done.filter(x=>x.doneAt&&x.doneAt>=f&&(!t||x.doneAt<t)).length,a:tasks.filter(x=>x.dd&&x.dd>=f&&(!t||x.dd<t)).length});
   const cu=cnt(from),p0=pfrom?cnt(pfrom,from):null,pr=p0&&(p0.d||p0.a)?p0:null;
   const pct=cu.a?Math.min(100,Math.round(cu.d/cu.a*100)):cu.d?100:0;
-  return `<div class="tk"><div class="hc hs"><div class="act-seg">${[['w','Неделя'],['m','Месяц'],['y','Год'],['a','Всё']].map(x=>`<button class="act-b${x[0]===per?' on':''}" aria-pressed="${x[0]===per}" onclick="A._repPer='${x[0]}';softRender()">${x[1]}</button>`).join('')}</div>
-    <div class="hr">${tripleRing([pct/100,cu.d/Math.max(cu.d,pr?pr.d:0,1),active.length?ovd/active.length:0],pct+'%',['var(--rg1)','var(--rg3)','var(--red)'])}<div class="hl">${mt('tasks',pct+'%','закрыто',0,null,'','var(--rg1)')}${mt('ok',fmtNum(cu.d),'выполнено',cu.d,pr?pr.d:null,pr?pr.d:'','var(--rg3)')}${mt('late',ovd,'просрочено',0,null,'',ovd?'var(--red)':'')}</div></div></div>
-    <div class="sg mg">${mt('plus',fmtNum(cu.a),'добавлено',cu.a,pr?pr.a:null,pr?pr.a:'')}${mt('list',fmtNum(active.length),'активных')}</div></div><div class="pg tl">
-    ${taskGrp('stdone','ok','Выполнено',done.length,'',()=>doneTreeHtml(done),1)}${trainStatsHtml()}</div>`;
+  return `<div class="tk"><div class="hc hs"><div class="act-seg">${[['w',T('Неделя')],['m',T('Месяц')],['y',T('Год')],['a',T('Всё')]].map(x=>`<button class="act-b${x[0]===per?' on':''}" aria-pressed="${x[0]===per}" onclick="A._repPer='${x[0]}';softRender()">${x[1]}</button>`).join('')}</div>
+    <div class="hr">${tripleRing([pct/100,cu.d/Math.max(cu.d,pr?pr.d:0,1),active.length?ovd/active.length:0],pct+'%',['var(--rg1)','var(--rg3)','var(--red)'])}<div class="hl">${mt('tasks',pct+'%',T('закрыто'),0,null,'','var(--rg1)')}${mt('ok',fmtNum(cu.d),T('выполнено'),cu.d,pr?pr.d:null,pr?pr.d:'','var(--rg3)')}${mt('late',ovd,T('просрочено'),0,null,'',ovd?'var(--red)':'')}</div></div></div>
+    <div class="sg mg">${mt('plus',fmtNum(cu.a),T('добавлено'),cu.a,pr?pr.a:null,pr?pr.a:'')}${mt('list',fmtNum(active.length),T('активных'))}</div></div><div class="pg tl">
+    ${taskGrp('stdone','ok',T('Выполнено'),done.length,'',()=>doneTreeHtml(done),1)}${trainStatsHtml()}</div>`;
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2323,58 +2350,59 @@ function setTgl(i,l,sub,on,go){
 // Последняя копия: pln6_bk ставится и при первом запуске (отсчёт недели), тогда копии ещё не было
 function bkLast(){
   let t=0;try{t=+localStorage.getItem('pln6_bk')||0;if(t&&localStorage.getItem('pln6_bk0')===String(t))t=0;}catch(e){}
-  if(!t)return 'ещё не было';
+  if(!t)return T('ещё не было');
   const d=new Date(t),k=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  return fmtD(k).toLowerCase()+', '+pad(d.getHours())+':'+pad(d.getMinutes());
+  return lc(fmtD(k))+', '+pad(d.getHours())+':'+pad(d.getMinutes());
 }
 function bkOn(){try{return localStorage.getItem('pln6_bkoff')!=='1';}catch(e){return true;}}
 function bkToggle(){try{bkOn()?localStorage.setItem('pln6_bkoff','1'):localStorage.removeItem('pln6_bkoff');}catch(e){}softRender();}
 function pgSettings(){
-  const s=A.sub,back=t=>`<div class="st-b"><button onclick="goSub(null)" aria-label="Назад">${ic('left',20)}</button><h1>${t}</h1></div>`;
+  const s=A.sub,back=t=>`<div class="st-b"><button onclick="goSub(null)" aria-label="${T('Назад')}">${ic('left',20)}</button><h1>${t}</h1></div>`;
   const doneN=A.tasks.filter(t=>t.s==='done').length;
   if(s==='theme'){
     const auto=A.theme==='auto',ui=A.ui||UI0;
     const tile=([id,t])=>`<button class="${!auto&&A.theme===id?'on':''}" onclick="pickTheme('${id}')" aria-pressed="${!auto&&A.theme===id}"><span class="tp" ${t.wall?`data-wall="${id}" style="--pc:rgba(255,255,255,.17)"`:`style="background:${t.bg};--pc:${t.pc}"`}><i></i><i></i><i></i><i></i></span>${t.l}</button>`;
-    return `<div class="st">${back('Тема')}<div class="sg">${setTgl('','Как на телефоне','Светлая или тёмная',auto,"pickTheme(A.theme==='auto'?'"+(ui.last||'w1')+"':'auto')")}</div>
+    return `<div class="st">${back(T('Тема'))}<div class="sg">${setTgl('',T('Как на телефоне'),T('Светлая или тёмная'),auto,"pickTheme(A.theme==='auto'?'"+(ui.last||'w1')+"':'auto')")}</div>
       <div class="sg"><div class="tg">${Object.entries(THEMES).map(tile).join('')}</div></div>
-      <div class="sg"><label class="rg-s" style="display:block"><div>Прозрачность<b id="glv_glass">${ui.glass}%</b></div><input type="range" min="0" max="100" value="${ui.glass}" oninput="setGlass(this.value,'glass')"></label>
-      <label class="rg-s" style="display:block"><div>Размытие<b id="glv_blur">${Math.round(ui.blur*2.5)}%</b></div><input type="range" min="0" max="40" value="${ui.blur}" oninput="setGlass(this.value,'blur')"></label></div></div>`;
+      <div class="sg"><label class="rg-s" style="display:block"><div>${T('Прозрачность')}<b id="glv_glass">${ui.glass}%</b></div><input type="range" min="0" max="100" value="${ui.glass}" oninput="setGlass(this.value,'glass')"></label>
+      <label class="rg-s" style="display:block"><div>${T('Размытие')}<b id="glv_blur">${Math.round(ui.blur*2.5)}%</b></div><input type="range" min="0" max="40" value="${ui.blur}" oninput="setGlass(this.value,'blur')"></label></div></div>`;
   }
-  if(s==='backup')return `<div class="st">${back('Резервная копия')}<div class="sg big"><span class="so">${ic('cloud',34)}</span><b>${bkLast()==='ещё не было'?'Копии ещё не было':'Последняя: '+bkLast()}</b><small>Задачи, тренировки, платежи, заметки, авто</small>
-      <button class="sb a" onclick="exportBackup();softRender()">${ic('dl',22)}Скачать копию</button><button class="sb" style="margin-top:4px" onclick="importBackup()">${ic('ul',22)}Восстановить из файла</button></div>
-      <div class="sg">${setTgl('bell','Напоминать','Раз в 7 дней',bkOn(),'bkToggle()')}</div></div>`;
+  if(s==='lang')return `<div class="st">${back(T('Язык'))}<div class="sg">${LANGS.map(([id,l])=>`<button class="sr" style="min-height:56px" aria-pressed="${langSet()===id}" onclick="setLang('${id}')"><span class="sr-t">${l}</span>${langSet()===id?ic('check',20).replace('<svg','<svg class="ok"'):''}</button>`).join('')}</div></div>`;
+  if(s==='backup')return `<div class="st">${back(T('Резервная копия'))}<div class="sg big"><span class="so">${ic('cloud',34)}</span><b>${bkLast()===T('ещё не было')?T('Копии ещё не было'):(T('Последняя:')+' ')+bkLast()}</b><small>${T('Задачи, тренировки, платежи, заметки, авто')}</small>
+      <button class="sb a" onclick="exportBackup();softRender()">${ic('dl',22)}${T('Скачать копию')}</button><button class="sb" style="margin-top:4px" onclick="importBackup()">${ic('ul',22)}${T('Восстановить из файла')}</button></div>
+      <div class="sg">${setTgl('bell',T('Напоминать'),T('Раз в 7 дней'),bkOn(),'bkToggle()')}</div></div>`;
   if(s==='clear'){
     if(A._cd==null)A._cd=30;
-    const o=[[7,'Старше недели'],[30,'Старше месяца'],[90,'Старше 3 месяцев'],[180,'Старше полугода'],[365,'Старше года'],[0,'Все выполненные']],n=doneOlderThan(A._cd).length;
-    return `<div class="st">${back('Выполненные')}<div class="sg">${o.map(([d,l])=>`<button class="sr" style="min-height:54px" aria-pressed="${A._cd===d}" onclick="A._cd=${d};softRender()"><span class="sr-t">${l}</span><span class="sr-v">${doneOlderThan(d).length}</span>${A._cd===d?ic('check',20).replace('<svg','<svg class="ok"'):'<span style="width:20px"></span>'}</button>`).join('')}</div>
-      <button class="sb d" ${n?'':'disabled'} onclick="doClearDone(${A._cd})">${ic('trash',21)}${n?'Удалить '+n+' '+plural(n,'задачу','задачи','задач'):'Удалять нечего'}</button></div>`;
+    const o=[[7,T('Старше недели')],[30,T('Старше месяца')],[90,T('Старше 3 месяцев')],[180,T('Старше полугода')],[365,T('Старше года')],[0,T('Все выполненные')]],n=doneOlderThan(A._cd).length;
+    return `<div class="st">${back(T('Выполненные'))}<div class="sg">${o.map(([d,l])=>`<button class="sr" style="min-height:54px" aria-pressed="${A._cd===d}" onclick="A._cd=${d};softRender()"><span class="sr-t">${l}</span><span class="sr-v">${doneOlderThan(d).length}</span>${A._cd===d?ic('check',20).replace('<svg','<svg class="ok"'):'<span style="width:20px"></span>'}</button>`).join('')}</div>
+      <button class="sb d" ${n?'':'disabled'} onclick="doClearDone(${A._cd})">${ic('trash',21)}${n?T('Удалить {x}',{x:n+' '+plural(n,'задачу','задачи','задач')}):T('Удалять нечего')}</button></div>`;
   }
   if(s==='about'){
     const r=(l,v)=>`<div class="sr" style="min-height:50px"><span class="sr-t">${l}</span><span class="sr-v">${v}</span></div>`;
-    return `<div class="st">${back('О приложении')}<img class="ab-ic" src="/icon.png" alt="Planner Go" width="96" height="96"><div class="sg">${r('Версия',VER)}${r('Задачи',A.tasks.length)}${r('Выполнено',doneN)}${r('Тренировки',A.workouts.length)}</div>
-      <div class="sh-l">Лицензии</div><div class="sg">${r('Phosphor Icons','MIT')}${r('Ionicons','MIT')}${r('Tabler Icons','MIT')}${r('Погода: Open-Meteo','CC BY 4.0')}</div></div>`;
+    return `<div class="st">${back(T('О приложении'))}<img class="ab-ic" src="/icon.png" alt="Planner Go" width="96" height="96"><div class="sg">${r(T('Версия'),VER)}${r(T('Задачи'),A.tasks.length)}${r(T('Выполнено'),doneN)}${r(T('Тренировки'),A.workouts.length)}</div>
+      <div class="sh-l">${T('Лицензии')}</div><div class="sg">${r('Phosphor Icons','MIT')}${r('Ionicons','MIT')}${r('Tabler Icons','MIT')}${r(T('Погода: Open-Meteo'),'CC BY 4.0')}</div></div>`;
   }
   const np='Notification' in window?Notification.permission:'none';
-  return `<div class="st"><h1>Настройки</h1>
-    <button class="hero" onclick="goSub('backup')"><span class="so">${ic('cloud',26)}</span><span class="sr-t">Резервная копия<small>Последняя: ${bkLast()}</small></span>${ic('right',19)}</button>
-    <div class="sh-l">Общие</div><div class="sg">${setRow('theme','Тема','',A.theme==='auto'?'Как на телефоне':THEMES[themeNow()].l,"goSub('theme')")}${setRow('bell','Уведомления','',np==='granted'?'Включены':'Выключены','requestNotifPermission()')}</div>
-    <div class="sh-l">Спорт</div><div class="sg">${setRow('sport','Типы тренировок','',(A.workoutTypes||[]).length,'openManageWorkoutTypes()')}${setRow('hist','Вернуть старую историю','','','addOldWorkouts()')}</div>
-    <div class="sh-l">Данные</div><div class="sg">${setRow('broom','Выполненные','',doneN,"goSub('clear')")}</div>
-    <div class="sg">${setRow('info','О приложении','','',"goSub('about')")}</div></div>`;
+  return `<div class="st"><h1>${T('Настройки')}</h1>
+    <button class="hero" onclick="goSub('backup')"><span class="so">${ic('cloud',26)}</span><span class="sr-t">${T('Резервная копия')}<small>${T('Последняя:')} ${bkLast()}</small></span>${ic('right',19)}</button>
+    <div class="sh-l">${T('Общие')}</div><div class="sg">${setRow('globe',T('Язык'),'',LANGS.find(x=>x[0]===langSet())[1],"goSub('lang')")}${setRow('theme',T('Тема'),'',A.theme==='auto'?T('Как на телефоне'):THEMES[themeNow()].l,"goSub('theme')")}${setRow('bell',T('Уведомления'),'',np==='granted'?T('Включены'):T('Выключены'),'requestNotifPermission()')}</div>
+    <div class="sh-l">${T('Спорт')}</div><div class="sg">${setRow('sport',T('Типы тренировок'),'',(A.workoutTypes||[]).length,'openManageWorkoutTypes()')}${setRow('hist',T('Вернуть старую историю'),'','','addOldWorkouts()')}</div>
+    <div class="sh-l">${T('Данные')}</div><div class="sg">${setRow('broom',T('Выполненные'),'',doneN,"goSub('clear')")}</div>
+    <div class="sg">${setRow('info',T('О приложении'),'','',"goSub('about')")}</div></div>`;
 }
 
 // Старая история тренировок: только добавляет недостающие, имеющиеся не трогает
 function addOldWorkouts(){
   const ids=new Set(A.workouts.map(w=>String(w.id))),key=w=>w.date+'|'+w.type,have=new Set(A.workouts.map(key));
   const add=seedWorkouts().filter(w=>!ids.has(String(w.id))&&!have.has(key(w)));
-  if(!add.length){toast('Вся история уже на месте');return;}
-  if(!confirm('Добавить '+add.length+' '+plural(add.length,'тренировку','тренировки','тренировок')+' из старых записей? Имеющиеся не изменятся.'))return;
+  if(!add.length){toast(T('Вся история уже на месте'));return;}
+  if(!confirm(T('Добавить {x} из старых записей? Имеющиеся не изменятся.',{x:add.length+' '+plural(add.length,'тренировку','тренировки','тренировок')})))return;
   A.workouts=A.workouts.concat(add);
   migrateLadderExercises();migrateLadderNames();bikeMigrate();
-  saveState();render();toast('Добавлено: '+add.length);
+  saveState();render();toast((T('Добавлено:')+' ')+add.length);
 }
 function kindSeg(k){
-  return `<div class="act-seg" style="flex:1;margin-right:12px">${[['task','tasks','Задача'],['wait','wait','Жду ответа']].map(([v,i,l])=>`<button class="act-b${v===k?' on':''}" aria-pressed="${v===k}" onclick="${v===k?'':`kindGo('${v}')`}">${ic(i,18)}${l}</button>`).join('')}</div>`;
+  return `<div class="act-seg" style="flex:1;margin-right:12px">${[['task','tasks',T('Задача')],['wait','wait',T('Жду ответа')]].map(([v,i,l])=>`<button class="act-b${v===k?' on':''}" aria-pressed="${v===k}" onclick="${v===k?'':`kindGo('${v}')`}">${ic(i,18)}${l}</button>`).join('')}</div>`;
 }
 // Переключение «Задача ⇄ Жду ответа» не теряет введённое
 let _kd={};
@@ -2401,7 +2429,7 @@ function openChain(id){
   _cv={id,sel:0,x:0,y:0,k:1};
   let v=$('chv');if(!v){v=document.createElement('div');v.id='chv';document.body.appendChild(v);}
   v.className='chv on';
-  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()" aria-label="Назад">${ic('left',20)}</button><div class="chv-t" id="chvT"></div><button class="chv-b" onclick="chEditTask()" aria-label="Изменить задачу">${ic('edit',20)}</button></div>
+  v.innerHTML=`<div class="chv-top"><button class="chv-b" onclick="closeChain()" aria-label="${T('Назад')}">${ic('left',20)}</button><div class="chv-t" id="chvT"></div><button class="chv-b" onclick="chEditTask()" aria-label="${T('Изменить задачу')}">${ic('edit',20)}</button></div>
     <div class="chv-vp" id="chvVp"><div class="chv-w" id="chvW"></div></div>
     <div class="chv-bar" id="chvBar"></div>`;
   chRender();chFit();chBind();
@@ -2460,7 +2488,7 @@ function chRender(){
   });
   h+='</svg>';
   const rp=L.pos[0];
-  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px"><div class="chn-x">${escH(t.title)}</div>${t.dl?`<div class="chn-d">срок ${chDt(t.dl)}</div>`:''}</div>`;
+  h+=`<div class="chn root${_cv.sel===0?' sel':''}${_cv.lk&&_cv.sel&&(()=>{const z=(t.ch||[]).find(q=>q.id===_cv.sel);return z&&((z.p||0)===0||(z.q||[]).includes(0));})()?' src':''}" data-n="0" style="left:${rp.x}px;top:${rp.y}px"><div class="chn-x">${escH(t.title)}</div>${t.dl?`<div class="chn-d">${T('срок')} ${chDt(t.dl)}</div>`:''}</div>`;
   const selS=(t.ch||[]).find(z=>z.id===_cv.sel),lkSrc=new Set(selS?[selS.p||0,...(selS.q||[])]:[]);
   (t.ch||[]).forEach(s=>{
     const q=L.pos[s.id];if(!q)return;
@@ -2483,12 +2511,12 @@ function chLinkTap(x){
 }
 function chFin(id){
   const t=chTask();const s=(t.ch||[]).find(x=>x.id===id);if(!s)return;
-  s.f=s.f?0:1;stepToWt(s);saveState();chRender();toast(s.f?'Ветка завершена':'Ветка возобновлена');
+  s.f=s.f?0:1;stepToWt(s);saveState();chRender();toast(s.f?T('Ветка завершена'):T('Ветка возобновлена'));
 }
 function chBar(){
   const sel=_cv.sel,st=sel?(chTask().ch||[]).find(x=>x.id===sel):null;
   const b=(i,l,go,c)=>`<button class="${c||''}" onclick="${go}">${ic(i,22)}${l}</button>`;
-  $('chvBar').innerHTML=b('plus','Шаг',`chStep(0,${st?sel:0})`,'a')+(st?b('link','Связь','chLk()',_cv.lk?'on':'')+b(st.f?'undo':'ok',st.f?'Открыть':'Готово',`chFin(${sel})`,st.f?'':'g')+b('trash','Удалить',`chDel(${sel})`,'d'):'');
+  $('chvBar').innerHTML=b('plus',T('Шаг'),`chStep(0,${st?sel:0})`,'a')+(st?b('link',T('Связь'),'chLk()',_cv.lk?'on':'')+b(st.f?'undo':'ok',st.f?T('Открыть'):T('Готово'),`chFin(${sel})`,st.f?'':'g')+b('trash',T('Удалить'),`chDel(${sel})`,'d'):'');
 }
 function chApply(){const w=$('chvW');if(w)w.style.transform=`translate(${_cv.x}px,${_cv.y}px) scale(${_cv.k})`;}
 function chFit(){
@@ -2517,7 +2545,7 @@ function chCarryEnd(x,y,apply){
   const t=chTask();if(!t)return;
   const n=chUnder(x,y,c.skip);
   const s=t.ch.find(q=>q.id===c.id);
-  if(n){if(s){s.p=+n.dataset.n;s.ox=0;s.oy=0;_cv.sel=c.id;saveState();toast('Шаг привязан');}}
+  if(n){if(s){s.p=+n.dataset.n;s.ox=0;s.oy=0;_cv.sel=c.id;saveState();toast(T('Шаг привязан'));}}
   else if(s&&Math.hypot(x-c.sx,y-c.sy)>12){
     const vr=$('chvVp').getBoundingClientRect(),L=_cv.L;
     const tx=(x-vr.left-_cv.x)/_cv.k-c.gx,ty=(y-vr.top-_cv.y)/_cv.k-c.gy;
@@ -2600,9 +2628,9 @@ function chInfo(id){
   const s=id?(t.ch||[]).find(x=>x.id===id):null;
   if(id&&!s)return;
   const x=s?s.x:t.title,d=s?s.d:(t.dl||t.dd||''),n=s?s.n:t.note;
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Задача'}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss chi"><b>${escH(x)}</b>${n?`<p>${escH(n)}</p>`:''}${d?`<time>${s||!t.dl?'':'срок '}${chDt(d)||fmtD(d)}</time>`:''}</div>
-    <button class="btn-s" onclick="${s?`chStep(${id},0)`:'chEditTask()'}">Изменить</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?T('Шаг'):T('Задача')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss chi"><b>${escH(x)}</b>${n?`<p>${escH(n)}</p>`:''}${d?`<time>${s||!t.dl?'':(T('срок')+' ')}${chDt(d)||fmtD(d)}</time>`:''}</div>
+    <button class="btn-s" onclick="${s?`chStep(${id},0)`:'chEditTask()'}">${T('Изменить')}</button>`);
 }
 function chEditTask(){openEdit(_cv.id);}
 // После правки задачи с доски: доска остаётся открытой, если задача жива
@@ -2611,16 +2639,16 @@ function chBack(){if(_cv){if(chTask())chRender();else closeChain();}}
 function chStep(id,parent){
   const t=chTask();if(!t)return;
   const s=id?(t.ch||[]).find(x=>x.id===id):null;
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?'Шаг':'Новый шаг'}</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss"><div class="sl">Что произошло</div><textarea class="si" id="chX" rows="2">${s?escH(s.x):''}</textarea></div>
-    <div class="ss"><div class="sl">Заметки</div><textarea class="si" id="chN" rows="3">${s?escH(s.n||''):''}</textarea></div>
-    <div class="ss"><div class="sl">Дата</div><input type="date" class="si" id="chD" value="${s?s.d||today():today()}"></div>
-    <button class="btn-s" onclick="chSave(${id},${parent})">Сохранить</button>`);
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${s?T('Шаг'):T('Новый шаг')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss"><div class="sl">${T('Что произошло')}</div><textarea class="si" id="chX" rows="2">${s?escH(s.x):''}</textarea></div>
+    <div class="ss"><div class="sl">${T('Заметки')}</div><textarea class="si" id="chN" rows="3">${s?escH(s.n||''):''}</textarea></div>
+    <div class="ss"><div class="sl">${T('Дата')}</div><input type="date" class="si" id="chD" value="${s?s.d||today():today()}"></div>
+    <button class="btn-s" onclick="chSave(${id},${parent})">${T('Сохранить')}</button>`);
 }
 function chSave(id,parent){
   const t=chTask();if(!t)return;
   const x=($('chX')?.value||'').trim(),d=$('chD')?.value||today();
-  if(!x){toast('Введи, что произошло');return;}
+  if(!x){toast(T('Введи, что произошло'));return;}
   t.ch=t.ch||[];
   const nt=($('chN')?.value||'').trim();
   if(id){const s=t.ch.find(q=>q.id===id);if(s){s.x=x;s.d=d;s.n=nt;stepToWt(s);}}
@@ -2631,38 +2659,38 @@ function chDel(id){
   const t=chTask();if(!t)return;
   const rm=new Set([id]);let grow=true;
   while(grow){grow=false;t.ch.forEach(s=>{if(!rm.has(s.id)&&rm.has(s.p)){rm.add(s.id);grow=true;}});}
-  if(!confirm(rm.size>1?'Удалить шаг и всё, что после него ('+rm.size+')?':'Удалить шаг?'))return;
+  if(!confirm(rm.size>1?T('Удалить шаг и всё, что после него ({n})?',{n:rm.size}):T('Удалить шаг?')))return;
   const par=(t.ch.find(s=>s.id===id)||{}).p||0;
   t.ch=t.ch.filter(s=>!rm.has(s.id));t.ch.forEach(s=>{if(s.q)s.q=s.q.filter(i=>!rm.has(i));});
-  _cv.sel=par;saveState();chRender();toast(rm.size>1?'Ветка удалена':'Шаг удалён');
+  _cv.sel=par;saveState();chRender();toast(rm.size>1?T('Ветка удалена'):T('Шаг удалён'));
 }
 
 function openEdit(id){
   A.edit={...A.tasks.find(t=>t.id===id)};
-  if(!A.edit.title){toast('Задача не найдена');return;}
+  if(!A.edit.title){toast(T('Задача не найдена'));return;}
   showTaskSheet(!!A.edit.id);
 }
 
 function showTaskSheet(isEdit,rem){
   const e=A.edit||{},idea=e.cat==='ideas',dl=e.dl||'',p=e.p||'yellow';
   const remVal=rem!=null?rem:A.reminders[e.id]?dtLocal(A.reminders[e.id]):'';
-  const days=[['Сегодня',today()],['Завтра',tomorrow()],['+3',addDays(3)],['+7',addDays(7)],['Нет','']];
+  const days=[[T('Сегодня'),today()],[T('Завтра'),tomorrow()],['+3',addDays(3)],['+7',addDays(7)],[T('Нет'),'']];
   openSheet(`
     <div class="sht-hdr">
-      ${isEdit?`<span class="sht-ttl">${idea?'Идея':'Задача'}</span>`:idea?memoSeg('idea'):kindSeg('task')}
-      <button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button>
+      ${isEdit?`<span class="sht-ttl">${idea?T('Идея'):T('Задача')}</span>`:idea?memoSeg('idea'):kindSeg('task')}
+      <button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button>
     </div>
-    <div class="ss"><div class="sl">Название</div>
-      <textarea class="si" id="fT" rows="2" placeholder="${idea?'Идея':'Что нужно сделать?'}">${escH(e.title||'')}</textarea></div>
-    <div class="ss"><div class="sl">Приоритет</div><div class="pr-r" id="fP_s">${PRIOS.map(x=>`<button class="pbtn${p===x.id?' on':''}" data-v="${x.id}" aria-label="${x.l}" aria-pressed="${p===x.id}" onclick="A.edit.p='${x.id}';segSet('fP','${x.id}')"><span class="psq" style="background:var(--p-${x.id})"></span></button>`).join('')}</div><input type="hidden" id="fP" value="${p}"></div>
-    <div class="ss"><div class="sl">Срок</div>
+    <div class="ss"><div class="sl">${T('Название')}</div>
+      <textarea class="si" id="fT" rows="2" placeholder="${idea?T('Идея'):T('Что нужно сделать?')}">${escH(e.title||'')}</textarea></div>
+    <div class="ss"><div class="sl">${T('Приоритет')}</div><div class="pr-r" id="fP_s">${PRIOS.map(x=>`<button class="pbtn${p===x.id?' on':''}" data-v="${x.id}" aria-label="${x.l}" aria-pressed="${p===x.id}" onclick="A.edit.p='${x.id}';segSet('fP','${x.id}')"><span class="psq" style="background:var(--p-${x.id})"></span></button>`).join('')}</div><input type="hidden" id="fP" value="${p}"></div>
+    <div class="ss"><div class="sl">${T('Срок')}</div>
       <div class="act-seg dl-s">${days.map(([l,v])=>`<button class="act-b${dl===v?' on':''}" aria-pressed="${dl===v}" data-dl="${v}" onclick="setDl('${v}')">${l}</button>`).join('')}</div>
-      <input type="date" class="si" id="fDl" value="${dl}" onchange="setDl(this.value)" aria-label="Дата"></div>
-    <div class="ss"><div class="sl">Напоминание</div><input type="datetime-local" class="si" id="fRem" value="${remVal}"></div>
-    <div class="ss"><div class="sl">Заметка</div><textarea class="si" id="fN" rows="2">${escH(e.note||'')}</textarea></div>
-    <button class="btn-s" onclick="saveTask()">${isEdit?'Сохранить':'Добавить'}</button>
-    ${isEdit&&e.s==='done'?`<button class="btn-sec bi" onclick="resumeTask(${e.id})">${ic('undo',21)}Возобновить</button>`:''}
-    ${isEdit?`<button class="wk-del-link" onclick="delTask(${e.id})">${ic("trash",20)}Удалить</button>`:''}
+      <input type="date" class="si" id="fDl" value="${dl}" onchange="setDl(this.value)" aria-label="${T('Дата')}"></div>
+    <div class="ss"><div class="sl">${T('Напоминание')}</div><input type="datetime-local" class="si" id="fRem" value="${remVal}"></div>
+    <div class="ss"><div class="sl">${T('Заметка')}</div><textarea class="si" id="fN" rows="2">${escH(e.note||'')}</textarea></div>
+    <button class="btn-s" onclick="saveTask()">${isEdit?T('Сохранить'):T('Добавить')}</button>
+    ${isEdit&&e.s==='done'?`<button class="btn-sec bi" onclick="resumeTask(${e.id})">${ic('undo',21)}${T('Возобновить')}</button>`:''}
+    ${isEdit?`<button class="wk-del-link" onclick="delTask(${e.id})">${ic("trash",20)}${T('Удалить')}</button>`:''}
   `);
 }
 
@@ -2675,11 +2703,11 @@ function setDl(v){
 
 function saveTask(){
   const title=($('fT')?.value||'').trim();
-  if(!title){toast('Введи название задачи');return;}
+  if(!title){toast(T('Введи название задачи'));return;}
   const dl=$('fDl')?.value||'';
   const note=($('fN')?.value||'').trim();
   const rem=$('fRem')?.value||'',remTs=rem?new Date(rem).getTime():0;
-  if(rem&&remTs<=Date.now()&&!(A.edit.id&&A.reminders[A.edit.id]&&dtLocal(A.reminders[A.edit.id])===rem)){toast('Время напоминания уже прошло');return;}
+  if(rem&&remTs<=Date.now()&&!(A.edit.id&&A.reminders[A.edit.id]&&dtLocal(A.reminders[A.edit.id])===rem)){toast(T('Время напоминания уже прошло'));return;}
   const task={
     ...A.edit,
     title, dl, note,
@@ -2701,14 +2729,14 @@ function saveTask(){
     delete A.reminders[task.id];
   }
   saveState();closeSheet();render();chBack();
-  toast(A.edit.id?'Сохранено':'Задача добавлена');
+  toast(A.edit.id?T('Сохранено'):T('Задача добавлена'));
 }
 
 function delTask(id){
-  if(!confirm('Удалить задачу?'))return;
+  if(!confirm(T('Удалить задачу?')))return;
   A.tasks=A.tasks.filter(t=>t.id!==id);
   delete A.reminders[id];
-  saveState();closeSheet();render();chBack();toast('Задача удалена');
+  saveState();closeSheet();render();chBack();toast(T('Задача удалена'));
 }
 
 function toggleDone(e,id){
@@ -2722,7 +2750,7 @@ function toggleDone(e,id){
 function resumeTask(id){
   const t=A.tasks.find(t=>t.id===id);if(!t)return;
   t.s='todo';delete t.doneAt;
-  saveState();closeSheet();render();chBack();toast('Задача возобновлена');
+  saveState();closeSheet();render();chBack();toast(T('Задача возобновлена'));
 }
 
 
@@ -2731,12 +2759,12 @@ function resumeTask(id){
 // ═══════════════════════════════════════════════════════════
 function openManageWorkoutTypes(sel){
   if(!A.workoutTypes||!A.workoutTypes.length)A.workoutTypes=[...WORKOUT_TYPES];
-  const O=[['chest','Грудь'],['back','Спина'],['legs','Ноги'],['arms','Руки'],['cardio','Кардио'],['full','Фулл'],['swim','Плавание'],['bike','Велосипед'],['yoga','Йога'],['stretch','Растяжка'],['fight','Бокс'],['run','Бег']];
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Типы тренировок</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic('x',18)}</button></div>
-    <div class="ss"><div class="sg" style="margin:0">${A.workoutTypes.map(t=>`<div class="sr" style="min-height:56px"><span class="so">${svgIcon(t.svgId||t.id,21)}</span><span class="sr-t">${escH(t.l)}</span>${t.custom?`<button class="exb-ic dng" onclick="delWorkoutType('${t.id}')" aria-label="Удалить тип">${ic('trash',19)}</button>`:''}</div>`).join('')}</div></div>
-    <div class="ss"><div class="sl">Новый тип</div><input class="si" id="wtName" placeholder="Название"></div>
+  const O=[['chest',T('Грудь')],['back',T('Спина')],['legs',T('Ноги')],['arms',T('Руки')],['cardio',T('Кардио')],['full',T('Фулл')],['swim',T('Плавание')],['bike',T('Велосипед')],['yoga',T('Йога')],['stretch',T('Растяжка')],['fight',T('Бокс')],['run',T('Бег')]];
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Типы тренировок')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic('x',18)}</button></div>
+    <div class="ss"><div class="sg" style="margin:0">${A.workoutTypes.map(t=>`<div class="sr" style="min-height:56px"><span class="so">${svgIcon(t.svgId||t.id,21)}</span><span class="sr-t">${escH(T(t.l))}</span>${t.custom?`<button class="exb-ic dng" onclick="delWorkoutType('${t.id}')" aria-label="${T('Удалить тип')}">${ic('trash',19)}</button>`:''}</div>`).join('')}</div></div>
+    <div class="ss"><div class="sl">${T('Новый тип')}</div><input class="si" id="wtName" placeholder="${T('Название')}"></div>
     <div class="ss"><div class="tyg">${O.map(([id,l])=>`<button id="wsvg_${id}" class="${id==='full'?'on':''}" onclick="selWtSvg('${id}')"><span class="so">${svgIcon(id,22)}</span>${l}</button>`).join('')}</div><input type="hidden" id="wtSvgId" value="full"></div>
-    <button class="btn-s" onclick="addWorkoutType()">Добавить</button>`);
+    <button class="btn-s" onclick="addWorkoutType()">${T('Добавить')}</button>`);
 }
 function selWtSvg(id){
   document.querySelectorAll('.tyg button').forEach(e=>e.classList.toggle('on',e.id==='wsvg_'+id));
@@ -2744,24 +2772,24 @@ function selWtSvg(id){
 }
 function addWorkoutType(){
   const name=($('wtName')?.value||'').trim();
-  if(!name){toast('Введи название');return;}
+  if(!name){toast(T('Введи название'));return;}
   const svgId=$('wtSvgId')?.value||'full';
   if(!A.workoutTypes) A.workoutTypes=[...WORKOUT_TYPES];
   A.workoutTypes.push({id:'wt_'+Date.now(),l:name,svgId,custom:true});
-  saveState();closeSheet();render();toast('Тип добавлен');
+  saveState();closeSheet();render();toast(T('Тип добавлен'));
 }
 function delWorkoutType(id){
-  if(!confirm('Удалить тип?'))return;
+  if(!confirm(T('Удалить тип?')))return;
   A.workoutTypes=A.workoutTypes.filter(t=>t.id!==id);
   saveState();closeSheet();render();
 }
 
 function openNewWorkout(){
   if(!A.workoutTypes||!A.workoutTypes.length)A.workoutTypes=[...WORKOUT_TYPES];
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Новая тренировка</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic('x',18)}</button></div>
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Новая тренировка')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic('x',18)}</button></div>
     <div class="ss"><div class="sg" style="margin:0">${A.workoutTypes.map(t=>{
       const last=A.workouts.filter(w=>w.type===t.id).sort((a,b)=>b.date.localeCompare(a.date))[0];
-      return `<button class="sr" onclick="openWorkoutForm('${t.id}')"><span class="so">${svgIcon(t.svgId||t.id,21)}</span><span class="sr-t">${escH(t.l)}</span>${last?`<span class="sr-v">${wkShort(last.date)}</span>`:''}${ic('right',17)}</button>`;}).join('')}</div></div>`);
+      return `<button class="sr" onclick="openWorkoutForm('${t.id}')"><span class="so">${svgIcon(t.svgId||t.id,21)}</span><span class="sr-t">${escH(T(t.l))}</span>${last?`<span class="sr-v">${wkShort(last.date)}</span>`:''}${ic('right',17)}</button>`;}).join('')}</div></div>`);
 }
 
 // ══════════ ФОРМА ТРЕНИРОВКИ (модель: блок = упражнение + список подходов) ══════════
@@ -2799,9 +2827,9 @@ function prevText(pe){
   if(!pe)return'';
   if(isBike(pe.n))return bikeTxt(pe);
   let t;
-  if(pe.ladder) t='до '+pe.ladder+' · '+totalReps(pe);
-  else t=fmtEx(pe)+((pe.w>0&&!pe.mixedW)?(' '+pe.w+'кг'):'')+' · '+totalReps(pe);
-  if(pe.mixedW){const b=bestSet(pe);if(b)t+=' · лучший: '+b.w+'кг×'+b.r;}
+  if(pe.ladder) t=(T('до#n')+' ')+pe.ladder+' · '+totalReps(pe);
+  else t=fmtEx(pe)+((pe.w>0&&!pe.mixedW)?(' '+pe.w+T('кг')):'')+' · '+totalReps(pe);
+  if(pe.mixedW){const b=bestSet(pe);if(b)t+=(' · '+T('лучший:')+' ')+b.w+(T('кг')+'×')+b.r;}
   return t;
 }
 // последнее выполнение упражнения по названию (в любых тренировках)
@@ -2844,9 +2872,9 @@ function exWhOpen(inp){
   exWhClose();
   const bd=document.createElement('div');bd.id='exWhBd';bd.className='exwh-bd';bd.onclick=exWhClose;document.body.appendChild(bd);
   const w=document.createElement('div');w.id='exWh';w.className='exwh';
-  w.innerHTML=`<div class="exwh-h"><input class="si" id="exWhQ" placeholder="Поиск или новое упражнение" autocomplete="off" oninput="exWhFill()"><button class="exwh-x" onclick="exWhClose()" aria-label="Закрыть">${ic("x",18)}</button></div>
+  w.innerHTML=`<div class="exwh-h"><input class="si" id="exWhQ" placeholder="${T('Поиск или новое упражнение')}" autocomplete="off" oninput="exWhFill()"><button class="exwh-x" onclick="exWhClose()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
     <div class="exwh-w"><div class="exwh-band"></div><div class="exwh-l" id="exWhL" onscroll="exWhScr()"></div></div>
-    <button class="btn-s" onclick="exWhOk()">Выбрать</button>`;
+    <button class="btn-s" onclick="exWhOk()">${T('Выбрать')}</button>`;
   document.body.appendChild(w);w._inp=inp;
   if(window.visualViewport)window.visualViewport.addEventListener('resize',exWhPos);
   exWhFill(inp.value);exWhPos();
@@ -2857,8 +2885,8 @@ function exWhFill(sel){
   let names=Object.keys(all).filter(n=>!k||exKey(n).includes(k));
   const exists=Object.keys(all).some(n=>exKey(n)===k);
   let h=names.map(n=>`<div class="exwh-i" data-n="${escH(n)}">${escH(n)}</div>`).join('');
-  if(k&&!exists)h+=`<div class="exwh-i" data-new="1" data-n="${escH(q.replace(/\s+/g,' ').trim())}">＋ Добавить «${escH(q.trim())}»</div>`;
-  const L=$('exWhL');L.innerHTML=h||'<div class="exwh-i">Нет упражнений</div>';
+  if(k&&!exists)h+=`<div class="exwh-i" data-new="1" data-n="${escH(q.replace(/\s+/g,' ').trim())}">${T('＋ Добавить «')}${escH(q.trim())}»</div>`;
+  const L=$('exWhL');L.innerHTML=h||('<div class="exwh-i">'+T('Нет упражнений')+'</div>');
   L.onclick=e=>{const it=e.target.closest('.exwh-i');if(!it)return;const i=[...L.children].indexOf(it);L.scrollTo({top:i*EXW_H,behavior:'smooth'});};
   let idx=0;
   if(typeof sel==='string'&&sel){const i=names.findIndex(n=>exKey(n)===exKey(sel));if(i>=0)idx=i;}
@@ -2880,10 +2908,10 @@ function exWhOk(){
 }
 function setRowHtml(k,s,ph,bike){
   return `<div class="exr"><span class="exr-n">${k+1}</span>
-    <input class="si sr" type="number" inputmode="numeric" placeholder="${ph&&ph.r?escH(ph.r):bike?'мин':'повт.'}" value="${s&&s.r!==''&&s.r!=null?escH(s.r):''}">
+    <input class="si sr" type="number" inputmode="numeric" placeholder="${ph&&ph.r?escH(ph.r):bike?T('мин'):T('повт.')}" value="${s&&s.r!==''&&s.r!=null?escH(s.r):''}">
     <span class="exr-x">${bike?'·':'×'}</span>
-    <input class="si sw" type="number" inputmode="decimal" step="any" placeholder="${ph&&(ph.w||!bike)?escH(ph.w):bike?'уровень':'кг'}" value="${s&&s.w!==''&&s.w!=null&&!(s.w===0&&(s.r===''||s.r==null))?escH(s.w):''}">
-    <button class="exr-del" onclick="delSet(this)" aria-label="Убрать подход">${ic('x',17)}</button></div>`;
+    <input class="si sw" type="number" inputmode="decimal" step="any" placeholder="${ph&&(ph.w||!bike)?escH(ph.w):bike?T('уровень'):T('кг')}" value="${s&&s.w!==''&&s.w!=null&&!(s.w===0&&(s.r===''||s.r==null))?escH(s.w):''}">
+    <button class="exr-del" onclick="delSet(this)" aria-label="${T('Убрать подход')}">${ic('x',17)}</button></div>`;
 }
 function exBlockHtml(b,pe,peDate){
   const i=_exSeq++,bike=isBike(b.n);
@@ -2894,27 +2922,27 @@ function exBlockHtml(b,pe,peDate){
   const ladOk=isLadderName(b.n)||ladOn;
   return `<div class="exb" id="exBlock${i}" data-i="${i}" data-ph='${escH(JSON.stringify(phs))}'>
     <div class="exb-h">
-      <button class="exb-fold" onclick="foldEx(${i})" aria-label="Свернуть" id="exFold${i}">${ic('down',17)}</button>
-      <input class="si exn" placeholder="Упражнение" autocomplete="off" readonly inputmode="none" value="${escH(b.n||'')}" onclick="exWhOpen(this)" onchange="onExName(${i})">
-      <button class="exb-ic" onclick="moveExUp(${i})" aria-label="Выше">${ic('up',17)}</button>
-      <button class="exb-ic" onclick="moveExDown(${i})" aria-label="Ниже">${ic('down',17)}</button>
-      <button class="exb-ic dng" onclick="removeEx(${i})" aria-label="Удалить упражнение">${ic('trash',19)}</button>
+      <button class="exb-fold" onclick="foldEx(${i})" aria-label="${T('Свернуть')}" id="exFold${i}">${ic('down',17)}</button>
+      <input class="si exn" placeholder="${T('Упражнение')}" autocomplete="off" readonly inputmode="none" value="${escH(b.n||'')}" onclick="exWhOpen(this)" onchange="onExName(${i})">
+      <button class="exb-ic" onclick="moveExUp(${i})" aria-label="${T('Выше')}">${ic('up',17)}</button>
+      <button class="exb-ic" onclick="moveExDown(${i})" aria-label="${T('Ниже')}">${ic('down',17)}</button>
+      <button class="exb-ic dng" onclick="removeEx(${i})" aria-label="${T('Удалить упражнение')}">${ic('trash',19)}</button>
     </div>
     <div class="exb-sum" id="exSum${i}" style="display:none" onclick="foldEx(${i})"></div>
     <div class="exb-body" id="exBody${i}">
       <div class="exb-prev" id="exPrev${i}" style="display:${pe?'flex':'none'}">${pe?prevLine(peDate,pe):''}</div>
       <label class="exb-lad" id="exLadLbl${i}" style="display:${ladOk?'flex':'none'}">
-        <input type="checkbox" class="exl" ${ladOn?'checked':''} onchange="toggleLadderMode(${i})"> Лесенка
+        <input type="checkbox" class="exl" ${ladOn?'checked':''} onchange="toggleLadderMode(${i})"> ${T('Лесенка')}
       </label>
       <div id="exFields${i}" style="display:${ladOn?'none':'block'}">
-        <div class="exr-hd" id="exHd${i}"><span></span><span>${bike?'Минуты':'Повторения'}</span><span></span><span>${bike?'Уровень':'Кг'}</span><span></span></div>
+        <div class="exr-hd" id="exHd${i}"><span></span><span>${bike?T('Минуты'):T('Повторения')}</span><span></span><span>${bike?T('Уровень'):T('Кг')}</span><span></span></div>
         <div id="exSets${i}">${rows}</div>
-        <button class="exb-add" id="exAdd${i}" onclick="addSet(${i})">${ic('plus',16)}<span>${bike?'Смена уровня':'Подход'}</span></button>
+        <button class="exb-add" id="exAdd${i}" onclick="addSet(${i})">${ic('plus',16)}<span>${bike?T('Смена уровня'):T('Подход')}</span></button>
       </div>
       <div id="exLadder${i}" style="display:${ladOn?'block':'none'}">
-        <div class="exr-hd" style="display:block">До скольки повторений</div>
+        <div class="exr-hd" style="display:block">${T('До скольки повторений')}</div>
         <input class="si exp" type="number" inputmode="numeric" value="${b.ladder||7}" oninput="updateLadderSum(${i})">
-        <div class="exb-prev" id="eladderSum${i}" style="display:block">Сумма: ${(b.ladder||7)*((b.ladder||7)+1)} повторений</div>
+        <div class="exb-prev" id="eladderSum${i}" style="display:block">${T('Сумма:')} ${(b.ladder||7)*((b.ladder||7)+1)} ${T('повторений')}</div>
       </div>
     </div>
   </div>`;
@@ -2957,32 +2985,32 @@ function openWorkoutForm(type,wid,draft,copyId){
     exHtml+=exBlockHtml(b,pe,prev&&pe?prev.date:null);
   });
   const types=(A.workoutTypes&&A.workoutTypes.length?A.workoutTypes:WORKOUT_TYPES);
-  const tsel=types.map(t=>`<option value="${t.id}"${t.id===type?' selected':''}>${escH(t.l)}</option>`).join('');
-  const prevLabel=prev?`Прошлая: ${wkShort(prev.date)}`:'Упражнения';
+  const tsel=types.map(t=>`<option value="${t.id}"${t.id===type?' selected':''}>${escH(T(t.l))}</option>`).join('');
+  const prevLabel=prev?`${T('Прошлая:')} ${wkShort(prev.date)}`:T('Упражнения');
   openSheet(`
     <div class="sht-hdr">
       <span class="sht-ttl">${escH(wkType(type).l)}</span>
-      <button class="sht-x" onclick="closeWorkoutForm()" aria-label="Закрыть">${ic("x",18)}</button>
+      <button class="sht-x" onclick="closeWorkoutForm()" aria-label="${T('Закрыть')}">${ic("x",18)}</button>
     </div>
     <div class="ss" style="display:flex;gap:8px">
-      <div style="flex:1"><div class="sl">Дата</div><input type="date" class="si" id="wDate" value="${model.date}"></div>
-      <div style="flex:1"><div class="sl">Тип</div><select class="si" id="wType">${tsel}</select></div>
+      <div style="flex:1"><div class="sl">${T('Дата')}</div><input type="date" class="si" id="wDate" value="${model.date}"></div>
+      <div style="flex:1"><div class="sl">${T('Тип')}</div><select class="si" id="wType">${tsel}</select></div>
     </div>
     <input type="hidden" id="wName" value="${escH(model.name)}">
     <div class="ss">
       <div class="sl">${prevLabel}</div>
-      ${(!filled&&prev)?`<button class="exb-fill" onclick="fillFromPrev()">${ic('rep',19)}Подставить прошлую</button>`:''}
+      ${(!filled&&prev)?`<button class="exb-fill" onclick="fillFromPrev()">${ic('rep',19)}${T('Подставить прошлую')}</button>`:''}
       <div id="exList">${exHtml}</div>
       <input type="hidden" id="wId" value="${wid||''}">
-      <button class="exb-addEx" onclick="addEx()">${ic('plus',19)}Упражнение</button>
+      <button class="exb-addEx" onclick="addEx()">${ic('plus',19)}${T('Упражнение')}</button>
     </div>
-    <button class="btn-s" onclick="saveWorkout()">Сохранить</button>
-    ${wid?`<button class="wk-del-link" onclick="delWorkout('${wid}')">${ic('trash',20)}Удалить тренировку</button>`:''}
+    <button class="btn-s" onclick="saveWorkout()">${T('Сохранить')}</button>
+    ${wid?`<button class="wk-del-link" onclick="delWorkout('${wid}')">${ic('trash',20)}${T('Удалить тренировку')}</button>`:''}
   `);
   updateWkPill();
  }catch(e){
    console.error('openWorkoutForm error:', e);
-   toast('Ошибка открытия формы: '+e.message);
+   toast((T('Ошибка открытия формы:')+' ')+e.message);
  }
 }
 function openEditWorkout(id){
@@ -3000,7 +3028,7 @@ function fillFromPrev(){
       if(!r.querySelector('.sw').value)r.querySelector('.sw').value=ph.w||'';
     });
   });
-  toast('Подставлено из прошлой тренировки');
+  toast(T('Подставлено из прошлой тренировки'));
 }
 function foldEx(i){
   const body=$('exBody'+i),sum=$('exSum'+i),f=$('exFold'+i);if(!body)return;
@@ -3011,7 +3039,7 @@ function foldEx(i){
     const b={n:el.querySelector('.exn').value,ladder:el.querySelector('.exl')?.checked?(parseInt(el.querySelector('.exp').value)||7):0,
       sets:[...el.querySelectorAll('.exr')].map(r=>({r:r.querySelector('.sr').value,w:r.querySelector('.sw').value}))};
     const ex=blockToEx(b);
-    sum.textContent=ex?isBike(ex.n)?bikeTxt(ex):(fmtEx(ex)+((ex.w>0&&!ex.mixedW)?' · '+ex.w+'кг':'')+' · '+totalReps(ex)):'не заполнено';
+    sum.textContent=ex?isBike(ex.n)?bikeTxt(ex):(fmtEx(ex)+((ex.w>0&&!ex.mixedW)?' · '+ex.w+T('кг'):'')+' · '+totalReps(ex)):T('не заполнено');
     body.style.display='none';sum.style.display='block';f.classList.add('cl');
   }
 }
@@ -3023,7 +3051,7 @@ function toggleLadderMode(i){
 }
 function updateLadderSum(i){
   const val=parseInt(document.querySelector('#exBlock'+i+' .exp')?.value)||0;
-  const el=$('eladderSum'+i);if(el)el.textContent='Сумма: '+(val*(val+1))+' повторений';
+  const el=$('eladderSum'+i);if(el)el.textContent=(T('Сумма:')+' ')+(val*(val+1))+(' '+T('повторений'));
 }
 function onExInput(i){
   const el=$('exBlock'+i);if(!el)return;
@@ -3039,10 +3067,10 @@ function exUnits(i){
   const el=$('exBlock'+i);if(!el)return;
   const bike=isBike(el.querySelector('.exn').value),hd=$('exHd'+i)?.children;
   // минуты не должны стать повторами (и наоборот) — при смене вида чистим введённое
-  if(hd&&(hd[1].textContent==='Минуты')!==bike)el.querySelectorAll('.sr,.sw').forEach(x=>x.value='');
-  if(hd){hd[1].textContent=bike?'Минуты':'Повторения';hd[3].textContent=bike?'Уровень':'Кг';}
-  if($('exAdd'+i))$('exAdd'+i).lastElementChild.textContent=bike?'Смена уровня':'Подход';
-  el.querySelectorAll('.exr').forEach(r=>{r.querySelector('.exr-x').textContent=bike?'·':'×';r.querySelector('.sr').placeholder=bike?'мин':'повт.';r.querySelector('.sw').placeholder=bike?'уровень':'кг';});
+  if(hd&&(hd[1].textContent===T('Минуты'))!==bike)el.querySelectorAll('.sr,.sw').forEach(x=>x.value='');
+  if(hd){hd[1].textContent=bike?T('Минуты'):T('Повторения');hd[3].textContent=bike?T('Уровень'):T('Кг');}
+  if($('exAdd'+i))$('exAdd'+i).lastElementChild.textContent=bike?T('Смена уровня'):T('Подход');
+  el.querySelectorAll('.exr').forEach(r=>{r.querySelector('.exr-x').textContent=bike?'·':'×';r.querySelector('.sr').placeholder=bike?T('мин'):T('повт.');r.querySelector('.sw').placeholder=bike?T('уровень'):T('кг');});
 }
 function onExName(i){
   const el=$('exBlock'+i);if(!el)return;
@@ -3059,7 +3087,7 @@ function onExName(i){
   if(prevEl){prevEl.style.display='flex';prevEl.innerHTML=prevLine(last.date,last.ex);}
   el.setAttribute('data-ph',JSON.stringify(b.sets));
   const rows=[...el.querySelectorAll('.exr')];
-  rows.forEach((r,k)=>{const ph=b.sets[k]||b.sets[b.sets.length-1];if(ph){r.querySelector('.sr').placeholder=ph.r;r.querySelector('.sw').placeholder=ph.w||(isBike(n)?'уровень':'кг');}});
+  rows.forEach((r,k)=>{const ph=b.sets[k]||b.sets[b.sets.length-1];if(ph){r.querySelector('.sr').placeholder=ph.r;r.querySelector('.sw').placeholder=ph.w||(isBike(n)?T('уровень'):T('кг'));}});
   if(last.ex.ladder&&isLadderName(n)){
     el.querySelector('.exl').checked=true;toggleLadderMode(i);el.querySelector('.exp').value=last.ex.ladder;updateLadderSum(i);
   }
@@ -3082,7 +3110,7 @@ function delSet(btn){
 function removeEx(i){
   const block=$('exBlock'+i);if(!block)return;
   const list=$('exList');
-  if(list&&list.children.length<=1){toast('Должно остаться хотя бы одно упражнение');return;}
+  if(list&&list.children.length<=1){toast(T('Должно остаться хотя бы одно упражнение'));return;}
   block.remove();
 }
 function moveExUp(i){
@@ -3113,19 +3141,19 @@ function wkCommit(f){
 }
 function saveWorkout(){
   const f=collectForm();
-  if(!wkCommit(f)){toast('Добавь упражнение и заполни повторения');return;}
-  clearWkDraft();closeSheet();render();toast(f.wid?'Тренировка обновлена':'Тренировка сохранена');
+  if(!wkCommit(f)){toast(T('Добавь упражнение и заполни повторения'));return;}
+  clearWkDraft();closeSheet();render();toast(f.wid?T('Тренировка обновлена'):T('Тренировка сохранена'));
 }
 // ✕ в форме: закрыть, сохранив внесённое (если есть заполненные подходы)
 function closeWorkoutForm(){
   const f=collectForm(),ok=wkCommit(f);
   clearWkDraft();closeSheet();
-  if(ok){render();toast('Тренировка сохранена');}
+  if(ok){render();toast(T('Тренировка сохранена'));}
 }
 function minimizeWorkout(){
   try{A._wDraft=collectForm();localStorage.setItem('pln6_draft',JSON.stringify(A._wDraft));}catch(e){}
   closeSheet();updateWkPill();
-  toast('Тренировка свёрнута');
+  toast(T('Тренировка свёрнута'));
 }
 function resumeWorkout(){
   if(!A._wDraft)return;
@@ -3150,9 +3178,9 @@ function updateWkPill(){
   p.style.display='flex';
 }
 function delWorkout(id){
-  if(!confirm('Удалить тренировку?'))return;
+  if(!confirm(T('Удалить тренировку?')))return;
   A.workouts=A.workouts.filter(w=>w.id!==id);
-  saveState();closeSheet();render();toast('Тренировка удалена');
+  saveState();closeSheet();render();toast(T('Тренировка удалена'));
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -3165,11 +3193,11 @@ function delWorkout(id){
 function pgMemos(){
   if(!A.memos) A.memos=[];
   const ideas=A.tasks.filter(t=>t.cat==='ideas'),act=ideas.filter(t=>t.s!=='done'),dn=ideas.filter(t=>t.s==='done'),dr=memoDraftGet();
-  return `<div class="tk"><div class="hc mm"><textarea id="memoInput" rows="2" placeholder="Новая заметка" aria-label="Новая заметка" oninput="memoType(this)">${escH(dr)}</textarea><button class="sb a" id="memoOk"${dr.trim()?'':' hidden'} onclick="saveMemo()">Сохранить</button></div></div><div class="pg tl">
-    ${taskGrp('memo','note','Заметки',A.memos.length,'',()=>A.memos.map((m,i)=>`<div class="tc" data-del="memo:${m.id}" data-grp="memo" onclick="editMemo(${i})"><div class="tc-body"><div class="mt-x">${escH(m.text)}</div>${m.date?`<div class="ts">${wkShort(m.date)}</div>`:''}</div></div>`).join(''),0)}
-    ${taskGrp('idea','bulb','Идеи',act.length,'',()=>act.map(t=>card(t,'idea')).join(''),0)}
-    ${taskGrp('ideadone','ok','Реализовано',dn.length,'var(--grn)',()=>dn.map(t=>card(t,'ideadone')).join(''),1)}
-    ${!A.memos.length&&!ideas.length?`<div class="em">${ic('note',44)}Пока пусто</div>`:''}</div>`;
+  return `<div class="tk"><div class="hc mm"><textarea id="memoInput" rows="2" placeholder="${T('Новая заметка')}" aria-label="${T('Новая заметка')}" oninput="memoType(this)">${escH(dr)}</textarea><button class="sb a" id="memoOk"${dr.trim()?'':' hidden'} onclick="saveMemo()">${T('Сохранить')}</button></div></div><div class="pg tl">
+    ${taskGrp('memo','note',T('Заметки'),A.memos.length,'',()=>A.memos.map((m,i)=>`<div class="tc" data-del="memo:${m.id}" data-grp="memo" onclick="editMemo(${i})"><div class="tc-body"><div class="mt-x">${escH(m.text)}</div>${m.date?`<div class="ts">${wkShort(m.date)}</div>`:''}</div></div>`).join(''),0)}
+    ${taskGrp('idea','bulb',T('Идеи'),act.length,'',()=>act.map(t=>card(t,'idea')).join(''),0)}
+    ${taskGrp('ideadone','ok',T('Реализовано'),dn.length,'var(--grn)',()=>dn.map(t=>card(t,'ideadone')).join(''),1)}
+    ${!A.memos.length&&!ideas.length?`<div class="em">${ic('note',44)}${T('Пока пусто')}</div>`:''}</div>`;
 }
 function memoType(el){memoDraftSave(el.value);$('memoOk').hidden=!el.value.trim();el.style.height='auto';el.style.height=Math.min(320,el.scrollHeight)+'px';}
 // ══════════ СВОРАЧИВАНИЕ БЛОКОВ ══════════
@@ -3181,10 +3209,10 @@ function doneTreeHtml(done){
   const tod=today(),by=(l,f)=>{const o={};l.forEach(t=>{(o[f(t)]=o[f(t)]||[]).push(t);});return Object.entries(o).sort((a,b)=>b[0].localeCompare(a[0]));};
   const hd=(k,l,n,lv,def)=>`<button class="dt" style="padding-left:${14+lv*16}px" aria-expanded="${!isFolded(k,def)}" onclick="A._noAnim=1;toggleFold('${k}',${def?1:0});A._noAnim=0"><span class="cv">${ic('down',14)}</span>${l}<span>${n}</span></button>`;
   const row=t=>`<div class="tc" data-del="task:${t.id}" data-grp="done" onclick="openChain(${t.id})"><span class="lpi" style="color:var(--grn)">${ic('ok',21)}</span><div class="tc-body"><div class="tc-title">${escH(t.title)}</div></div><span class="tv">${key(t)?wkShort(key(t)):''}</span></div>`;
-  const wkL=w=>{const a=new Date(w+'T00:00:00'),b=new Date(addDays(6,w)+'T00:00:00');return a.getDate()+(a.getMonth()===b.getMonth()?'':' '+RUM[a.getMonth()])+'–'+b.getDate()+' '+RUM[b.getMonth()];};
+  const wkL=w=>{const a=new Date(w+'T00:00:00'),b=new Date(addDays(6,w)+'T00:00:00');return a.getDate()+(a.getMonth()===b.getMonth()?DSEP.trim():DSEP+RUM[a.getMonth()])+'–'+b.getDate()+DSEP+RUM[b.getMonth()];};
   let h='';
   by(list,t=>key(t).slice(0,4)).forEach(([y,yl])=>{
-    const yk='dy'+y,yd=y!==tod.slice(0,4);h+=hd(yk,y||'Без даты',yl.length,0,yd);if(isFolded(yk,yd))return;
+    const yk='dy'+y,yd=y!==tod.slice(0,4);h+=hd(yk,y||T('Без даты'),yl.length,0,yd);if(isFolded(yk,yd))return;
     if(!y){h+=yl.map(row).join('');return;}
     by(yl,t=>key(t).slice(0,7)).forEach(([m,ml])=>{
       const mk='dm'+m,md=m!==tod.slice(0,7);h+=hd(mk,RUMF[+m.slice(5)-1]||m,ml.length,1,md);if(isFolded(mk,md))return;
@@ -3200,30 +3228,30 @@ function doneOlderThan(days){
 }
 function doClearDone(days){
   const del=doneOlderThan(days);
-  if(!del.length){toast('Нечего удалять');return;}
-  if(!confirm('Удалить '+del.length+' выполненных задач?'))return;
+  if(!del.length){toast(T('Нечего удалять'));return;}
+  if(!confirm(T('Удалить {x}?',{x:del.length+' '+plural(del.length,'выполненную задачу','выполненные задачи','выполненных задач')})))return;
   const ids=new Set(del.map(t=>t.id));
   A.tasks=A.tasks.filter(t=>!ids.has(t.id));
-  saveState();closeSheet();render();toast('Удалено: '+del.length);
+  saveState();closeSheet();render();toast((T('Удалено:')+' ')+del.length);
 }
 // ══════════ ЗАМЕТКИ ══════════
 // «＋» в «Заметках»: заметка или идея
 function memoSeg(k){
-  return `<div class="act-seg" style="flex:1;margin-right:12px">${[['memo','note','Заметка','openNewMemo()'],['idea','bulb','Идея','openNewIdeaSheet()']].map(([v,i,l,go])=>`<button class="act-b${v===k?' on':''}" aria-pressed="${v===k}" onclick="${v===k?'':go}">${ic(i,18)}${l}</button>`).join('')}</div>`;
+  return `<div class="act-seg" style="flex:1;margin-right:12px">${[['memo','note',T('Заметка'),'openNewMemo()'],['idea','bulb',T('Идея'),'openNewIdeaSheet()']].map(([v,i,l,go])=>`<button class="act-b${v===k?' on':''}" aria-pressed="${v===k}" onclick="${v===k?'':go}">${ic(i,18)}${l}</button>`).join('')}</div>`;
 }
 function openNewMemo(){
-  openSheet(`<div class="sht-hdr">${memoSeg('memo')}<button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-    <div class="ss"><textarea class="si" id="memoNewText" rows="8" placeholder="Новая заметка" oninput="memoDraftSave(this.value)">${escH(memoDraftGet())}</textarea></div>
-    <button class="btn-s" onclick="saveMemoSheet()">Сохранить</button>`);
+  openSheet(`<div class="sht-hdr">${memoSeg('memo')}<button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+    <div class="ss"><textarea class="si" id="memoNewText" rows="8" placeholder="${T('Новая заметка')}" oninput="memoDraftSave(this.value)">${escH(memoDraftGet())}</textarea></div>
+    <button class="btn-s" onclick="saveMemoSheet()">${T('Сохранить')}</button>`);
 }
 function memoDraftGet(){try{return localStorage.getItem('pln6_memodraft')||'';}catch(e){return '';}}
 function memoDraftSave(v){try{localStorage.setItem('pln6_memodraft',v);}catch(e){}}
 function saveMemoSheet(){
   const text=($('memoNewText')?.value||'').trim();
-  if(!text){toast('Введи текст заметки');return;}
+  if(!text){toast(T('Введи текст заметки'));return;}
   if(!A.memos)A.memos=[];
   A.memos.unshift({id:Date.now(),text,date:today()});
-  memoDraftSave('');saveState();closeSheet();render();toast('Заметка добавлена');
+  memoDraftSave('');saveState();closeSheet();render();toast(T('Заметка добавлена'));
 }
 function openNewIdeaSheet(){
   A.edit={cat:'ideas',p:'blue',s:'todo',dl:'',note:''};
@@ -3232,8 +3260,8 @@ function openNewIdeaSheet(){
 // ══════════ ДОЛГОЕ НАЖАТИЕ: выделить → удалить / перетащить ══════════
 function lpDelete(kind,id,sure){
   if(kind==='pay'&&!sure){lpClear();payDel(id);return;}
-  const names={task:'задачу',memo:'заметку',atask:'задачу по авто',svc:'запись истории',wk:'тренировку',pay:'платёж',wait:'ожидание'};
-  if(!confirm('Удалить '+(names[kind]||'элемент')+'?'))return;
+  const names={task:T('задачу'),memo:T('заметку'),atask:T('задачу по авто'),svc:T('запись истории'),wk:T('тренировку'),pay:T('платёж'),wait:T('ожидание')};
+  if(!confirm(T('Удалить {x}?',{x:names[kind]||T('элемент')})))return;
   if(kind==='task'){A.tasks=A.tasks.filter(t=>String(t.id)!==String(id));delete A.reminders[id];}
   else if(kind==='memo'){A.memos=(A.memos||[]).filter(m=>String(m.id)!==String(id));}
   else if(kind==='atask'){A.autoTasks=(A.autoTasks||[]).filter(t=>String(t.id)!==String(id));}
@@ -3241,7 +3269,7 @@ function lpDelete(kind,id,sure){
   else if(kind==='wk'){A.workouts=A.workouts.filter(w=>String(w.id)!==String(id));}
   else if(kind==='pay'){A.payments=(A.payments||[]).filter(x=>String(x.id)!==String(id));}
   else if(kind==='wait'){A.waits=(A.waits||[]).filter(x=>String(x.id)!==String(id));}
-  _lp.swOpen=null;lpClear();saveState();render();toast('Удалено');
+  _lp.swOpen=null;lpClear();saveState();render();toast(T('Удалено'));
 }
 
 // Перенос задачи / «Жду ответа» в цепочку другой задачи: следующий шаг после последнего
@@ -3256,7 +3284,7 @@ function lpMerge(kind,id,targetId){
     A.tasks=A.tasks.filter(x=>x!==S);delete A.reminders[S.id];
   }else{
     const W=(A.waits||[]).find(x=>String(x.id)===String(id));if(!W)return false;
-    if(T.ch.some(q=>q.w===W.id)){toast('Уже в этой цепочке');return false;}
+    if(T.ch.some(q=>q.w===W.id)){toast(T('Уже в этой цепочке'));return false;}
     text=[W.who,W.what].filter(Boolean).join(': ');wid=W.id;date=W.since||today();
     note=W.stage||'';
   }
@@ -3293,17 +3321,17 @@ function lpSelect(t){
 function lpActions(kind,t){
   const id=t.dataset.del.split(':')[1];
   const a=[];
-  if(kind==='task')a.push(['ok','Готово',`lpDone('task','${id}')`]);
-  if(kind==='wait')a.push(['ok','Получен',`lpDone('wait','${id}')`]);
-  if(kind==='pay')a.push(['ok','Оплачено',`lpDone('pay','${id}','${t.dataset.date||''}')`]);
-  a.push(['del','Удалить',`lpDelete('${kind}','${id}')`]);
+  if(kind==='task')a.push(['ok',T('Готово'),`lpDone('task','${id}')`]);
+  if(kind==='wait')a.push(['ok',T('Получен'),`lpDone('wait','${id}')`]);
+  if(kind==='pay')a.push(['ok',T('Оплачено'),`lpDone('pay','${id}','${t.dataset.date||''}')`]);
+  a.push(['del',T('Удалить'),`lpDelete('${kind}','${id}')`]);
   return a;
 }
 function lpDone(kind,id,date){
   if(kind==='task'){const t=A.tasks.find(x=>String(x.id)===String(id));if(t){t.s='done';t.doneAt=today();}}
   else if(kind==='wait'){const w=(A.waits||[]).find(x=>String(x.id)===String(id));if(w){w.done=true;w.doneAt=today();wtToSteps(w);}}
   else if(kind==='pay'){const p=(A.payments||[]).find(x=>String(x.id)===String(id));if(p){p.paid=p.paid||{};if(!payIs(p,date))p.paid[date]=Math.round((+p.amount||0)*100)/100;}}
-  lpSwipeClose();saveState();render();toast('Готово');
+  lpSwipeClose();saveState();render();toast(T('Готово'));
 }
 function lpSwipeClose(){
   const o=_lp.swOpen;if(!o)return;
@@ -3408,14 +3436,14 @@ function lpEnd(){
     lpClear();
     if(tg){
       const tid=tg.dataset.del.split(':')[1],nid=lpMerge(k,id,tid);
-      if(nid){render();openChain(+tid);_cv.sel=nid;chRender();toast('Перенесено в цепочку');return;}
+      if(nid){render();openChain(+tid);_cv.sel=nid;chRender();toast(T('Перенесено в цепочку'));return;}
     }
     render();return;
   }
   if(t&&_lp.drag){
     t.classList.remove('lp-drag');t.style.transform='';
     lpPersist(t);_lp.drag=false;
-    lpClear();render();toast('Порядок сохранён');
+    lpClear();render();toast(T('Порядок сохранён'));
     _lp.blockUntil=Date.now()+450;
   } else if(t){_lp.blockUntil=Date.now()+450;}
   _lp.armed=false;
@@ -3455,35 +3483,35 @@ function lpPersist(t){
 function saveMemo(){
   const inp=$('memoInput');
   const text=(inp?.value||'').trim();
-  if(!text){toast('Введи текст');return;}
+  if(!text){toast(T('Введи текст'));return;}
   if(!A.memos) A.memos=[];
   A.memos.unshift({id:Date.now(),text,date:today()});
-  memoDraftSave('');saveState();render();toast('Заметка сохранена');
+  memoDraftSave('');saveState();render();toast(T('Заметка сохранена'));
 }
 
 function editMemo(idx){
   if(!A.memos||idx<0||idx>=A.memos.length) return;
   const m=A.memos[idx];
-  openSheet(`<div class="sht-hdr"><span class="sht-ttl">Заметка</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
+  openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Заметка')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
     <div class="ss">
       <textarea class="si" id="memoEditText" rows="8">${escH(m.text)}</textarea>
     </div>
-    <button class="btn-s" onclick="updateMemo(${idx})">Сохранить</button>
-    <button class="wk-del-link" onclick="deleteMemo(${idx})">${ic("trash",20)}Удалить заметку</button>`);
+    <button class="btn-s" onclick="updateMemo(${idx})">${T('Сохранить')}</button>
+    <button class="wk-del-link" onclick="deleteMemo(${idx})">${ic("trash",20)}${T('Удалить заметку')}</button>`);
 }
 
 function updateMemo(idx){
   const text=($('memoEditText')?.value||'').trim();
-  if(!text){toast('Нельзя сохранить пустую заметку');return;}
+  if(!text){toast(T('Нельзя сохранить пустую заметку'));return;}
   A.memos[idx].text=text;
   A.memos[idx].date=today();
-  saveState();closeSheet();render();toast('Обновлено');
+  saveState();closeSheet();render();toast(T('Обновлено'));
 }
 
 function deleteMemo(idx){
-  if(!confirm('Удалить заметку?')) return;
+  if(!confirm(T('Удалить заметку?'))) return;
   A.memos.splice(idx,1);
-  saveState();closeSheet();render();toast('Заметка удалена');
+  saveState();closeSheet();render();toast(T('Заметка удалена'));
 }
 
 
@@ -3506,7 +3534,7 @@ async function getGeo(force){
     const moved=!cache||Math.abs(cache.lat-g.lat)>0.05||Math.abs(cache.lon-g.lon)>0.05;
     if(moved||!g.city){
       try{
-        const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${g.lat}&longitude=${g.lon}&localityLanguage=ru`);
+        const r=await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${g.lat}&longitude=${g.lon}&localityLanguage=${LANG}`);
         const j=await r.json();
         const c=j.city||j.locality||'';
         g.city=c?c+(j.principalSubdivision&&j.principalSubdivision!==c?', '+j.principalSubdivision:''):'';
@@ -3591,7 +3619,7 @@ function exportBackup(){
   a.click();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
   try{localStorage.setItem('pln6_bk',Date.now());}catch(e){}
-  toast('Копия скачана');
+  toast(T('Копия скачана'));
 }
 // Напоминание о копии: раз в 7 дней после последней; закрыл — снова через сутки.
 // pln6_bk — время последней копии, pln6_bks — не показывать раньше этого времени.
@@ -3603,10 +3631,10 @@ function bkRemind(){
     if($('ovl').classList.contains('on')||$('chv')?.classList.contains('on')||A.nav==='settings')return;
     localStorage.setItem('pln6_bks',now+864e5);
     const d=new Date(last);
-    openSheet(`<div class="sht-hdr"><span class="sht-ttl">Пора сохранить копию</span><button class="sht-x" onclick="closeSheet()" aria-label="Закрыть">${ic("x",18)}</button></div>
-      ${last?`<div class="ss" style="color:var(--t2);font-size:13px">Последняя: ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}</div>`:''}
-      <button class="btn-s" onclick="bkGo()">Перейти к копии</button>
-      <button class="btn-sec" onclick="closeSheet()" style="margin-bottom:16px">Позже</button>`);
+    openSheet(`<div class="sht-hdr"><span class="sht-ttl">${T('Пора сохранить копию')}</span><button class="sht-x" onclick="closeSheet()" aria-label="${T('Закрыть')}">${ic("x",18)}</button></div>
+      ${last?`<div class="ss" style="color:var(--t2);font-size:13px">${T('Последняя:')} ${pad(d.getDate())}.${pad(d.getMonth()+1)}.${d.getFullYear()}</div>`:''}
+      <button class="btn-s" onclick="bkGo()">${T('Перейти к копии')}</button>
+      <button class="btn-sec" onclick="closeSheet()" style="margin-bottom:16px">${T('Позже')}</button>`);
   }catch(e){}
 }
 function bkGo(){closeSheet();setNav('settings');goSub('backup');}
@@ -3619,8 +3647,8 @@ function importBackup(){
     try{
       const text=await file.text();
       const data=JSON.parse(text);
-      if(!data.tasks&&!data.workouts){toast('Это не файл копии');return;}
-      if(!confirm('Восстановить данные из копии?\nТекущие данные будут заменены.'))return;
+      if(!data.tasks&&!data.workouts){toast(T('Это не файл копии'));return;}
+      if(!confirm(T('Восстановить данные из копии?\nТекущие данные будут заменены.')))return;
       A.tasks=data.tasks||A.tasks;
       A.workouts=data.workouts||A.workouts;
       A.reminders=data.reminders||{};
@@ -3633,21 +3661,22 @@ function importBackup(){
       A.payments=data.payments||A.payments||[];A.waits=data.waits||A.waits||[];A.exMuscle=data.exMuscle||A.exMuscle||{};A.exBase=data.exBase||A.exBase||[];A.ui=data.ui||A.ui||{...UI0};
       migrateLadderNames();bikeMigrate();
       saveState();applyTheme(A.theme);render();
-      toast('Данные восстановлены');
-    }catch(err){toast('Не удалось прочитать файл');}
+      toast(T('Данные восстановлены'));
+      if(A.ui.lang&&A.ui.lang!==langSet())setLang(A.ui.lang);
+    }catch(err){toast(T('Не удалось прочитать файл'));}
   };
   inp.click();
 }
 
 
 function requestNotifPermission(){
-  if(!('Notification' in window)){toast('Здесь уведомления недоступны');return;}
+  if(!('Notification' in window)){toast(T('Здесь уведомления недоступны'));return;}
   if(Notification.permission==='granted'){
-    toast('Уведомления уже включены');return;
+    toast(T('Уведомления уже включены'));return;
   }
   Notification.requestPermission().then(p=>{
-    if(p==='granted'){toast('Уведомления включены');render();}
-    else toast('Уведомления заблокированы. Разреши в настройках браузера');
+    if(p==='granted'){toast(T('Уведомления включены'));render();}
+    else toast(T('Уведомления заблокированы. Разреши в настройках браузера'));
   });
 }
 
@@ -3706,6 +3735,8 @@ $('fab').innerHTML=ic('plus',24);
 // Первый запуск (данных ещё нет) — отсчёт недели с сегодняшнего дня
 try{if(!localStorage.getItem('pln6')){const n=Date.now();localStorage.setItem('pln6_bk',n);localStorage.setItem('pln6_bk0',n);}}catch(e){}
 loadState();restoreRems();render();
+$('fab').setAttribute('aria-label',T('Добавить'));
+try{const g=sessionStorage.getItem('pln6_go');if(g){sessionStorage.removeItem('pln6_go');setNav(g);}}catch(e){}
 setTimeout(bkRemind,1200);
 
 // Обновление даты при возврате в приложение (iOS убивает setInterval в фоне)
@@ -3745,8 +3776,8 @@ if('Notification' in window && Notification.permission==='default'){
 if('serviceWorker' in navigator){
   window.addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{});});
 }
-window.addEventListener('offline',()=>{try{toast('Нет сети — работаю офлайн, данные сохраняются на телефоне');}catch(e){}});
-window.addEventListener('online',()=>{try{toast('Сеть появилась');}catch(e){}});
+window.addEventListener('offline',()=>{try{toast(T('Нет сети — работаю офлайн, данные сохраняются на телефоне'));}catch(e){}});
+window.addEventListener('online',()=>{try{toast(T('Сеть появилась'));}catch(e){}});
 </script>
 </body>
 </html>

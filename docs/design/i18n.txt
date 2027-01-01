@@ -1,0 +1,416 @@
+# ru | uk | de | en      (пустая строка и # — пропуск; \n — перенос)
+Высокий|Високий|Hoch|High
+Средний|Середній|Mittel|Medium
+Низкий|Низький|Niedrig|Low
+Инфо|Інфо|Info|Info
+К выполнению|До виконання|Offen|To do
+В процессе|У процесі|In Arbeit|In progress
+Ожидаю ответа|Чекаю відповіді|Warte auf Antwort|Waiting for reply
+Выполнено|Виконано|Erledigt|Done
+Просрочено|Прострочено|Überfällig|Overdue
+Вс|Нд|So|Sun
+Пн|Пн|Mo|Mon
+Вт|Вт|Di|Tue
+Ср|Ср|Mi|Wed
+Чт|Чт|Do|Thu
+Пт|Пт|Fr|Fri
+Сб|Сб|Sa|Sat
+Воскресенье|Неділя|Sonntag|Sunday
+Понедельник|Понеділок|Montag|Monday
+Вторник|Вівторок|Dienstag|Tuesday
+Среда|Середа|Mittwoch|Wednesday
+Четверг|Четвер|Donnerstag|Thursday
+Пятница|П’ятниця|Freitag|Friday
+Суббота|Субота|Samstag|Saturday
+января|січня|Januar|January
+февраля|лютого|Februar|February
+марта|березня|März|March
+апреля|квітня|April|April
+мая|травня|Mai|May
+июня|червня|Juni|June
+июля|липня|Juli|July
+августа|серпня|August|August
+сентября|вересня|September|September
+октября|жовтня|Oktober|October
+ноября|листопада|November|November
+декабря|грудня|Dezember|December
+Январь|Січень|Januar|January
+Февраль|Лютий|Februar|February
+Март|Березень|März|March
+Апрель|Квітень|April|April
+Май|Травень|Mai|May
+Июнь|Червень|Juni|June
+Июль|Липень|Juli|July
+Август|Серпень|August|August
+Сентябрь|Вересень|September|September
+Октябрь|Жовтень|Oktober|October
+Ноябрь|Листопад|November|November
+Декабрь|Грудень|Dezember|December
+Янв|січ.|Jan.|Jan
+Фев|лют.|Feb.|Feb
+Мар|бер.|März|Mar
+Апр|квіт.|Apr.|Apr
+Июн|черв.|Juni|Jun
+Июл|лип.|Juli|Jul
+Авг|серп.|Aug.|Aug
+Сен|вер.|Sept.|Sep
+Окт|жовт.|Okt.|Oct
+Ноя|лист.|Nov.|Nov
+Дек|груд.|Dez.|Dec
+янв.|січ.|Jan.|Jan
+февр.|лют.|Feb.|Feb
+мар.|бер.|März|Mar
+апр.|квіт.|Apr.|Apr
+авг.|серп.|Aug.|Aug
+сент.|вер.|Sept.|Sep
+окт.|жовт.|Okt.|Oct
+нояб.|лист.|Nov.|Nov
+дек.|груд.|Dez.|Dec
+пн|пн|Mo|Mon
+вт|вт|Di|Tue
+ср|ср|Mi|Wed
+чт|чт|Do|Thu
+пт|пт|Fr|Fri
+сб|сб|Sa|Sat
+вс|нд|So|Sun
+Сегодня|Сьогодні|Heute|Today
+Завтра|Завтра|Morgen|Tomorrow
+Вчера|Учора|Gestern|Yesterday
+сегодня|сьогодні|heute|today
+ур.|рів.|St.|lvl
+мин|хв|Min.|min
+Не сохранилось: на телефоне нет места|Не збережено: на телефоні немає місця|Nicht gespeichert: kein Speicherplatz frei|Not saved: no storage left on the phone
+Сумерки|Сутінки|Dämmerung|Dusk
+Море|Море|Meer|Sea
+Лес|Ліс|Wald|Forest
+Сирень|Бузок|Flieder|Lilac
+Тёмная|Темна|Dunkel|Dark
+Светлая|Світла|Hell|Light
+Как на телефоне|Як на телефоні|Wie auf dem Handy|Same as phone
+По мышцам|За м’язами|Nach Muskeln|By muscle
+7 дн.|7 дн.|7 T.|7 days
+30 дн.|30 дн.|30 T.|30 days
+3 мес.|3 міс.|3 Mon.|3 mo
+Всё|Усе|Alles|All
+новое|нове|neu|new
+упр.|впр.|Üb.|ex.
+Тренировок нет|Тренувань немає|Keine Trainings|No workouts
+По упражнениям|За вправами|Nach Übungen|By exercise
+Поиск|Пошук|Suche|Search
+Не найдено|Не знайдено|Nichts gefunden|Not found
+кг|кг|kg|kg
+Кг|Кг|kg|Kg
+т|т|t|t
+км|км|km|km
+повт.|повт.|Wdh.|reps
+Мышца|М’яз|Muskel|Muscle
+ежедневно|щодня|täglich|daily
+еженедельно|щотижня|wöchentlich|weekly
+ежемесячно|щомісяця|monatlich|monthly
+ежегодно|щороку|jährlich|yearly
+каждые|кожні|alle|every
+Каждые|Кожні|Alle|Every
+дн.|дн.|T.|days
+нед.|тиж.|Wo.|wk
+мес.|міс.|Mon.|mo
+г.|р.|J.|yr
+просрочено|прострочено|überfällig|overdue
+к оплате|до сплати|offen|to pay
+оплачено|сплачено|bezahlt|paid
+Оплачено|Сплачено|Bezahlt|Paid
+Прошлый месяц|Минулий місяць|Voriger Monat|Previous month
+Следующий месяц|Наступний місяць|Nächster Monat|Next month
+Платежей нет|Платежів немає|Keine Zahlungen|No payments
+из|з|von|of
+повтор остановлен|повтор зупинено|Wiederholung beendet|repeat stopped
+до|до|bis|until
+до#n|до|bis|up to
+Повтор уже остановлен или перенесён. Убрать этот платёж из истории?|Повтор уже зупинено або перенесено. Прибрати цей платіж з історії?|Die Wiederholung wurde beendet oder verschoben. Diese Zahlung aus dem Verlauf entfernen?|The repeat was stopped or moved. Remove this payment from history?
+Платёж|Платіж|Zahlung|Payment
+Новый платёж|Новий платіж|Neue Zahlung|New payment
+Первый раз|Перший раз|Erstes Mal|First time
+Дата|Дата|Datum|Date
+Один раз|Один раз|Einmalig|Once
+Каждый день|Щодня|Jeden Tag|Every day
+Каждую неделю|Щотижня|Jede Woche|Every week
+Каждый месяц|Щомісяця|Jeden Monat|Every month
+Каждый год|Щороку|Jedes Jahr|Every year
+Свой период…|Свій період…|Eigener Zeitraum…|Custom…
+Сохранить|Зберегти|Speichern|Save
+Добавить платёж|Додати платіж|Zahlung hinzufügen|Add payment
+Возобновить повтор|Відновити повтор|Wiederholung fortsetzen|Resume repeat
+Удалить платёж|Видалити платіж|Zahlung löschen|Delete payment
+Закрыть|Закрити|Schließen|Close
+Что платить|Що сплатити|Wofür|What for
+Например: аренда|Наприклад: оренда|Zum Beispiel: Miete|For example: rent
+Сумма, €|Сума, €|Betrag, €|Amount, €
+Повтор|Повтор|Wiederholung|Repeat
+Повторять до|Повторювати до|Wiederholen bis|Repeat until
+Заметка|Нотатка|Notiz|Note
+Кому, номер счёта…|Кому, номер рахунку…|Empfänger, Kontonummer…|Payee, account number…
+Введи название платежа|Введи назву платежу|Gib einen Namen ein|Enter a payment name
+Укажи сумму|Вкажи суму|Gib einen Betrag ein|Enter an amount
+«Повторять до» раньше первой даты|«Повторювати до» раніше першої дати|„Wiederholen bis“ liegt vor dem ersten Datum|“Repeat until” is before the first date
+Сохранено|Збережено|Gespeichert|Saved
+Платёж добавлен|Платіж додано|Zahlung hinzugefügt|Payment added
+Повтор остановлен|Повтор зупинено|Wiederholung beendet|Repeat stopped
+Повтор возобновлён|Повтор відновлено|Wiederholung fortgesetzt|Repeat resumed
+Остановить, оплаченное оставить|Зупинити, сплачене залишити|Beenden, Bezahltes behalten|Stop, keep paid ones
+Удалить вместе с историей|Видалити разом з історією|Mit Verlauf löschen|Delete with history
+История|Історія|Verlauf|History
+Жду ответа|Чекаю відповіді|Warte auf|Waiting for
+Добавить|Додати|Hinzufügen|Add
+Снова жду|Знову чекаю|Warte wieder|Waiting again
+Ответ получен|Відповідь отримано|Antwort erhalten|Reply received
+Удалить|Видалити|Löschen|Delete
+От кого|Від кого|Von wem|From whom
+Компания, человек, ведомство|Компанія, людина, установа|Firma, Person, Behörde|Company, person, office
+Что жду|Що чекаю|Worauf|What for
+Письмо, решение, деньги|Лист, рішення, гроші|Brief, Bescheid, Geld|Letter, decision, money
+Этап|Етап|Stand|Stage
+Документы отправлены|Документи надіслано|Unterlagen verschickt|Documents sent
+Жду с|Чекаю з|Warte seit|Waiting since
+Укажи, от кого или что ждёшь|Вкажи, від кого або що чекаєш|Gib an, von wem oder worauf du wartest|Enter who or what you are waiting for
+Добавлено|Додано|Hinzugefügt|Added
+Добавлено:|Додано:|Hinzugefügt:|Added:
+Отмечено: ответ получен|Позначено: відповідь отримано|Markiert: Antwort erhalten|Marked as received
+Задачи|Завдання|Aufgaben|Tasks
+Спорт|Спорт|Sport|Workouts
+Платежи|Платежі|Zahlungen|Payments
+Заметки|Нотатки|Notizen|Notes
+Авто|Авто|Auto|Car
+Статистика|Статистика|Statistik|Statistics
+Настройки|Налаштування|Einstellungen|Settings
+Все|Усі|Alle|All
+Дальше|Далі|Später|Later
+Готово сегодня|Готово сьогодні|Heute erledigt|Done today
+Запланировано|Заплановано|Geplant|Planned
+Без срока|Без терміну|Ohne Termin|No due date
+Готово|Готово|Fertig|Done
+Всё готово|Усе готово|Alles erledigt|All done
+Пусто|Порожньо|Leer|Empty
+Обновить погоду|Оновити погоду|Wetter aktualisieren|Refresh weather
+Прошлая неделя|Минулий тиждень|Vorige Woche|Previous week
+Следующая неделя|Наступний тиждень|Nächste Woche|Next week
+Готово. Приоритет:|Готово. Пріоритет:|Erledigt. Priorität:|Done. Priority:
+подх · разн.|підх · різн.|Sätze · versch.|sets · mixed
+Тренировка|Тренування|Training|Workout
+Лучше прошлой|Краще за минуле|Besser als zuletzt|Better than last time
+Слабее прошлой|Слабше за минуле|Schwächer als zuletzt|Weaker than last time
+пред.|попер.|zuvor|prev.
+всего|усього|gesamt|total
+Изменить|Змінити|Bearbeiten|Edit
+Прошлый период|Минулий період|Voriger Zeitraum|Previous period
+Нед.|Тиж.|Wo.|Wk
+Мес.|Міс.|Mon.|Mo
+Год|Рік|Jahr|Year
+объём|об’єм|Volumen|volume
+мышцы|м’язи|Muskeln|muscles
+Эта неделя|Цей тиждень|Diese Woche|This week
+Тренировок пока нет|Тренувань поки немає|Noch keine Trainings|No workouts yet
+Задача|Завдання|Aufgabe|Task
+Ремонт|Ремонт|Reparatur|Repair
+Замена|Заміна|Austausch|Replacement
+обслуживание|обслуговування|Wartung|service
+Обслуживание|Обслуговування|Wartung|Service
+Задач нет|Завдань немає|Keine Aufgaben|No tasks
+История обслуживания|Історія обслуговування|Wartungsverlauf|Service history
+Описание|Опис|Beschreibung|Description
+Что нужно сделать?|Що потрібно зробити?|Was ist zu tun?|What needs to be done?
+Тип|Тип|Art|Type
+Приоритет|Пріоритет|Priorität|Priority
+Задача по авто|Завдання по авто|Auto-Aufgabe|Car task
+Пробег, км|Пробіг, км|Kilometerstand, km|Mileage, km
+Выполнено, в историю|Виконано, в історію|Erledigt, in den Verlauf|Done, move to history
+Записано в историю|Записано в історію|Im Verlauf gespeichert|Saved to history
+Удалить задачу?|Видалити завдання?|Aufgabe löschen?|Delete task?
+Удалено|Видалено|Gelöscht|Deleted
+Удалено:|Видалено:|Gelöscht:|Deleted:
+Новая задача|Нове завдання|Neue Aufgabe|New task
+Введи описание|Введи опис|Gib eine Beschreibung ein|Enter a description
+Задача добавлена|Завдання додано|Aufgabe hinzugefügt|Task added
+Работы|Роботи|Arbeiten|Work done
+Удалить запись?|Видалити запис?|Eintrag löschen?|Delete entry?
+Неделя|Тиждень|Woche|Week
+Месяц|Місяць|Monat|Month
+закрыто|закрито|erledigt|closed
+выполнено|виконано|fertig|done
+добавлено|додано|neu|added
+активных|активних|offen|active
+ещё не было|ще не було|noch keine|none yet
+Назад|Назад|Zurück|Back
+Тема|Тема|Design|Theme
+Светлая или тёмная|Світла або темна|Hell oder dunkel|Light or dark
+Прозрачность|Прозорість|Transparenz|Transparency
+Размытие|Розмиття|Unschärfe|Blur
+Язык|Мова|Sprache|Language
+Резервная копия|Резервна копія|Sicherungskopie|Backup
+Копии ещё не было|Копії ще не було|Noch keine Kopie|No backup yet
+Последняя:|Остання:|Letzte:|Last:
+Напоминать|Нагадувати|Erinnern|Remind me
+Раз в 7 дней|Раз на 7 днів|Alle 7 Tage|Every 7 days
+Задачи, тренировки, платежи, заметки, авто|Завдання, тренування, платежі, нотатки, авто|Aufgaben, Trainings, Zahlungen, Notizen, Auto|Tasks, workouts, payments, notes, car
+Скачать копию|Завантажити копію|Kopie herunterladen|Download backup
+Восстановить из файла|Відновити з файлу|Aus Datei wiederherstellen|Restore from file
+Старше недели|Старші за тиждень|Älter als eine Woche|Older than a week
+Старше месяца|Старші за місяць|Älter als ein Monat|Older than a month
+Старше 3 месяцев|Старші за 3 місяці|Älter als 3 Monate|Older than 3 months
+Старше полугода|Старші за пів року|Älter als ein halbes Jahr|Older than 6 months
+Старше года|Старші за рік|Älter als ein Jahr|Older than a year
+Все выполненные|Усі виконані|Alle erledigten|All completed
+Выполненные|Виконані|Erledigte|Completed
+Удалить {x}|Видалити {x}|{x} löschen|Delete {x}
+Удалить {x}?|Видалити {x}?|{x} löschen?|Delete {x}?
+Удалять нечего|Немає що видаляти|Nichts zu löschen|Nothing to delete
+Нечего удалять|Немає що видаляти|Nichts zu löschen|Nothing to delete
+О приложении|Про застосунок|Über die App|About
+Версия|Версія|Version|Version
+Тренировки|Тренування|Trainings|Workouts
+Погода: Open-Meteo|Погода: Open-Meteo|Wetter: Open-Meteo|Weather: Open-Meteo
+Лицензии|Ліцензії|Lizenzen|Licences
+Уведомления|Сповіщення|Mitteilungen|Notifications
+Включены|Увімкнено|Ein|On
+Выключены|Вимкнено|Aus|Off
+Типы тренировок|Типи тренувань|Trainingsarten|Workout types
+Вернуть старую историю|Повернути стару історію|Alten Verlauf zurückholen|Restore old history
+Общие|Загальні|Allgemein|General
+Данные|Дані|Daten|Data
+Вся история уже на месте|Уся історія вже на місці|Der ganze Verlauf ist schon da|All history is already here
+Добавить {x} из старых записей? Имеющиеся не изменятся.|Додати {x} зі старих записів? Наявні не зміняться.|{x} aus alten Einträgen hinzufügen? Vorhandene bleiben unverändert.|Add {x} from old records? Existing ones will not change.
+Изменить задачу|Змінити завдання|Aufgabe bearbeiten|Edit task
+срок|термін|bis|due
+Срок|Термін|Termin|Due date
+Ветка завершена|Гілку завершено|Zweig erledigt|Branch done
+Ветка возобновлена|Гілку відновлено|Zweig wieder offen|Branch reopened
+Шаг|Крок|Schritt|Step
+Связь|Зв’язок|Link|Link
+Открыть|Відкрити|Öffnen|Reopen
+Шаг привязан|Крок прив’язано|Schritt verknüpft|Step linked
+Новый шаг|Новий крок|Neuer Schritt|New step
+Что произошло|Що сталося|Was ist passiert|What happened
+Введи, что произошло|Введи, що сталося|Gib ein, was passiert ist|Enter what happened
+Удалить шаг и всё, что после него ({n})?|Видалити крок і все, що після нього ({n})?|Schritt und alles danach löschen ({n})?|Delete this step and everything after it ({n})?
+Удалить шаг?|Видалити крок?|Schritt löschen?|Delete step?
+Ветка удалена|Гілку видалено|Zweig gelöscht|Branch deleted
+Шаг удалён|Крок видалено|Schritt gelöscht|Step deleted
+Задача не найдена|Завдання не знайдено|Aufgabe nicht gefunden|Task not found
+Нет|Немає|Ohne|None
+Идея|Ідея|Idee|Idea
+Идеи|Ідеї|Ideen|Ideas
+Возобновить|Відновити|Wieder öffnen|Reopen
+Название|Назва|Titel|Title
+Напоминание|Нагадування|Erinnerung|Reminder
+Введи название задачи|Введи назву завдання|Gib einen Titel ein|Enter a task title
+Время напоминания уже прошло|Час нагадування вже минув|Die Erinnerungszeit ist schon vorbei|The reminder time has already passed
+Задача удалена|Завдання видалено|Aufgabe gelöscht|Task deleted
+Задача возобновлена|Завдання відновлено|Aufgabe wieder offen|Task reopened
+Грудь|Груди|Brust|Chest
+Спина|Спина|Rücken|Back
+Плечи|Плечі|Schultern|Shoulders
+Бицепс|Біцепс|Bizeps|Biceps
+Трицепс|Трицепс|Trizeps|Triceps
+Пресс|Прес|Bauch|Abs
+Ноги|Ноги|Beine|Legs
+Руки|Руки|Arme|Arms
+Кардио|Кардіо|Cardio|Cardio
+Другое|Інше|Sonstiges|Other
+Грудь / Трицепс|Груди / Трицепс|Brust / Trizeps|Chest / Triceps
+Спина / Бицепс|Спина / Біцепс|Rücken / Bizeps|Back / Biceps
+Фулл-боди|Фул-боді|Ganzkörper|Full body
+Фулл|Фул|Ganzkörper|Full body
+Плавание|Плавання|Schwimmen|Swimming
+Велосипед|Велосипед|Rad|Cycling
+Йога|Йога|Yoga|Yoga
+Растяжка|Розтяжка|Dehnen|Stretching
+Бокс|Бокс|Boxen|Boxing
+Бег|Біг|Laufen|Running
+Удалить тип|Видалити тип|Art löschen|Delete type
+Новый тип|Новий тип|Neue Art|New type
+Введи название|Введи назву|Gib einen Namen ein|Enter a name
+Тип добавлен|Тип додано|Art hinzugefügt|Type added
+Удалить тип?|Видалити тип?|Art löschen?|Delete type?
+Новая тренировка|Нове тренування|Neues Training|New workout
+лучший:|найкращий:|bester:|best:
+Поиск или новое упражнение|Пошук або нова вправа|Suche oder neue Übung|Search or new exercise
+Выбрать|Вибрати|Auswählen|Select
+＋ Добавить «|＋ Додати «|＋ Hinzufügen: «|＋ Add «
+Нет упражнений|Немає вправ|Keine Übungen|No exercises
+уровень|рівень|Stufe|level
+Уровень|Рівень|Stufe|Level
+Убрать подход|Прибрати підхід|Satz entfernen|Remove set
+Минуты|Хвилини|Minuten|Minutes
+Повторения|Повторення|Wdh.|Reps
+Смена уровня|Зміна рівня|Stufe wechseln|Change level
+Подход|Підхід|Satz|Set
+Свернуть|Згорнути|Einklappen|Collapse
+Упражнение|Вправа|Übung|Exercise
+Упражнения|Вправи|Übungen|Exercises
+Выше|Вище|Nach oben|Move up
+Ниже|Нижче|Nach unten|Move down
+Удалить упражнение|Видалити вправу|Übung löschen|Delete exercise
+Лесенка|Драбинка|Leiter|Ladder
+До скольки повторений|До скількох повторень|Bis wie viele Wdh.|Up to how many reps
+Сумма:|Сума:|Summe:|Total:
+повторений|повторень|Wiederholungen|reps
+Прошлая:|Минуле:|Letztes:|Last:
+Подставить прошлую|Підставити минуле|Letztes übernehmen|Use last workout
+Удалить тренировку|Видалити тренування|Training löschen|Delete workout
+Ошибка открытия формы:|Помилка відкриття форми:|Fehler beim Öffnen:|Could not open the form:
+Подставлено из прошлой тренировки|Підставлено з минулого тренування|Aus dem letzten Training übernommen|Filled in from the last workout
+не заполнено|не заповнено|nicht ausgefüllt|not filled in
+Должно остаться хотя бы одно упражнение|Має лишитися хоча б одна вправа|Mindestens eine Übung muss bleiben|At least one exercise must remain
+Добавь упражнение и заполни повторения|Додай вправу і заповни повторення|Füge eine Übung mit Wiederholungen hinzu|Add an exercise and fill in the reps
+Тренировка обновлена|Тренування оновлено|Training aktualisiert|Workout updated
+Тренировка сохранена|Тренування збережено|Training gespeichert|Workout saved
+Тренировка свёрнута|Тренування згорнуто|Training minimiert|Workout minimised
+Удалить тренировку?|Видалити тренування?|Training löschen?|Delete workout?
+Тренировка удалена|Тренування видалено|Training gelöscht|Workout deleted
+Реализовано|Реалізовано|Umgesetzt|Done ideas
+Пока пусто|Поки порожньо|Noch leer|Nothing here yet
+Новая заметка|Нова нотатка|Neue Notiz|New note
+Без даты|Без дати|Ohne Datum|No date
+Введи текст заметки|Введи текст нотатки|Gib einen Text ein|Enter the note text
+Введи текст|Введи текст|Gib einen Text ein|Enter some text
+Заметка добавлена|Нотатку додано|Notiz hinzugefügt|Note added
+Заметка сохранена|Нотатку збережено|Notiz gespeichert|Note saved
+Удалить заметку|Видалити нотатку|Notiz löschen|Delete note
+Удалить заметку?|Видалити нотатку?|Notiz löschen?|Delete note?
+Заметка удалена|Нотатку видалено|Notiz gelöscht|Note deleted
+Нельзя сохранить пустую заметку|Не можна зберегти порожню нотатку|Leere Notiz kann nicht gespeichert werden|An empty note cannot be saved
+Обновлено|Оновлено|Aktualisiert|Updated
+задачу|завдання|Aufgabe|task
+заметку|нотатку|Notiz|note
+задачу по авто|завдання по авто|Auto-Aufgabe|car task
+запись истории|запис історії|Eintrag|history entry
+тренировку|тренування|Training|workout
+платёж|платіж|Zahlung|payment
+ожидание|очікування|Eintrag|waiting item
+элемент|елемент|Element|item
+Уже в этой цепочке|Уже в цьому ланцюжку|Schon in dieser Kette|Already in this chain
+Получен|Отримано|Erhalten|Received
+Перенесено в цепочку|Перенесено в ланцюжок|In die Kette verschoben|Moved to the chain
+Порядок сохранён|Порядок збережено|Reihenfolge gespeichert|Order saved
+Копия скачана|Копію завантажено|Kopie heruntergeladen|Backup downloaded
+Пора сохранить копию|Час зберегти копію|Zeit für eine Sicherungskopie|Time for a backup
+Перейти к копии|Перейти до копії|Zur Sicherung|Go to backup
+Позже|Пізніше|Später|Later
+Это не файл копии|Це не файл копії|Das ist keine Sicherungsdatei|This is not a backup file
+Восстановить данные из копии?\nТекущие данные будут заменены.|Відновити дані з копії?\nПоточні дані буде замінено.|Daten aus der Kopie wiederherstellen?\nDie aktuellen Daten werden ersetzt.|Restore data from the backup?\nCurrent data will be replaced.
+Данные восстановлены|Дані відновлено|Daten wiederhergestellt|Data restored
+Не удалось прочитать файл|Не вдалося прочитати файл|Datei konnte nicht gelesen werden|Could not read the file
+Здесь уведомления недоступны|Тут сповіщення недоступні|Mitteilungen sind hier nicht verfügbar|Notifications are not available here
+Уведомления уже включены|Сповіщення вже увімкнено|Mitteilungen sind schon an|Notifications are already on
+Уведомления включены|Сповіщення увімкнено|Mitteilungen eingeschaltet|Notifications turned on
+Уведомления заблокированы. Разреши в настройках браузера|Сповіщення заблоковано. Дозволь у налаштуваннях браузера|Mitteilungen sind blockiert. Erlaube sie in den Einstellungen|Notifications are blocked. Allow them in settings
+Нет сети — работаю офлайн, данные сохраняются на телефоне|Немає мережі — працюю офлайн, дані зберігаються на телефоні|Kein Netz – offline, Daten bleiben auf dem Handy|No connection – working offline, data is saved on the phone
+Сеть появилась|Мережа з’явилася|Wieder online|Back online
+# Счёт: первая русская форма | uk один,два,пять | de один,много | en один,много
+~подход|підхід,підходи,підходів|Satz,Sätze|set,sets
+~повтор|повтор,повтори,повторів|Wdh.,Wdh.|rep,reps
+~тренировка|тренування,тренування,тренувань|Training,Trainings|workout,workouts
+~упражнение|вправа,вправи,вправ|Übung,Übungen|exercise,exercises
+~день отдыха|день відпочинку,дні відпочинку,днів відпочинку|Ruhetag,Ruhetage|rest day,rest days
+~день|день,дні,днів|Tag,Tage|day,days
+~задачу|завдання,завдання,завдань|Aufgabe,Aufgaben|task,tasks
+~выполненную задачу|виконане завдання,виконані завдання,виконаних завдань|erledigte Aufgabe,erledigte Aufgaben|completed task,completed tasks
+~тренировку|тренування,тренування,тренувань|Training,Trainings|workout,workouts
